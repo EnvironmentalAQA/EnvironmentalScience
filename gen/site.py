@@ -86,6 +86,13 @@ table.list th,table.list td{padding:10px 14px;text-align:left;font-size:.95rem;v
 svg.chart{max-width:100%;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px}
 details.ms{margin-top:12px;background:var(--ms-bg);border:1px solid var(--ms-line);border-radius:10px;padding:10px 14px}details.ms summary{cursor:pointer;font-weight:700;color:var(--moss)}
 details.ms ul{margin:6px 0 8px 18px;padding:0}details.ms .lvl{font-size:.88rem;margin:4px 0;color:var(--stone)}details.ms .src{font-size:.85rem;color:var(--earth);margin-top:8px;border-top:1px dashed var(--ms-line);padding-top:6px}
+.deepintro{color:var(--stone);font-size:.92rem;margin:-4px 0 10px}
+details.deep{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:10px 16px;margin:10px 0}
+details.deep summary{cursor:pointer;font-weight:700;color:var(--head);font-family:Fraunces,serif;font-size:1.05rem}
+details.deep[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+.deepb p{margin:8px 0;line-height:1.6}.deepb ol,.deepb ul{margin:8px 0 8px 20px}.deepb li{margin:5px 0;line-height:1.55}
+.deepb .step{background:var(--sand);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+@media print{details.deep{display:block}details.deep summary{list-style:none}.deepb{display:block!important}}
 .note{background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:12px 16px;font-size:.95rem}
 footer{background:var(--forest);color:rgba(255,255,255,.75);padding:26px 0;font-size:.88rem;margin-top:40px}footer a{color:#fff}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.two{grid-template-columns:1fr}}
@@ -1182,9 +1189,14 @@ def notes_page(slug, note, sets):
     body.append('<div class="nlinks noprint">' + f'<a class="btn" href="../subtopic/{slug}.html">Practice questions ({nq})</a> <a class="btn ghost" href="../quickfire.html?sub={slug}">Quick-fire</a> '
                 f'<a class="btn ghost" href="../terms.html?topic={idx["topic_slug"]}">Definitions drill</a> <a class="btn ghost" href="../pastq.html#{idx["topic_slug"]}">Real AQA questions ({real})</a> <button type="button" class="btn ghost" data-print="qp">Print notes</button></div>')
     body.append('<div class="toc noprint"><b>Contents:</b> ' + " ".join(f'<a href="#s{i}">{html.escape(h)}</a>' for i, (h, pg, _) in enumerate(note["sections"], 1)) +
+                (' <a href="#deeper">Going deeper</a>' if note.get("deeper") else "") +
                 (' <a href="#diagrams">Diagrams</a>' if note.get("diagrams") else "") + ' <a href="#numbers">Key numbers</a> <a href="#exam">How it is examined</a></div>')
     for i, (h, pg, content) in enumerate(note["sections"], 1):
         body.append(f'<h2 id="s{i}">{html.escape(h)} <span class="pg">Genn pp. {html.escape(pg)}</span></h2>{content}')
+    if note.get("deeper"):
+        body.append('<h2 id="deeper">Going deeper</h2><p class="deepintro">The mechanisms behind the summary above - these are what separate a Level 3 answer from a list of terms.</p>')
+        for h, content in note["deeper"]:
+            body.append(f'<details class="deep"><summary>{html.escape(h)}</summary><div class="deepb">{content}</div></details>')
     if note.get("diagrams"):
         body.append('<h2 id="diagrams">Diagrams</h2>')
         for d in note["diagrams"]:

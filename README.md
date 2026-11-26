@@ -125,6 +125,11 @@ They are grouped by series and paper on `site/official.html`.
 - **Revision notes** (`notes.html`, `notes/<slug>.html`) - full notes for all 43 subtopics, each organised under the
   textbook's own headings with the printed pages to read alongside, redrawn diagrams, key numbers and a list of how
   the subtopic has been examined (linked to the real papers). Written in `bank/notes_*.py`.
+- **Going deeper** - every subtopic also carries 2-4 expandable explanations of the mechanism behind the facts: why
+  the atmosphere is transparent to sunlight but not to the Earth's heat, why one chlorine atom destroys so much ozone,
+  why texture decides nearly everything else about a soil, what a statistical test is actually doing. The notes above
+  stay a quick reference; these are the causal chains that longer answers need. Written as `DEEPER = {slug: [(heading,
+  html)]}` in `bank/notes_deep_*.py` and merged onto the matching note at build time.
 - **Practice modes** (`practice.html` hub): **Write-first mode** (opt-in tick box on any question page -
   answer boxes appear, the mark scheme stays hidden until revealed, then you self-mark and your status is set);
   **Definitions drill** (`terms.html`, flashcards with spaced repetition and a Question-1-style table test,

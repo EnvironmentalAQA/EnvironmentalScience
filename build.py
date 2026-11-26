@@ -88,9 +88,12 @@ def main():
     print(f"Bank: {len(questions)} questions, {len(essays)} essays")
 
     # revision notes from bank/notes_*.py
-    for m in pkgutil.iter_modules(bank.__path__):
-        if m.name.startswith("notes_"):
-            site.NOTES_ALL.update(importlib.import_module(f"bank.{m.name}").NOTES)
+    mods = [importlib.import_module(f"bank.{m.name}") for m in pkgutil.iter_modules(bank.__path__) if m.name.startswith("notes_")]
+    for mod in mods:
+        site.NOTES_ALL.update(getattr(mod, "NOTES", {}))
+    for mod in mods:   # second pass: DEEPER files add to an entry rather than replacing it
+        for slug, blocks in getattr(mod, "DEEPER", {}).items():
+            site.NOTES_ALL.setdefault(slug, {}).setdefault("deeper", []).extend(blocks)
     missing = [slug for slug in idx if slug not in site.NOTES_ALL]
     if missing:
         print("  ! no revision notes for:", ", ".join(missing))
