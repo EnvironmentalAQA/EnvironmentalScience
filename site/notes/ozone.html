@@ -140,6 +140,44 @@ ul.ind{margin:4px 0 8px 18px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.jump a{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sand);color:var(--moss);text-decoration:none;font-weight:600}.jump a:hover{background:var(--leaf-light)}
 .real .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}.real .row .ser{font-weight:700;color:var(--head);min-width:150px}.real .row .qn{color:var(--stone);min-width:70px}.real .row .t{flex:1 1 300px}
 .real .row a{font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sand);text-decoration:none;font-weight:600}
+/* paper builder */
+.bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;align-items:start}
+.bfield{display:flex;flex-direction:column;gap:7px}
+.bfield>label:first-child{font-weight:700;color:var(--head);font-size:.92rem}
+.bfield input[type=number]{font:inherit;font-size:1.3rem;font-family:Fraunces,serif;font-weight:700;color:var(--head);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);width:130px}
+.bfield input[type=range]{width:100%;max-width:260px;accent-color:var(--moss)}
+.bfield .hint{font-size:.85rem;color:var(--stone)}
+.bfield .opt{font-size:.9rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets .chip,.bphead .chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--sand);color:var(--moss);font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600}
+.presets .chip:hover,.bphead .chip:hover{background:var(--leaf-light);border-color:var(--leaf)}
+.bavail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--stone)}
+.bavail .warn{color:var(--bad);font-weight:600}
+.btn.primary[disabled]{opacity:.45;cursor:not-allowed}
+.bphead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:26px 0 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tcard .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:Fraunces,serif;font-size:1.03rem;color:var(--head);cursor:pointer;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tcard .th .pn{margin-left:auto;font-family:"Source Sans 3",sans-serif;font-size:.76rem;color:var(--stone);font-weight:600;white-space:nowrap}
+.tcard .subs{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.tcard .sub{display:block;font-size:.9rem;padding:4px 6px;border-radius:7px;cursor:pointer;line-height:1.35}
+.tcard .sub:hover{background:var(--sand)}
+.tcard .sub .cnt{display:block;font-size:.76rem;color:var(--stone);margin-left:21px}
+.bout{margin-top:10px}
+.bpaper-head{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--moss);border-radius:14px;padding:16px 22px;margin:26px 0 8px}
+.bpaper-head h2{margin:0 0 4px;font-size:1.5rem;color:var(--head)}
+.bpaper-head .meta{margin:0;font-size:.92rem;color:var(--stone)}
+.bpaper-head .meta .warn{color:var(--warn)}
+.bpaper-head .tools{position:static;box-shadow:none;border:0;padding:12px 0 0;margin:8px 0 0;border-top:1px solid var(--line);border-radius:0}
+.bsec{margin:18px 0 26px}
+.bsec>h3{font-family:Fraunces,serif;font-size:1.25rem;color:var(--head);margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bsec>h3 .m{font-size:.8rem;font-weight:700;color:var(--moss);background:var(--leaf-light);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px;font-family:"Source Sans 3",sans-serif}
+.bsec>h3:after{content:"";flex:1;height:1px;background:var(--line);min-width:30px}
+.bsec .sub{font-size:.9rem;color:var(--stone);margin:0 0 10px}.bsec .sub.empty{font-style:italic}
+.bsec .real .row label.aw{margin-left:auto;font-size:.82rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px}
+.bsec .real .row label.aw input{width:58px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
+@media(max-width:720px){.tgrid{grid-template-columns:1fr}}
 .plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Fraunces,serif;font-size:2rem;color:var(--moss)}
 table.list td .bar{height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;width:140px}table.list td .bar .ok{background:var(--ok)}table.list td .bar .wk{background:var(--warn)}
 @media(max-width:720px){header.top{position:static}header.top nav a{margin-left:12px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}
@@ -183,7 +221,7 @@ body{background:#fff;color:#000;font-size:12pt}.hero{background:#fff!important;c
 svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 </style>
 <script>try{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}catch(e){}</script></head><body >
-<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg><span>AQA Environmental Science</span></a><nav><a href="../index.html" class="">Topics</a><a href="../notes.html" class="on">Notes</a><a href="../papers.html" class="">Mock papers</a><a href="../official.html" class="">Past papers</a><a href="../practice.html" class="">Practice modes</a><a href="../planner.html" class="">Planner</a><a href="../search.html" class="">Search</a><button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">&#9790; Dark</button></nav></div></header>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg><span>AQA Environmental Science</span></a><nav><a href="../index.html" class="">Topics</a><a href="../notes.html" class="on">Notes</a><a href="../papers.html" class="">Mock papers</a><a href="../builder.html" class="">Build a paper</a><a href="../official.html" class="">Past papers</a><a href="../practice.html" class="">Practice modes</a><a href="../planner.html" class="">Planner</a><a href="../search.html" class="">Search</a><button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">&#9790; Dark</button></nav></div></header>
 <section class="hero p1 small"><div class="wrap"><div class="crumbs"><a href="../index.html">Topics</a><span>&rsaquo;</span><a href="../topic/physical.html">The physical environment</a><span>&rsaquo;</span><a href="../notes.html">Notes</a><span>&rsaquo;</span>Ozone depletion</div><h1>Ozone depletion</h1><p>Revision notes &middot; The physical environment &middot; AQA spec 3.2.1.3 &middot; R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 108-113</p><span class="pill">Paper 1</span><span class="pill">6 sections</span><span class="pill">1 diagram</span></div></section>
 <main><div class="wrap notes">
 <div class="summary">Stratospheric ozone absorbs ultraviolet light. CFCs and related gases release chlorine and bromine that catalyse its destruction, thinning the ozone layer and producing the Antarctic 'hole'. The Montreal Protocol phased out the gases and the layer is slowly recovering - the clearest example of a global environmental problem tackled successfully.</div>
@@ -207,7 +245,7 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 </div>
 <p class="note">These notes are written from R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018) - the page numbers on each heading are where to read the original. Diagrams are redrawn, not copied. AQA question references show where the topic has come up in real papers.</p>
 </div></main>
-<footer><div class="wrap">Original practice questions and mark schemes written to the AQA A-level Environmental Science (7447) specification. Every question cites the printed page numbers of R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018). AQA past papers are &copy; AQA. Progress, scores and timers are saved only in this browser. &nbsp;&middot;&nbsp; <a href="../index.html">Topics</a> &middot; <a href="../papers.html">Mock papers</a> &middot; <a href="../official.html">Past papers</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../practice.html">Practice modes</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../pastq.html">Real questions by topic</a> &middot; <a href="../planner.html">Planner</a> &middot; <a href="../search.html">Search</a><div style="margin-top:10px;color:#fff">Created by Haden Stanley</div></div></footer>
+<footer><div class="wrap">Original practice questions and mark schemes written to the AQA A-level Environmental Science (7447) specification. Every question cites the printed page numbers of R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018). AQA past papers are &copy; AQA. Progress, scores and timers are saved only in this browser. &nbsp;&middot;&nbsp; <a href="../index.html">Topics</a> &middot; <a href="../papers.html">Mock papers</a> &middot; <a href="../builder.html">Build a paper</a> &middot; <a href="../official.html">Past papers</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../practice.html">Practice modes</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../pastq.html">Real questions by topic</a> &middot; <a href="../planner.html">Planner</a> &middot; <a href="../search.html">Search</a><div style="margin-top:10px;color:#fff">Created by Haden Stanley</div></div></footer>
 <script>
 (function(){
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};

@@ -155,6 +155,44 @@ ul.ind{margin:4px 0 8px 18px}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.jump a{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sand);color:var(--moss);text-decoration:none;font-weight:600}.jump a:hover{background:var(--leaf-light)}
 .real .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}.real .row .ser{font-weight:700;color:var(--head);min-width:150px}.real .row .qn{color:var(--stone);min-width:70px}.real .row .t{flex:1 1 300px}
 .real .row a{font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sand);text-decoration:none;font-weight:600}
+/* paper builder */
+.bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
+.brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;align-items:start}
+.bfield{display:flex;flex-direction:column;gap:7px}
+.bfield>label:first-child{font-weight:700;color:var(--head);font-size:.92rem}
+.bfield input[type=number]{font:inherit;font-size:1.3rem;font-family:Fraunces,serif;font-weight:700;color:var(--head);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);width:130px}
+.bfield input[type=range]{width:100%;max-width:260px;accent-color:var(--moss)}
+.bfield .hint{font-size:.85rem;color:var(--stone)}
+.bfield .opt{font-size:.9rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.presets{display:flex;gap:6px;flex-wrap:wrap}
+.presets .chip,.bphead .chip{border:1px solid var(--line);border-radius:999px;padding:3px 12px;background:var(--sand);color:var(--moss);font-size:.82rem;cursor:pointer;font-family:inherit;font-weight:600}
+.presets .chip:hover,.bphead .chip:hover{background:var(--leaf-light);border-color:var(--leaf)}
+.bavail{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;color:var(--stone)}
+.bavail .warn{color:var(--bad);font-weight:600}
+.btn.primary[disabled]{opacity:.45;cursor:not-allowed}
+.bphead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:26px 0 10px}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.tcard .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:Fraunces,serif;font-size:1.03rem;color:var(--head);cursor:pointer;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tcard .th .pn{margin-left:auto;font-family:"Source Sans 3",sans-serif;font-size:.76rem;color:var(--stone);font-weight:600;white-space:nowrap}
+.tcard .subs{display:flex;flex-direction:column;gap:3px;margin-top:8px}
+.tcard .sub{display:block;font-size:.9rem;padding:4px 6px;border-radius:7px;cursor:pointer;line-height:1.35}
+.tcard .sub:hover{background:var(--sand)}
+.tcard .sub .cnt{display:block;font-size:.76rem;color:var(--stone);margin-left:21px}
+.bout{margin-top:10px}
+.bpaper-head{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--moss);border-radius:14px;padding:16px 22px;margin:26px 0 8px}
+.bpaper-head h2{margin:0 0 4px;font-size:1.5rem;color:var(--head)}
+.bpaper-head .meta{margin:0;font-size:.92rem;color:var(--stone)}
+.bpaper-head .meta .warn{color:var(--warn)}
+.bpaper-head .tools{position:static;box-shadow:none;border:0;padding:12px 0 0;margin:8px 0 0;border-top:1px solid var(--line);border-radius:0}
+.bsec{margin:18px 0 26px}
+.bsec>h3{font-family:Fraunces,serif;font-size:1.25rem;color:var(--head);margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bsec>h3 .m{font-size:.8rem;font-weight:700;color:var(--moss);background:var(--leaf-light);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px;font-family:"Source Sans 3",sans-serif}
+.bsec>h3:after{content:"";flex:1;height:1px;background:var(--line);min-width:30px}
+.bsec .sub{font-size:.9rem;color:var(--stone);margin:0 0 10px}.bsec .sub.empty{font-style:italic}
+.bsec .real .row label.aw{margin-left:auto;font-size:.82rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px}
+.bsec .real .row label.aw input{width:58px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
+@media(max-width:720px){.tgrid{grid-template-columns:1fr}}
 .plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Fraunces,serif;font-size:2rem;color:var(--moss)}
 table.list td .bar{height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;width:140px}table.list td .bar .ok{background:var(--ok)}table.list td .bar .wk{background:var(--warn)}
 @media(max-width:720px){header.top{position:static}header.top nav a{margin-left:12px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}
@@ -334,14 +372,14 @@ PAPERS_JS = r"""
 
 def page(title, body, root="", active="", extra_js="", body_attrs=""):
     nav = "".join(f'<a href="{root}{h}" class="{"on" if active == h else ""}">{t}</a>' for h, t in
-                  [("index.html", "Topics"), ("notes.html", "Notes"), ("papers.html", "Mock papers"), ("official.html", "Past papers"), ("practice.html", "Practice modes"),
-                   ("planner.html", "Planner"), ("search.html", "Search")])
+                  [("index.html", "Topics"), ("notes.html", "Notes"), ("papers.html", "Mock papers"), ("builder.html", "Build a paper"),
+                   ("official.html", "Past papers"), ("practice.html", "Practice modes"), ("planner.html", "Planner"), ("search.html", "Search")])
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} - AQA Environmental Science</title><style>{CSS}</style>
 <script>try{{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}}catch(e){{}}</script></head><body {body_attrs}>
 <header class="top"><div class="wrap"><a class="brand" href="{root}index.html">{LEAF}<span>AQA Environmental Science</span></a><nav>{nav}<button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">&#9790; Dark</button></nav></div></header>
 {body}
-<footer><div class="wrap">Original practice questions and mark schemes written to the AQA A-level Environmental Science (7447) specification. Every question cites the printed page numbers of {html.escape(BOOK)}. AQA past papers are &copy; AQA. Progress, scores and timers are saved only in this browser. &nbsp;&middot;&nbsp; <a href="{root}index.html">Topics</a> &middot; <a href="{root}papers.html">Mock papers</a> &middot; <a href="{root}official.html">Past papers</a> &middot; <a href="{root}essays.html">Essay bank</a> &middot; <a href="{root}practice.html">Practice modes</a> &middot; <a href="{root}essays.html">Essay bank</a> &middot; <a href="{root}pastq.html">Real questions by topic</a> &middot; <a href="{root}planner.html">Planner</a> &middot; <a href="{root}search.html">Search</a><div style="margin-top:10px;color:#fff">Created by Haden Stanley</div></div></footer>
+<footer><div class="wrap">Original practice questions and mark schemes written to the AQA A-level Environmental Science (7447) specification. Every question cites the printed page numbers of {html.escape(BOOK)}. AQA past papers are &copy; AQA. Progress, scores and timers are saved only in this browser. &nbsp;&middot;&nbsp; <a href="{root}index.html">Topics</a> &middot; <a href="{root}papers.html">Mock papers</a> &middot; <a href="{root}builder.html">Build a paper</a> &middot; <a href="{root}official.html">Past papers</a> &middot; <a href="{root}essays.html">Essay bank</a> &middot; <a href="{root}practice.html">Practice modes</a> &middot; <a href="{root}essays.html">Essay bank</a> &middot; <a href="{root}pastq.html">Real questions by topic</a> &middot; <a href="{root}planner.html">Planner</a> &middot; <a href="{root}search.html">Search</a><div style="margin-top:10px;color:#fff">Created by Haden Stanley</div></div></footer>
 <script>{JS}</script>{extra_js}</body></html>"""
 
 
@@ -683,7 +721,7 @@ def index_page(sets_by_sub, counts):
     body = [hero("Environmental Science A-level revision",
                  f"Questions by topic, full mock papers and official past papers for AQA 7447, organised exactly as the specification. Every question is referenced to the page of the approved textbook ({html.escape(BOOK)}).")]
     body.append('<main><div class="wrap">')
-    body.append('<p class="note" style="margin-bottom:18px"><b>New:</b> <a href="notes.html">revision notes for every subtopic</a> - the whole course summarised under the book\'s headings with page numbers and diagrams.</p><div class="grid4">'
+    body.append('<p class="note" style="margin-bottom:18px"><b>New:</b> <a href="builder.html">build your own paper</a> - choose any topics and a mark total and get a paper in two sections, real AQA questions and practice ones. Also <a href="notes.html">revision notes for every subtopic</a>, summarised under the book\'s headings with page numbers and diagrams.</p><div class="grid4">'
                 f'<div class="card"><div class="stat">{counts["questions"]}</div><h3>Questions by topic</h3><p>Across {counts["subtopics"]} subtopics, each with an AQA-format question paper PDF and a separate mark-scheme PDF.</p><a class="btn" href="#topics">Browse topics</a></div>'
                 f'<div class="card"><div class="stat">{counts["papers"]}</div><h3>Mock papers</h3><p>Full 3-hour papers (120 marks) with an exam timer and self-marking scorecard.</p><a class="btn" href="papers.html">Open mock papers</a></div>'
                 f'<div class="card"><div class="stat">{counts["official"]}</div><h3>Official AQA papers</h3><p>Real question papers and mark schemes for every series so far (plus the specimen papers), grouped by year and paper.</p><a class="btn ghost" href="official.html">Open past papers</a></div>'
@@ -852,7 +890,41 @@ def qdata_js(sets_by_sub):
     for r in rows:
         r["html"] = r["html"].replace('href="../subtopic/', 'href="subtopic/')
     topics = [{"slug": t["slug"], "name": t["name"], "paper": pno} for pno, paper in PAPERS.items() for t in paper["topics"]]
-    return "window.QBANK=" + json.dumps(rows, ensure_ascii=False) + ";\nwindow.QTOPICS=" + json.dumps(topics, ensure_ascii=False) + ";\n"
+    return ("window.QBANK=" + json.dumps(rows, ensure_ascii=False) +
+            ";\nwindow.QTOPICS=" + json.dumps(topics, ensure_ascii=False) +
+            ";\nwindow.QTREE=" + json.dumps(spec_tree(), ensure_ascii=False) +
+            ";\nwindow.QOFFICIAL=" + json.dumps(official_data(), ensure_ascii=False) + ";\n")
+
+
+def spec_tree():
+    """The specification topics and their subtopics, de-duplicated (research is in both papers)."""
+    out, seen = [], set()
+    for pno, paper in PAPERS.items():
+        for t in paper["topics"]:
+            if t["slug"] in seen:
+                for o in out:          # research methods is sat on both papers
+                    if o["slug"] == t["slug"] and pno not in o["papers"]:
+                        o["papers"].append(pno)
+                continue
+            seen.add(t["slug"])
+            out.append({"slug": t["slug"], "name": t["name"], "spec": t["spec"], "papers": [pno],
+                        "subs": [{"slug": sl, "name": nm, "spec": sp} for sl, nm, sp, _pg in t["subtopics"]]})
+    return out
+
+
+def official_data():
+    """Every question in the published AQA papers, as data the paper builder can select from."""
+    idx = subtopic_index()
+    out = []
+    for fname, entries in OFFICIAL_INDEX.items():
+        ms = _ms_for(fname, OFFICIAL_FILES) or ""
+        for qn, page, marks, sub, title in entries:
+            if sub not in idx:
+                continue
+            out.append({"f": fname, "ms": ms, "qn": qn, "pg": page, "marks": marks, "sub": sub,
+                        "subname": idx[sub]["name"], "tslug": idx[sub]["topic_slug"], "paper": int(fname[8]),
+                        "series": _series_label(fname), "title": title, "essay": 1 if qn == 11 else 0})
+    return out
 
 
 QUICKFIRE_JS = r"""
@@ -980,6 +1052,219 @@ def official_counts():
     return c
 
 
+BUILDER_JS = r"""
+(function(){
+const LS=window.ES.LS,SV=window.ES.SV;const $=s=>document.querySelector(s);
+const TREE=window.QTREE,BANK=window.QBANK,REAL=window.QOFFICIAL;
+const cfg=Object.assign({subs:[],marks:70,mix:50,essay:false},LS('envsci.builder')||{});
+const picker=$('#bPick');
+
+/* ---- topic / subtopic picker ---- */
+const realCount={};REAL.forEach(r=>realCount[r.sub]=(realCount[r.sub]||0)+1);
+const genCount={};BANK.forEach(q=>genCount[q.sub]=(genCount[q.sub]||0)+1);
+TREE.forEach(t=>{
+  const card=document.createElement('div');card.className='tcard';
+  card.innerHTML='<label class="th"><input type="checkbox" data-topic="'+t.slug+'"> <b>'+t.spec+'</b> '+t.name+
+    ' <span class="pn">Paper '+t.papers.join(' &amp; ')+'</span></label><div class="subs"></div>';
+  const box=card.querySelector('.subs');
+  t.subs.forEach(sb=>{
+    const g=genCount[sb.slug]||0,r=realCount[sb.slug]||0;
+    const l=document.createElement('label');l.className='sub';
+    l.innerHTML='<input type="checkbox" data-sub="'+sb.slug+'"> '+sb.name+
+      ' <span class="cnt">'+sb.spec+' &middot; '+g+' generated &middot; '+r+' real</span>';
+    box.appendChild(l);
+  });
+  picker.appendChild(card);
+});
+const subBoxes=[...picker.querySelectorAll('[data-sub]')],topBoxes=[...picker.querySelectorAll('[data-topic]')];
+function subsOf(slug){const t=TREE.find(x=>x.slug===slug);return t?t.subs.map(s=>s.slug):[];}
+function syncTopics(){topBoxes.forEach(tb=>{const ss=subsOf(tb.dataset.topic).map(sl=>subBoxes.find(b=>b.dataset.sub===sl));
+  const on=ss.filter(b=>b.checked).length;tb.checked=on===ss.length;tb.indeterminate=on>0&&on<ss.length;});}
+topBoxes.forEach(tb=>tb.onchange=()=>{subsOf(tb.dataset.topic).forEach(sl=>{const b=subBoxes.find(x=>x.dataset.sub===sl);if(b)b.checked=tb.checked;});save();paint();});
+subBoxes.forEach(b=>b.onchange=()=>{syncTopics();save();paint();});
+$('#bAll').onclick=()=>{subBoxes.forEach(b=>b.checked=true);syncTopics();save();paint();};
+$('#bNone').onclick=()=>{subBoxes.forEach(b=>b.checked=false);syncTopics();save();paint();};
+
+/* ---- controls ---- */
+const marksIn=$('#bMarks'),mixIn=$('#bMix'),essayIn=$('#bEssay');
+marksIn.value=cfg.marks;mixIn.value=cfg.mix;essayIn.checked=!!cfg.essay;
+cfg.subs.forEach(sl=>{const b=subBoxes.find(x=>x.dataset.sub===sl);if(b)b.checked=true;});
+syncTopics();
+function chosen(){return subBoxes.filter(b=>b.checked).map(b=>b.dataset.sub);}
+function save(){cfg.subs=chosen();cfg.marks=+marksIn.value||70;cfg.mix=+mixIn.value;cfg.essay=essayIn.checked;SV('envsci.builder',cfg);}
+[marksIn,mixIn,essayIn].forEach(el=>el.addEventListener('input',()=>{save();paint();}));
+function paint(){
+  const subs=chosen();const g=BANK.filter(q=>subs.includes(q.sub)),r=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const gm=g.reduce((a,q)=>a+q.marks,0),rm=r.reduce((a,q)=>a+q.marks,0);
+  $('#bAvail').innerHTML=subs.length?('<b>'+subs.length+'</b> subtopic'+(subs.length===1?'':'s')+' selected &middot; '+
+     g.length+' generated questions ('+gm+' marks) &middot; '+r.length+' real AQA questions ('+rm+' marks) to choose from')
+    :'<span class="warn">Choose at least one topic or subtopic above.</span>';
+  const t=+marksIn.value||0;$('#bTime').textContent=t?Math.round(t*1.5)+' min at exam pace':'';
+  $('#bMixL').textContent=mixIn.value+'% real / '+(100-mixIn.value)+'% generated';
+  $('#bGo').disabled=!subs.length;
+}
+
+/* ---- choosing questions to hit a mark target ---- */
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function selectTo(pool,target){
+  if(!pool.length||target<=0)return [];
+  let best=null;
+  for(let attempt=0;attempt<400;attempt++){
+    const cand=shuffle(pool.slice()),out=[],used={};let got=0;
+    for(const q of cand){
+      if(got>=target)break;
+      if(q.marks>target-got)continue;
+      if(used[q.sub]&&Object.keys(used).length<new Set(cand.map(x=>x.sub)).size)continue;
+      out.push(q);used[q.sub]=1;got+=q.marks;
+    }
+    for(const q of cand){                       /* second pass: allow a repeated subtopic */
+      if(got>=target)break;
+      if(out.includes(q)||q.marks>target-got)continue;
+      out.push(q);got+=q.marks;
+    }
+    const score=[Math.abs(target-got),out.length-Object.keys(used).length];
+    if(!best||score[0]<best.score[0]||(score[0]===best.score[0]&&score[1]<best.score[1]))best={out:out,got:got,score:score};
+    if(best.score[0]===0&&best.score[1]===0)break;
+  }
+  return best.out;
+}
+
+/* ---- build ---- */
+function build(){
+  save();
+  const subs=chosen();if(!subs.length)return;
+  const target=Math.max(5,+marksIn.value||70);
+  const realPool=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const genPool=BANK.filter(q=>subs.includes(q.sub)&&(essayIn.checked||q.marks<25));
+  let tReal=Math.round(target*(+mixIn.value)/100/5)*5;
+  let tGen=target-tReal;
+  let A=selectTo(realPool,tReal),B=selectTo(genPool,tGen);
+  const aM=A.reduce((a,q)=>a+q.marks,0);
+  if(aM<tReal){B=selectTo(genPool,target-aM);}      /* not enough real questions: top up from the bank */
+  const bM=B.reduce((a,q)=>a+q.marks,0);
+  if(bM<target-aM){A=selectTo(realPool,target-bM);} /* and the other way round */
+  render(A,B,target,subs);
+}
+function titleFor(subs){
+  const tops=TREE.filter(t=>t.subs.some(s=>subs.includes(s.slug)));
+  const whole=tops.filter(t=>t.subs.every(s=>subs.includes(s.slug)));
+  if(whole.length===tops.length&&tops.length)return tops.map(t=>t.spec+' '+t.name).join(' + ');
+  const names=[];TREE.forEach(t=>t.subs.forEach(s=>{if(subs.includes(s.slug))names.push(s.name);}));
+  return names.length<=3?names.join(' + '):names.length+' subtopics from '+tops.map(t=>t.spec).join(', ');
+}
+function partMarks(mp){const m=/(\d+)\s*mark/.exec(mp.querySelector('.mtot').textContent);return m?+m[1]:0;}
+function render(A,B,target,subs){
+  const aM=A.reduce((a,q)=>a+q.marks,0),bM=B.reduce((a,q)=>a+q.marks,0),tot=aM+bM;
+  const out=$('#bOut');out.innerHTML='';
+  const head=document.createElement('div');head.className='bpaper-head';
+  head.innerHTML='<h2>'+titleFor(subs)+'</h2><p class="meta"><b>'+tot+' marks</b> &middot; suggested time '+Math.round(tot*1.5)+
+    ' minutes &middot; Section A '+aM+' marks from real AQA papers, Section B '+bM+' marks from the practice bank'+
+    (tot!==target?' <span class="warn">(asked for '+target+'; '+tot+' is the closest the selected topics allow)</span>':'')+
+    '</p><div class="tools noprint"><span class="time" id="bClock">0:00:00</span><button type="button" class="primary" id="bStart">Start</button>'+
+    '<button type="button" id="bReset">Reset timer</button><span class="score">Score <b id="bScoreN">0</b>/'+tot+
+    ' <span class="pct" id="bScoreP">0%</span></span><button type="button" data-reveal="1">Show all mark schemes</button>'+
+    '<button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button></div>';
+  out.appendChild(head);
+
+  const secA=document.createElement('section');secA.className='bsec';
+  secA.innerHTML='<h3>Section A &middot; Real AQA questions <span class="m">'+aM+' marks</span></h3>'+
+    (A.length?'<p class="sub">Straight from the published papers. Each link opens the official question paper at the right page, and its mark scheme. Write your answers on paper, then enter the marks you award yourself.</p>'
+             :'<p class="sub empty">No real AQA questions have been set on the subtopics you chose, so the whole paper is from the practice bank.</p>');
+  const rl=document.createElement('div');rl.className='real';
+  A.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='row';
+    d.innerHTML='<span class="ser">A'+(i+1)+' &middot; '+q.series+' &middot; Paper '+q.paper+'</span>'+
+      '<span class="qn">'+(q.essay?'Essay':'Q'+q.qn)+' &middot; '+q.marks+' marks</span>'+
+      '<span class="t">'+q.title+'<br><i>'+q.subname+'</i></span>'+
+      '<a href="official/'+q.f+'#page='+q.pg+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
+      (q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':'')+
+      '<label class="aw">Marks <input class="bscore" type="number" min="0" max="'+q.marks+'" step="1"> / '+q.marks+'</label>';
+    rl.appendChild(d);
+  });
+  if(A.length)secA.appendChild(rl);
+  out.appendChild(secA);
+
+  const secB=document.createElement('section');secB.className='bsec';
+  secB.innerHTML='<h3>Section B &middot; Practice questions <span class="m">'+bM+' marks</span></h3>'+
+    (B.length?'<p class="sub">Written to the specification from the textbook, with full mark schemes. Tick the marking points you made and the marks fill in themselves.</p>'
+             :'<p class="sub empty">You asked for real AQA questions only, so this section is empty. Move the mix slider left to add practice questions with mark schemes.</p>');
+  out.appendChild(secB);
+  B.forEach((q,i)=>{
+    const w=document.createElement('div');w.innerHTML=q.html;const card=w.firstElementChild;
+    const num=card.querySelector('.num');if(num)num.textContent='Question B'+(i+1);
+    const nn=String(i+1).padStart(2,'0');   /* renumber the parts to this paper, not the topic set */
+    card.querySelectorAll('.pn,.mspart .msh b').forEach(el=>el.textContent=el.textContent.replace(/^\d+/,nn));
+    const lnk=card.querySelector('[data-copy]');if(lnk)lnk.remove();
+    card.dataset.status=(window.ES.prog()[q.id]||0);
+    card.querySelectorAll('.mspart').forEach(mp=>{
+      const n=partMarks(mp);if(!n)return;
+      const aw=document.createElement('div');aw.className='aw';
+      aw.innerHTML='<label>Marks awarded <input class="aw-in bscore" type="number" min="0" max="'+n+'" step="1"></label> / '+n;
+      mp.appendChild(aw);
+    });
+    secB.appendChild(card);
+  });
+
+  /* score */
+  const sN=document.getElementById('bScoreN'),sP=document.getElementById('bScoreP');
+  function total(){let t=0;out.querySelectorAll('.bscore').forEach(i=>t+=Math.max(0,Math.min(+i.max,+i.value||0)));return t;}
+  out.addEventListener('input',e=>{if(!e.target.classList.contains('bscore'))return;
+    sN.textContent=total();sP.textContent=tot?Math.round(100*total()/tot)+'%':'0%';});
+
+  /* reveal + print buttons inside the generated paper */
+  head.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{const ms=b.dataset.print==='ms';
+    document.body.classList.toggle('print-ms',ms);out.querySelectorAll('details.ms').forEach(d=>d.open=ms);window.print();});
+  head.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const open=b.dataset.reveal==='1';
+    out.querySelectorAll('details.ms').forEach(d=>d.open=open);b.dataset.reveal=open?'0':'1';
+    b.textContent=open?'Hide all mark schemes':'Show all mark schemes';});
+
+  /* timer */
+  let secs=Math.round(tot*1.5)*60,running=false,at=0;
+  const disp=document.getElementById('bClock'),btn=document.getElementById('bStart');
+  const left=()=>running?Math.max(0,secs-Math.floor((Date.now()-at)/1000)):secs;
+  const fmt=s=>Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  function tick(){const l=left();disp.textContent=fmt(l);disp.classList.toggle('low',l<5*60);
+    btn.textContent=running?'Pause':(l===Math.round(tot*1.5)*60?'Start':'Resume');if(running&&l===0){running=false;secs=0;}}
+  btn.onclick=()=>{if(running){secs=left();running=false;}else{if(secs===0)return;running=true;at=Date.now();}tick();};
+  document.getElementById('bReset').onclick=()=>{secs=Math.round(tot*1.5)*60;running=false;tick();};
+  tick();setInterval(tick,1000);
+  if(window.ES.paint)window.ES.paint();
+  out.scrollIntoView({behavior:'smooth',block:'start'});
+}
+$('#bGo').onclick=build;
+paint();
+})();
+"""
+
+
+def builder_page():
+    body = [hero("Build your own paper", "Pick the topics you want to revise, set a mark total, and get a paper made for you: "
+                 "<b>Section A</b> of real questions from the published AQA papers and <b>Section B</b> of practice questions with "
+                 "full mark schemes. Nothing is fixed - shuffle it as often as you like, and your choices are remembered in this browser.")]
+    body.append('<main><div class="wrap">')
+    body.append('<div class="bctl noprint"><div class="brow"><div class="bfield"><label for="bMarks">Total marks</label>'
+                '<input type="number" id="bMarks" min="5" max="200" step="5" value="70">'
+                '<div class="presets">' + "".join(f'<button type="button" class="chip" data-m="{m}">{m}</button>' for m in (25, 40, 55, 70, 95)) +
+                '</div><span class="hint" id="bTime"></span></div>'
+                '<div class="bfield"><label for="bMix">Mix of questions</label>'
+                '<input type="range" id="bMix" min="0" max="100" step="25" value="50">'
+                '<span class="hint" id="bMixL"></span></div>'
+                '<div class="bfield"><label>Options</label>'
+                '<label class="opt"><input type="checkbox" id="bEssay"> Allow 25-mark essays</label>'
+                '<button type="button" class="btn primary" id="bGo">Build the paper</button></div></div>'
+                '<div class="bavail" id="bAvail"></div></div>')
+    body.append('<div class="bpick noprint"><div class="bphead"><h2 class="sec" style="margin:0">Choose your topics</h2>'
+                '<span><button type="button" class="chip" id="bAll">Select all</button> '
+                '<button type="button" class="chip" id="bNone">Clear</button></span></div><div id="bPick" class="tgrid"></div></div>')
+    body.append('<div id="bOut" class="bout"></div>')
+    body.append("</div></main>")
+    extra = ('<script src="qdata.js"></script><script>'
+             "document.querySelectorAll('.presets .chip').forEach(b=>b.onclick=()=>{const i=document.getElementById('bMarks');"
+             "i.value=b.dataset.m;i.dispatchEvent(new Event('input',{bubbles:true}));});"
+             + BUILDER_JS + "</script>")
+    return page("Build your own paper", "\n".join(body), active="builder.html", extra_js=extra)
+
+
 def pastq_page():
     idx = subtopic_index()
     counts = official_counts()
@@ -1061,6 +1346,7 @@ def practice_page(counts):
         ("&#128214;", "Model answers", "essays.html", "Every 9-mark question has a Level 3 model answer beside a weaker one, with notes on what makes the difference - open <i>Model answers</i> inside its mark scheme. Two full Level 5 essays are in the essay bank."),
         ("&#128218;", "Revision notes", "notes.html", "Full notes for all 43 subtopics under the textbook's own headings with page references, redrawn diagrams, key numbers and a list of how each topic has been examined."),
         ("&#127891;", "Real questions by topic", "pastq.html", "All 132 questions from the published AQA papers indexed by subtopic, each linking to the official paper and mark scheme."),
+        ("&#9986;", "Build your own paper", "builder.html", "Pick any combination of topics and a mark total and get a paper made for you, in two sections: real questions from the published AQA papers, and practice questions with full mark schemes. Shuffle it as often as you like."),
         ("&#9203;", "Timed mock papers", "papers.html", f"{counts['papers']} generated papers in exact AQA format with a 3-hour timer and a self-marking scorecard."),
     ]
     body = [hero("Practice modes", "Different ways to use the same question bank. Read-and-check is the default everywhere; the modes below are there when you want retrieval practice, drills or timed conditions.")]

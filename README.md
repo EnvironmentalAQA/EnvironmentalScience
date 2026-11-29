@@ -96,6 +96,14 @@ They are grouped by series and paper on `site/official.html`.
 - **Quick-fire** (`quickfire.html`) - one random question at a time filtered by paper / topic / marks, skipping
   questions already marked secure. Keyboard: N or space = next, M = mark scheme, 1 = needs work, 2 = secure.
   Topic hub pages link straight into quick-fire for that topic (`quickfire.html?topic=pollution`).
+- **Build your own paper** (`builder.html`) - pick any combination of specification topics or individual subtopics,
+  set a mark total and a mix, and the page assembles a paper in the browser in two sections: **Section A** of real
+  questions from the published AQA papers, each linking to the official PDF at the right page and to its mark scheme,
+  and **Section B** of practice questions rendered in full with their mark schemes. A randomised search hits the mark
+  target exactly where the chosen topics allow and says so when they do not, spreading questions across subtopics
+  before repeating one. Comes with a timer at exam pace (1.5 min/mark), a self-marking total across both sections, and
+  print buttons. Choices are saved in the browser; "Build the paper" again reshuffles. Data comes from `window.QTREE`
+  and `window.QOFFICIAL` in `qdata.js` (see `spec_tree()` and `official_data()` in `gen/site.py`).
 - **Timed mock papers with self-marking** - the mock-papers page lists Paper 1 and Paper 2 **side by side**,
   one line per set with its sticky paper heading, so neither has to be scrolled past to reach the other;
   each row opens its own topic breakdown. *Sit online* gives a 3-hour countdown (pause / resume / reset,

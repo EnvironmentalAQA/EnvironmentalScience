@@ -177,6 +177,8 @@ def main():
     # question data for the quick-fire and search pages (plain JS so it works from file://)
     with open(os.path.join(SITE, "qdata.js"), "w", encoding="utf-8") as f:
         f.write(site.qdata_js(sets_by_sub))
+    with open(os.path.join(SITE, "builder.html"), "w", encoding="utf-8") as f:
+        f.write(site.builder_page())
     with open(os.path.join(SITE, "quickfire.html"), "w", encoding="utf-8") as f:
         f.write(site.quickfire_page())
     with open(os.path.join(SITE, "search.html"), "w", encoding="utf-8") as f:
