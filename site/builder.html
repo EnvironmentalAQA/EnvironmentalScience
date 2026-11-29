@@ -178,6 +178,60 @@ ul.ind{margin:4px 0 8px 18px}
 .bsec .real .row label.aw{margin-left:auto;font-size:.82rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px}
 .bsec .real .row label.aw input{width:58px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
 @media(max-width:720px){.tgrid{grid-template-columns:1fr}}
+/* boxed AQA question numbers + printable paper */
+.qbox{display:inline-flex;gap:2px;vertical-align:middle;white-space:nowrap}
+.qbox>span{display:inline-block;min-width:1.15em;padding:0 3px;border:1px solid var(--head);border-radius:2px;text-align:center;font-family:Fraunces,serif;font-weight:700;line-height:1.35}
+.qbox>span.dot{border:0;min-width:.3em;padding:0}
+.bsec .real .row .ser .qbox>span{border-color:var(--stone)}
+.pdfdoc{display:none}
+@media screen{body.pdfmode>:not(#bPrint){display:none!important}body.pdfmode #bPrint{display:block;max-width:820px;margin:0 auto;padding:30px}}
+@media print{body.pdfmode>:not(#bPrint){display:none!important}body.pdfmode #bPrint{display:block}
+ body.pdfmode{background:#fff;color:#000;font-size:11pt;font-family:Arial,Helvetica,sans-serif}
+ #bPrint .qbox>span{border-color:#000}
+ #bPrint .pq{page-break-inside:auto}
+ #bPrint .ppart{page-break-inside:avoid}
+ #bPrint .pcover{page-break-after:always}
+ #bPrint svg.chart,#bPrint table.data{page-break-inside:avoid}
+}
+#bPrint{color:#000;background:#fff;line-height:1.45}
+#bPrint .pcover{border:1px solid #000;padding:26px 30px;margin-bottom:22px}
+#bPrint .pc-top{font-size:1.1rem}
+#bPrint .pcover h1{font-family:Arial,Helvetica,sans-serif;font-size:1.9rem;letter-spacing:.01em;margin:2px 0 6px;color:#000}
+#bPrint .pc-sub{font-size:.95rem;margin-bottom:4px}
+#bPrint .pc-topics{font-weight:700;font-size:1.05rem;margin:10px 0 16px}
+#bPrint table.pc-info{border-collapse:collapse;width:100%;margin-bottom:14px}
+#bPrint table.pc-info th,#bPrint table.pc-info td{border:1px solid #000;padding:5px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+#bPrint table.pc-info th{width:130px;background:#f2f2f2;white-space:nowrap}
+#bPrint .pc-note{font-size:.88rem;border-left:3px solid #000;padding:4px 0 4px 10px;margin-bottom:18px}
+#bPrint .pc-name{display:flex;gap:30px;margin-top:22px}
+#bPrint .pc-name span{flex:1;border-bottom:1px solid #000;padding-bottom:22px;font-size:.85rem}
+#bPrint h2.psec{font-size:1.15rem;border-bottom:2px solid #000;padding-bottom:4px;margin:26px 0 12px;color:#000;font-family:Arial,Helvetica,sans-serif}
+#bPrint .pq{margin:0 0 20px}
+#bPrint .pqh{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px}
+#bPrint .pqt{flex:1;min-width:0}
+#bPrint .pqt p{margin:0 0 7px}
+#bPrint .pmk{font-weight:700;white-space:nowrap;font-size:.9rem}
+#bPrint .popen{font-size:.86rem}
+#bPrint .ppart{margin:0 0 14px}
+#bPrint .alines{margin:6px 0 0}
+#bPrint .aline{border-bottom:1px dotted #777;height:1.65em}
+#bPrint ul.plabels{list-style:none;margin:6px 0 0;padding:0}
+#bPrint ul.plabels li{font-weight:700;border-bottom:1px dotted #777;padding:0 0 2px;margin:10px 0 0}
+#bPrint ul.mcq{list-style:none;padding-left:4px}
+#bPrint table.data{border-collapse:collapse;margin:10px auto}
+#bPrint table.data th,#bPrint table.data td{border:1px solid #000;padding:4px 10px;text-align:center;font-size:.88rem}
+#bPrint .cap{text-align:center;font-weight:700;margin:10px 0 2px}
+#bPrint svg.chart{max-width:460px;display:block;margin:6px auto}
+#bPrint .pms .pmsb{border:1px solid #000;padding:8px 12px;font-size:.9rem}
+#bPrint .pms .mspart{border:0;border-top:1px solid #bbb;border-radius:0;padding:8px 0;margin:0;background:none}
+#bPrint .pms .mspart:first-child{border-top:0}
+#bPrint .pms button.mk{background:#fff;color:#000;border:1px solid #000;cursor:default}
+#bPrint .pend{text-align:center;font-weight:700;margin:24px 0;letter-spacing:.06em}
+#bPrint .pdfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:20px;font-size:.9rem;color:var(--ink)}
+#bPrint .pdfbar span{color:var(--stone);flex:1;min-width:200px}
+#bPrint .pdfbar button{font-family:inherit;font-size:.88rem;padding:6px 14px;border-radius:8px;border:1px solid var(--moss);background:transparent;color:var(--moss);cursor:pointer}#bPrint .pdfbar button.primary{background:var(--moss);color:#fff}
+#bPrint .mtag{background:none;border:1px solid #888;color:#000}
+#bPrint .tol{background:none!important;border:1px solid #999!important}#bPrint .tol>b{color:#000}
 .plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Fraunces,serif;font-size:2rem;color:var(--moss)}
 table.list td .bar{height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;width:140px}table.list td .bar .ok{background:var(--ok)}table.list td .bar .wk{background:var(--warn)}
 @media(max-width:720px){header.top{position:static}header.top nav a{margin-left:12px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}
@@ -419,6 +473,99 @@ function titleFor(subs){
   return names.length<=3?names.join(' + '):names.length+' subtopics from '+tops.map(t=>t.spec).join(', ');
 }
 function partMarks(mp){const m=/(\d+)\s*mark/.exec(mp.querySelector('.mtot').textContent);return m?+m[1]:0;}
+function num2(n){return String(n).padStart(2,'0');}
+function boxNum(t){return '<span class="qbox">'+[...String(t)].map(c=>c==='.'?'<span class="dot">.</span>':'<span>'+c+'</span>').join('')+'</span>';}
+function answerLines(marks,kind){
+  let n=kind==='essay'?30:(kind==='level'?16:Math.max(2,marks*2));
+  if(kind==='calc')n=Math.max(3,marks+2);
+  let h='<div class="alines">';for(let i=0;i<n;i++)h+='<div class="aline"></div>';return h+'</div>';
+}
+
+/* ---- printable question paper / mark scheme (browser "Save as PDF") ---- */
+let PAPER=null;
+function cover(kind,tot,subs,A,B){
+  const mins=Math.round(tot*1.5);
+  return '<div class="pcover"><div class="pc-top">A-level</div><h1>ENVIRONMENTAL SCIENCE</h1>'+
+    '<div class="pc-sub">'+(kind==='ms'?'Mark scheme':'Question paper')+' &middot; built from the specification topics below</div>'+
+    '<div class="pc-topics">'+titleFor(subs)+'</div>'+
+    '<table class="pc-info"><tr><th>Time allowed</th><td>'+mins+' minutes (exam pace of 1.5 minutes per mark)</td></tr>'+
+    '<tr><th>Maximum mark</th><td>'+tot+'</td></tr>'+
+    '<tr><th>Section A</th><td>Questions 01 to '+num2(A.length)+' &middot; '+A.reduce((a,q)=>a+q.marks,0)+' marks &middot; questions from the published AQA papers</td></tr>'+
+    '<tr><th>Section B</th><td>Question'+(B.length===1?' ':'s ')+num2(A.length+1)+(B.length>1?' to '+num2(A.length+B.length):'')+' &middot; '+
+      B.reduce((a,q)=>a+q.marks,0)+' marks &middot; practice questions written to the specification</td></tr></table>'+
+    (kind==='ms'?'<div class="pc-note"><b>Mark schemes</b> for Section A are AQA\'s own - open the mark scheme named with each question. Section B schemes are printed in full below.</div>'
+                :'<div class="pc-note"><b>Instructions:</b> answer all questions in the spaces provided. Show your working in calculations. The marks for each question are shown in brackets.<br>'+
+                 '<b>Section A</b> gives the published paper and page to open for each question - the questions themselves are AQA copyright and are not reproduced here.</div>')+
+    '<div class="pc-name"><span>Name</span><span>Date</span></div></div>';
+}
+function sectionAPrint(kind,A,start){
+  if(!A.length)return '';
+  let h='<h2 class="psec">Section A &middot; Questions from the published AQA papers</h2>';
+  A.forEach((q,i)=>{
+    const n=num2(i+1);
+    h+='<div class="pq"><div class="pqh">'+boxNum(n)+'<div class="pqt"><b>'+q.series+' &middot; Paper '+q.paper+' &middot; '+
+       (q.essay?'Essay':'Question '+q.qn)+'</b><br>'+q.title+' <i>('+q.subname+')</i><br>'+
+       '<span class="popen">Open <b>'+q.f+'</b> at page '+q.pg+'</span>'+
+       (kind==='ms'&&q.ms?'<br><span class="popen">Mark scheme: <b>'+q.ms+'</b></span>':'')+
+       '</div><div class="pmk">['+q.marks+' marks]</div></div>'+
+       (kind==='ms'?'':answerLines(q.marks,q.essay?'essay':''))+'</div>';
+  });
+  return h;
+}
+function sectionBPrint(kind,B,start){
+  if(!B.length)return '';
+  let h='<h2 class="psec">Section B &middot; Practice questions</h2>';
+  const cards=[...document.querySelectorAll('#bOut .bsec .q')];
+  B.forEach((q,i)=>{
+    const card=cards[i];if(!card)return;
+    const n=num2(start+i+1);
+    const clone=card.cloneNode(true);
+    clone.querySelectorAll('.st,.aw,.mshelp,.qh .meta').forEach(e=>e.remove());
+    const ms=clone.querySelector('details.ms');
+    let msHtml='';
+    if(ms){msHtml=ms.innerHTML.replace(/<summary[\s\S]*?<\/summary>/,'');ms.remove();}
+    if(kind==='ms'){
+      h+='<div class="pq pms"><div class="pqh">'+boxNum(n)+'<div class="pqt"><b>'+
+         (clone.querySelector('.qh .num')?clone.querySelector('.qh .num').textContent.replace(/^Question\s*/,'Question '):'Question '+n)+
+         '</b></div><div class="pmk">['+q.marks+' marks]</div></div><div class="pmsb">'+msHtml+'</div></div>';
+      return;
+    }
+    const intro=[...clone.children].filter(e=>e.tagName==='P'||e.classList.contains('cap')||e.tagName==='TABLE'||e.tagName==='SVG'||e.classList.contains('chart'));
+    let body='';intro.forEach(e=>body+=e.outerHTML);
+    let parts='';
+    clone.querySelectorAll('.part').forEach(p=>{
+      const lab=p.querySelector('.pn')?p.querySelector('.pn').textContent:'';
+      const mk=p.querySelector('.marks')?p.querySelector('.marks').textContent:'';
+      const mm=/(\d+)/.exec(mk);const marks=mm?+mm[1]:2;
+      const c=p.cloneNode(true);c.querySelectorAll('.pn,.marks').forEach(e=>e.remove());
+      const kindP=/calculate/i.test(c.textContent)?'calc':(marks===9?'level':'');
+      parts+='<div class="ppart"><div class="pqh">'+boxNum(lab)+'<div class="pqt">'+c.innerHTML+'</div>'+
+             '<div class="pmk">['+marks+' mark'+(marks===1?'':'s')+']</div></div>'+answerLines(marks,kindP)+'</div>';
+    });
+    /* a question with no stem starts straight at 0n.1, as the real papers do */
+    h+='<div class="pq">'+(body.trim()?'<div class="pqh pqtop">'+boxNum(n)+'<div class="pqt">'+body+'</div></div>':'')+parts+'</div>';
+  });
+  return h;
+}
+function exportPaper(kind){
+  if(!PAPER)return;
+  const {A,B,tot,subs}=PAPER;
+  document.getElementById('bPrint')&&document.getElementById('bPrint').remove();
+  const d=document.createElement('div');d.id='bPrint';d.className='pdfdoc';
+  d.innerHTML='<div class="pdfbar noprint"><b>'+(kind==='ms'?'Mark scheme':'Question paper')+' preview</b>'+
+    '<span>Choose <i>Save as PDF</i> as the printer, and turn off headers and footers for a clean paper.</span>'+
+    '<button type="button" class="primary" id="bDoPrint">Save as PDF</button><button type="button" id="bBack">Back to the builder</button></div>'+
+    cover(kind,tot,subs,A,B)+sectionAPrint(kind,A,0)+sectionBPrint(kind,B,A.length)+
+    '<div class="pend">END OF '+(kind==='ms'?'MARK SCHEME':'QUESTIONS')+'</div>';
+  document.body.appendChild(d);
+  document.body.classList.add('pdfmode');
+  window.scrollTo(0,0);
+  const done=()=>{document.body.classList.remove('pdfmode');const e=document.getElementById('bPrint');if(e)e.remove();window.removeEventListener('afterprint',done);};
+  d.querySelector('#bBack').onclick=done;
+  d.querySelector('#bDoPrint').onclick=()=>window.print();
+  window.addEventListener('afterprint',done);
+  setTimeout(()=>window.print(),80);
+}
 function render(A,B,target,subs){
   const aM=A.reduce((a,q)=>a+q.marks,0),bM=B.reduce((a,q)=>a+q.marks,0),tot=aM+bM;
   const out=$('#bOut');out.innerHTML='';
@@ -429,7 +576,8 @@ function render(A,B,target,subs){
     '</p><div class="tools noprint"><span class="time" id="bClock">0:00:00</span><button type="button" class="primary" id="bStart">Start</button>'+
     '<button type="button" id="bReset">Reset timer</button><span class="score">Score <b id="bScoreN">0</b>/'+tot+
     ' <span class="pct" id="bScoreP">0%</span></span><button type="button" data-reveal="1">Show all mark schemes</button>'+
-    '<button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button></div>';
+    '<button type="button" class="primary" id="bPdfQ">Question paper (PDF)</button>'+
+    '<button type="button" id="bPdfM">Mark scheme (PDF)</button></div>';
   out.appendChild(head);
 
   const secA=document.createElement('section');secA.className='bsec';
@@ -439,7 +587,7 @@ function render(A,B,target,subs){
   const rl=document.createElement('div');rl.className='real';
   A.forEach((q,i)=>{
     const d=document.createElement('div');d.className='row';
-    d.innerHTML='<span class="ser">A'+(i+1)+' &middot; '+q.series+' &middot; Paper '+q.paper+'</span>'+
+    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+' &middot; Paper '+q.paper+'</span>'+
       '<span class="qn">'+(q.essay?'Essay':'Q'+q.qn)+' &middot; '+q.marks+' marks</span>'+
       '<span class="t">'+q.title+'<br><i>'+q.subname+'</i></span>'+
       '<a href="official/'+q.f+'#page='+q.pg+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
@@ -457,8 +605,8 @@ function render(A,B,target,subs){
   out.appendChild(secB);
   B.forEach((q,i)=>{
     const w=document.createElement('div');w.innerHTML=q.html;const card=w.firstElementChild;
-    const num=card.querySelector('.num');if(num)num.textContent='Question B'+(i+1);
-    const nn=String(i+1).padStart(2,'0');   /* renumber the parts to this paper, not the topic set */
+    const nn=num2(A.length+i+1);   /* numbering runs on from Section A, as on a real paper */
+    const num=card.querySelector('.num');if(num)num.innerHTML='Question '+boxNum(nn);
     card.querySelectorAll('.pn,.mspart .msh b').forEach(el=>el.textContent=el.textContent.replace(/^\d+/,nn));
     const lnk=card.querySelector('[data-copy]');if(lnk)lnk.remove();
     card.dataset.status=(window.ES.prog()[q.id]||0);
@@ -477,9 +625,10 @@ function render(A,B,target,subs){
   out.addEventListener('input',e=>{if(!e.target.classList.contains('bscore'))return;
     sN.textContent=total();sP.textContent=tot?Math.round(100*total()/tot)+'%':'0%';});
 
-  /* reveal + print buttons inside the generated paper */
-  head.querySelectorAll('[data-print]').forEach(b=>b.onclick=()=>{const ms=b.dataset.print==='ms';
-    document.body.classList.toggle('print-ms',ms);out.querySelectorAll('details.ms').forEach(d=>d.open=ms);window.print();});
+  /* PDF export: the browser's own "Save as PDF" on a paper laid out like a real one */
+  PAPER={A:A,B:B,tot:tot,subs:subs};
+  document.getElementById('bPdfQ').onclick=()=>exportPaper('qp');
+  document.getElementById('bPdfM').onclick=()=>exportPaper('ms');
   head.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const open=b.dataset.reveal==='1';
     out.querySelectorAll('details.ms').forEach(d=>d.open=open);b.dataset.reveal=open?'0':'1';
     b.textContent=open?'Hide all mark schemes':'Show all mark schemes';});

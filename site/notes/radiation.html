@@ -178,6 +178,60 @@ ul.ind{margin:4px 0 8px 18px}
 .bsec .real .row label.aw{margin-left:auto;font-size:.82rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px}
 .bsec .real .row label.aw input{width:58px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
 @media(max-width:720px){.tgrid{grid-template-columns:1fr}}
+/* boxed AQA question numbers + printable paper */
+.qbox{display:inline-flex;gap:2px;vertical-align:middle;white-space:nowrap}
+.qbox>span{display:inline-block;min-width:1.15em;padding:0 3px;border:1px solid var(--head);border-radius:2px;text-align:center;font-family:Fraunces,serif;font-weight:700;line-height:1.35}
+.qbox>span.dot{border:0;min-width:.3em;padding:0}
+.bsec .real .row .ser .qbox>span{border-color:var(--stone)}
+.pdfdoc{display:none}
+@media screen{body.pdfmode>:not(#bPrint){display:none!important}body.pdfmode #bPrint{display:block;max-width:820px;margin:0 auto;padding:30px}}
+@media print{body.pdfmode>:not(#bPrint){display:none!important}body.pdfmode #bPrint{display:block}
+ body.pdfmode{background:#fff;color:#000;font-size:11pt;font-family:Arial,Helvetica,sans-serif}
+ #bPrint .qbox>span{border-color:#000}
+ #bPrint .pq{page-break-inside:auto}
+ #bPrint .ppart{page-break-inside:avoid}
+ #bPrint .pcover{page-break-after:always}
+ #bPrint svg.chart,#bPrint table.data{page-break-inside:avoid}
+}
+#bPrint{color:#000;background:#fff;line-height:1.45}
+#bPrint .pcover{border:1px solid #000;padding:26px 30px;margin-bottom:22px}
+#bPrint .pc-top{font-size:1.1rem}
+#bPrint .pcover h1{font-family:Arial,Helvetica,sans-serif;font-size:1.9rem;letter-spacing:.01em;margin:2px 0 6px;color:#000}
+#bPrint .pc-sub{font-size:.95rem;margin-bottom:4px}
+#bPrint .pc-topics{font-weight:700;font-size:1.05rem;margin:10px 0 16px}
+#bPrint table.pc-info{border-collapse:collapse;width:100%;margin-bottom:14px}
+#bPrint table.pc-info th,#bPrint table.pc-info td{border:1px solid #000;padding:5px 9px;text-align:left;font-size:.9rem;vertical-align:top}
+#bPrint table.pc-info th{width:130px;background:#f2f2f2;white-space:nowrap}
+#bPrint .pc-note{font-size:.88rem;border-left:3px solid #000;padding:4px 0 4px 10px;margin-bottom:18px}
+#bPrint .pc-name{display:flex;gap:30px;margin-top:22px}
+#bPrint .pc-name span{flex:1;border-bottom:1px solid #000;padding-bottom:22px;font-size:.85rem}
+#bPrint h2.psec{font-size:1.15rem;border-bottom:2px solid #000;padding-bottom:4px;margin:26px 0 12px;color:#000;font-family:Arial,Helvetica,sans-serif}
+#bPrint .pq{margin:0 0 20px}
+#bPrint .pqh{display:flex;gap:12px;align-items:flex-start;margin:12px 0 4px}
+#bPrint .pqt{flex:1;min-width:0}
+#bPrint .pqt p{margin:0 0 7px}
+#bPrint .pmk{font-weight:700;white-space:nowrap;font-size:.9rem}
+#bPrint .popen{font-size:.86rem}
+#bPrint .ppart{margin:0 0 14px}
+#bPrint .alines{margin:6px 0 0}
+#bPrint .aline{border-bottom:1px dotted #777;height:1.65em}
+#bPrint ul.plabels{list-style:none;margin:6px 0 0;padding:0}
+#bPrint ul.plabels li{font-weight:700;border-bottom:1px dotted #777;padding:0 0 2px;margin:10px 0 0}
+#bPrint ul.mcq{list-style:none;padding-left:4px}
+#bPrint table.data{border-collapse:collapse;margin:10px auto}
+#bPrint table.data th,#bPrint table.data td{border:1px solid #000;padding:4px 10px;text-align:center;font-size:.88rem}
+#bPrint .cap{text-align:center;font-weight:700;margin:10px 0 2px}
+#bPrint svg.chart{max-width:460px;display:block;margin:6px auto}
+#bPrint .pms .pmsb{border:1px solid #000;padding:8px 12px;font-size:.9rem}
+#bPrint .pms .mspart{border:0;border-top:1px solid #bbb;border-radius:0;padding:8px 0;margin:0;background:none}
+#bPrint .pms .mspart:first-child{border-top:0}
+#bPrint .pms button.mk{background:#fff;color:#000;border:1px solid #000;cursor:default}
+#bPrint .pend{text-align:center;font-weight:700;margin:24px 0;letter-spacing:.06em}
+#bPrint .pdfbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin-bottom:20px;font-size:.9rem;color:var(--ink)}
+#bPrint .pdfbar span{color:var(--stone);flex:1;min-width:200px}
+#bPrint .pdfbar button{font-family:inherit;font-size:.88rem;padding:6px 14px;border-radius:8px;border:1px solid var(--moss);background:transparent;color:var(--moss);cursor:pointer}#bPrint .pdfbar button.primary{background:var(--moss);color:#fff}
+#bPrint .mtag{background:none;border:1px solid #888;color:#000}
+#bPrint .tol{background:none!important;border:1px solid #999!important}#bPrint .tol>b{color:#000}
 .plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Fraunces,serif;font-size:2rem;color:var(--moss)}
 table.list td .bar{height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;width:140px}table.list td .bar .ok{background:var(--ok)}table.list td .bar .wk{background:var(--warn)}
 @media(max-width:720px){header.top{position:static}header.top nav a{margin-left:12px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}

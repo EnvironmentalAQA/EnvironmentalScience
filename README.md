@@ -102,8 +102,14 @@ They are grouped by series and paper on `site/official.html`.
   and **Section B** of practice questions rendered in full with their mark schemes. A randomised search hits the mark
   target exactly where the chosen topics allow and says so when they do not, spreading questions across subtopics
   before repeating one. Comes with a timer at exam pace (1.5 min/mark), a self-marking total across both sections, and
-  print buttons. Choices are saved in the browser; "Build the paper" again reshuffles. Data comes from `window.QTREE`
+  Choices are saved in the browser; "Build the paper" again reshuffles. Data comes from `window.QTREE`
   and `window.QOFFICIAL` in `qdata.js` (see `spec_tree()` and `official_data()` in `gen/site.py`).
+  Questions are numbered **01, 02, 03 ...** straight through both sections, with parts 04.1, 04.2 and so on, in AQA's
+  boxed-digit style. **Question paper (PDF)** and **Mark scheme (PDF)** lay the paper out as a real one - cover page
+  with time allowed, maximum mark and instructions, boxed question numbers, marks in brackets and ruled answer lines
+  scaled to the marks - and open the browser's print dialog, where "Save as PDF" writes the file. (The site is static,
+  so this is done in the browser rather than by reportlab; Section A lists the official paper and page to open, since
+  AQA's question text is their copyright.)
 - **Timed mock papers with self-marking** - the mock-papers page lists Paper 1 and Paper 2 **side by side**,
   one line per set with its sticky paper heading, so neither has to be scrolled past to reach the other;
   each row opens its own topic breakdown. *Sit online* gives a 3-hour countdown (pause / resume / reset,
