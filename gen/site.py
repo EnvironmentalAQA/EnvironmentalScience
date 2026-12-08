@@ -8,6 +8,10 @@ from .model import Table as QTable, Chart
 from .pdf import plain, LEVELS_9, LEVELS_25, nice_axis as _nice_axis, minor_count as _minor_count
 from .marking import scheme
 from bank.official_index import OFFICIAL_INDEX
+try:
+    from bank.old_index import OLD_INDEX, OLD_FILES   # old AQA Environmental Studies papers (tools/old_index.py)
+except ImportError:
+    OLD_INDEX, OLD_FILES = {}, {}
 from bank.exemplars import EXEMPLARS, ESSAY_EXEMPLARS
 from bank.terms import TERMS
 from . import diagrams
@@ -154,6 +158,7 @@ ul.ind{margin:4px 0 8px 18px}
 #totop{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--moss);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.2rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop.show{opacity:1;pointer-events:auto}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.jump a{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sand);color:var(--moss);text-decoration:none;font-weight:600}.jump a:hover{background:var(--leaf-light)}
 .real .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}.real .row .ser{font-weight:700;color:var(--head);min-width:150px}.real .row .qn{color:var(--stone);min-width:70px}.real .row .t{flex:1 1 300px}
+.oldtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--stone);color:var(--stone);vertical-align:middle}
 .real .row a{font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sand);text-decoration:none;font-weight:600}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
@@ -921,6 +926,19 @@ def official_page(files):
         for f in sorted(series[s], key=lambda f: (f["paper"], f["kind"])):
             body.append(f'<tr><td>{html.escape(f["paper"])}</td><td>{html.escape(f["kind"])}</td><td><a href="official/{html.escape(f["name"])}">{html.escape(f["name"])}</a></td></tr>')
         body.append("</table>")
+    if OLD_FILES:
+        body.append(f'<h2 class="sec" id="old">Older specification papers</h2><p class="note">AQA Environmental Studies (2440), examined until 2017. '
+                    f'{old_total()} of their questions still test the 7447 specification; they are filed under the current subtopics '
+                    '(marked <span class="oldtag">old spec</span>) and can go into a built paper. AQA no longer hosts these papers, so the links open '
+                    'the Internet Archive copies of AQA\'s own files.</p>')
+        body.append('<table class="list"><tr><th>Series</th><th>Unit</th><th>On-spec questions</th><th>Question paper</th><th>Mark scheme</th></tr>')
+        units = {"ENVS1": "The Living Environment", "ENVS2": "The Physical Environment", "ENVS3": "Energy Resources and Environmental Pollution",
+                 "ENVS4": "Biological Resources and Sustainability"}
+        for fname, of in sorted(OLD_FILES.items(), key=lambda kv: (-int(kv[1]["series"][3:]), kv[1]["series"][:3] != "JUN", kv[1]["unit"])):
+            ms = f'<a href="{html.escape(of["ms"])}" target="_blank" rel="noopener">Mark scheme</a>' if of["ms"] else ""
+            body.append(f'<tr><td>{_old_series(of["series"])}</td><td>{of["unit"]} {units.get(of["unit"], "")}</td><td>{len(OLD_INDEX[fname])}</td>'
+                        f'<td><a href="{html.escape(of["qp"])}" target="_blank" rel="noopener">Question paper</a></td><td>{ms}</td></tr>')
+        body.append("</table>")
     body.append("</div></main>")
     return page("Past papers", "\n".join(body), active="official.html")
 
@@ -978,6 +996,15 @@ def official_data():
             out.append({"f": fname, "ms": ms, "qn": qn, "pg": page, "marks": marks, "sub": sub,
                         "subname": idx[sub]["name"], "tslug": idx[sub]["topic_slug"], "paper": int(fname[8]),
                         "series": _series_label(fname), "title": title, "essay": 1 if qn == 11 else 0})
+    for fname, entries in OLD_INDEX.items():
+        of = OLD_FILES[fname]
+        for qn, page, marks, sub, title, ms_page, essay in entries:
+            if sub not in idx:
+                continue
+            out.append({"f": fname, "u": f'{of["qp"]}#page={page}', "mu": f'{of["ms"]}#page={ms_page}' if of["ms"] else "",
+                        "qn": qn, "pg": page, "marks": marks, "sub": sub, "subname": idx[sub]["name"], "tslug": idx[sub]["topic_slug"],
+                        "paper": idx[sub]["papers"][0], "unit": of["unit"], "old": 1,
+                        "series": _old_series(of["series"]) + " (old spec " + of["unit"] + ")", "title": title, "essay": essay})
     return out
 
 
@@ -1095,7 +1122,29 @@ def official_rows(slug, root="../"):
         m = re.search(r"-(JUN|NOV)(\d\d)", r[0])
         return ((int(m.group(2)), 1 if m.group(1) == "JUN" else 2) if m else (0, 0), r[1])
     rows.sort(key=key, reverse=True)
-    return [r[2] for r in rows]
+    old = []
+    for fname, entries in OLD_INDEX.items():
+        of = OLD_FILES[fname]
+        for qn, page, marks, sub, title, ms_page, essay in entries:
+            if sub != slug:
+                continue
+            links = f'<a href="{html.escape(of["qp"])}#page={page}" target="_blank" rel="noopener">Question (p.{page})</a>'
+            if of["ms"]:
+                links += f' <a href="{html.escape(of["ms"])}#page={ms_page}" target="_blank" rel="noopener">Mark scheme</a>'
+            kind = ("Essay" if essay else f"Q{qn}")
+            old.append(((int(of["series"][3:]), of["series"][:3] == "JUN", of["unit"], qn),
+                        f'<div class="row old"><span class="ser">{_old_series(of["series"])} &middot; {of["unit"]} <span class="oldtag">old spec</span></span>'
+                        f'<span class="qn">{kind} &middot; {marks} marks</span><span class="t">{html.escape(title)}</span>{links}</div>'))
+    old.sort(key=lambda r: r[0], reverse=True)
+    return [r[2] for r in rows] + [r[1] for r in old]
+
+
+def _old_series(s):
+    return {"JAN": "January", "JUN": "June"}.get(s[:3], s[:3]) + " 20" + s[3:]
+
+
+def old_total():
+    return sum(len(v) for v in OLD_INDEX.values())
 
 
 def official_counts():
@@ -1103,6 +1152,9 @@ def official_counts():
     for entries in OFFICIAL_INDEX.values():
         for qn, page, marks, sub, title in entries:
             c[sub] = c.get(sub, 0) + 1
+    for entries in OLD_INDEX.values():
+        for e in entries:
+            c[e[3]] = c.get(e[3], 0) + 1
     return c
 
 
@@ -1110,11 +1162,12 @@ BUILDER_JS = r"""
 (function(){
 const LS=window.ES.LS,SV=window.ES.SV;const $=s=>document.querySelector(s);
 const TREE=window.QTREE,BANK=window.QBANK,REAL=window.QOFFICIAL;
-const cfg=Object.assign({subs:[],marks:70,mix:50,essay:false},LS('envsci.builder')||{});
+const cfg=Object.assign({subs:[],marks:70,mix:50,essay:false,old:true},LS('envsci.builder')||{});
 const picker=$('#bPick');
 
 /* ---- topic / subtopic picker ---- */
 const realCount={};REAL.forEach(r=>realCount[r.sub]=(realCount[r.sub]||0)+1);
+const oldCount={};REAL.forEach(r=>{if(r.old)oldCount[r.sub]=(oldCount[r.sub]||0)+1;});
 const genCount={};BANK.forEach(q=>genCount[q.sub]=(genCount[q.sub]||0)+1);
 TREE.forEach(t=>{
   const card=document.createElement('div');card.className='tcard';
@@ -1125,7 +1178,7 @@ TREE.forEach(t=>{
     const g=genCount[sb.slug]||0,r=realCount[sb.slug]||0;
     const l=document.createElement('label');l.className='sub';
     l.innerHTML='<input type="checkbox" data-sub="'+sb.slug+'"> '+sb.name+
-      ' <span class="cnt">'+sb.spec+' &middot; '+g+' generated &middot; '+r+' real</span>';
+      ' <span class="cnt">'+sb.spec+' &middot; '+g+' generated &middot; '+r+' real'+(oldCount[sb.slug]?' ('+oldCount[sb.slug]+' old spec)':'')+'</span>';
     box.appendChild(l);
   });
   picker.appendChild(card);
@@ -1140,15 +1193,16 @@ $('#bAll').onclick=()=>{subBoxes.forEach(b=>b.checked=true);syncTopics();save();
 $('#bNone').onclick=()=>{subBoxes.forEach(b=>b.checked=false);syncTopics();save();paint();};
 
 /* ---- controls ---- */
-const marksIn=$('#bMarks'),mixIn=$('#bMix'),essayIn=$('#bEssay');
-marksIn.value=cfg.marks;mixIn.value=cfg.mix;essayIn.checked=!!cfg.essay;
+const marksIn=$('#bMarks'),mixIn=$('#bMix'),essayIn=$('#bEssay'),oldIn=$('#bOld');
+marksIn.value=cfg.marks;mixIn.value=cfg.mix;essayIn.checked=!!cfg.essay;oldIn.checked=cfg.old!==false;
+const realOk=q=>(essayIn.checked||!q.essay)&&(oldIn.checked||!q.old);
 cfg.subs.forEach(sl=>{const b=subBoxes.find(x=>x.dataset.sub===sl);if(b)b.checked=true;});
 syncTopics();
 function chosen(){return subBoxes.filter(b=>b.checked).map(b=>b.dataset.sub);}
-function save(){cfg.subs=chosen();cfg.marks=+marksIn.value||70;cfg.mix=+mixIn.value;cfg.essay=essayIn.checked;SV('envsci.builder',cfg);}
-[marksIn,mixIn,essayIn].forEach(el=>el.addEventListener('input',()=>{save();paint();}));
+function save(){cfg.subs=chosen();cfg.marks=+marksIn.value||70;cfg.mix=+mixIn.value;cfg.essay=essayIn.checked;cfg.old=oldIn.checked;SV('envsci.builder',cfg);}
+[marksIn,mixIn,essayIn,oldIn].forEach(el=>el.addEventListener('input',()=>{save();paint();}));
 function paint(){
-  const subs=chosen();const g=BANK.filter(q=>subs.includes(q.sub)),r=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const subs=chosen();const g=BANK.filter(q=>subs.includes(q.sub)),r=REAL.filter(q=>subs.includes(q.sub)&&realOk(q));
   const gm=g.reduce((a,q)=>a+q.marks,0),rm=r.reduce((a,q)=>a+q.marks,0);
   $('#bAvail').innerHTML=subs.length?('<b>'+subs.length+'</b> subtopic'+(subs.length===1?'':'s')+' selected &middot; '+
      g.length+' generated questions ('+gm+' marks) &middot; '+r.length+' real AQA questions ('+rm+' marks) to choose from')
@@ -1188,7 +1242,7 @@ function build(){
   save();
   const subs=chosen();if(!subs.length)return;
   const target=Math.max(5,+marksIn.value||70);
-  const realPool=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const realPool=REAL.filter(q=>subs.includes(q.sub)&&realOk(q));
   const genPool=BANK.filter(q=>subs.includes(q.sub)&&(essayIn.checked||q.marks<25));
   let tReal=Math.round(target*(+mixIn.value)/100/5)*5;
   let tGen=target-tReal;
@@ -1321,11 +1375,11 @@ function render(A,B,target,subs){
   const rl=document.createElement('div');rl.className='real';
   A.forEach((q,i)=>{
     const d=document.createElement('div');d.className='row';
-    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+' &middot; Paper '+q.paper+'</span>'+
+    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+(q.old?'':' &middot; Paper '+q.paper)+'</span>'+
       '<span class="qn">'+(q.essay?'Essay':'Q'+q.qn)+' &middot; '+q.marks+' marks</span>'+
       '<span class="t">'+q.title+'<br><i>'+q.subname+'</i></span>'+
-      '<a href="official/'+q.f+'#page='+q.pg+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
-      (q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':'')+
+      '<a href="'+(q.u||'official/'+q.f+'#page='+q.pg)+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
+      (q.mu?' <a href="'+q.mu+'" target="_blank" rel="noopener">Mark scheme</a>':(q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':''))+
       '<label class="aw">Marks <input class="bscore" type="number" min="0" max="'+q.marks+'" step="1"> / '+q.marks+'</label>';
     rl.appendChild(d);
   });
@@ -1400,6 +1454,8 @@ def builder_page():
                 '<span class="hint" id="bMixL"></span></div>'
                 '<div class="bfield"><label>Options</label>'
                 '<label class="opt"><input type="checkbox" id="bEssay"> Allow 25-mark essays</label>'
+                '<label class="opt" title="Questions from the old AQA Environmental Studies papers (ENVS1-4, 2010-2016) that still fit the 7447 specification">'
+                '<input type="checkbox" id="bOld" checked> Include old-spec papers</label>'
                 '<button type="button" class="btn primary" id="bGo">Build the paper</button></div></div>'
                 '<div class="bavail" id="bAvail"></div></div>')
     body.append('<div class="bpick noprint"><div class="bphead"><h2 class="sec" style="margin:0">Choose your topics</h2>'
@@ -1418,7 +1474,9 @@ def pastq_page():
     idx = subtopic_index()
     counts = official_counts()
     total = sum(len(v) for v in OFFICIAL_INDEX.values())
-    body = [hero("Real AQA questions by topic", f"Every question from the {len(OFFICIAL_INDEX)} published AQA 7447 papers ({total} questions and essay titles), sorted by specification topic. Each link opens the official paper at the right page; the mark scheme link opens AQA's mark scheme for that paper. Use it to see how a topic is really examined, then compare with the practice sets.")]
+    oldn = old_total()
+    body = [hero("Real AQA questions by topic", f"Every question from the {len(OFFICIAL_INDEX)} published AQA 7447 papers ({total} questions and essay titles), sorted by specification topic. Each link opens the official paper at the right page; the mark scheme link opens AQA's mark scheme for that paper. Use it to see how a topic is really examined, then compare with the practice sets." +
+                 (f" Below the current questions on each subtopic are {oldn} questions from the older AQA Environmental Studies papers (ENVS1-4, 2010-2016) that still fit the specification, marked <span class=\"oldtag\">old spec</span>." if oldn else ""))]
     body.append('<main><div class="wrap">')
     body.append('<div class="jump noprint">' + "".join(f'<a href="#{t["slug"]}">{html.escape(t["name"])}</a>' for pno, paper in PAPERS.items() for t in paper["topics"] if not (pno == 2 and t["slug"] == "research")) + "</div>")
     seen = set()

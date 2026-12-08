@@ -84,6 +84,20 @@ Copy AQA PDFs into `official-papers/` using AQA's file names
 (`AQA-74471-QP-JUN23.PDF`, `AQA-74471-W-MS-JUN23.PDF`, `AQA-74472-QP-JUN22.PDF` …) and rebuild.
 They are grouped by series and paper on `site/official.html`.
 
+## Old-specification papers (ENVS1–ENVS4, 2010–2015)
+
+Questions from the old AQA AS/A level papers that still sit on the 7447 specification are mixed in
+as "old spec" rows on the subtopic pages, `pastq.html`, `official.html` ("Older specification papers")
+and the builder ("Include old-spec papers"). The PDFs are AQA's own, served from the Internet Archive's
+copies of `filestore.aqa.org.uk`; the site links to those copies at the right page.
+
+- `bank/legacy_spec.py`: the archive URLs (`SOURCES`), units, off-spec filter, hand filings (`FORCE`).
+- `bank/legacy_kw.py`: keywords for every 7447 subtopic, used to file each old question.
+- `tools/fetch_legacy.py` downloads the PDFs into `official-papers/legacy/`;
+  `tools/legacy.py --crops --pdfdata` splits them into `data/legacy_raw.json`;
+  `tools/old_index.py` files the questions and writes `bank/old_index.py` (`--report` lists every filing).
+- To move a question to another subtopic, add its id to `FORCE` and rerun `tools/old_index.py` and `build.py`.
+
 ## Site features (all state is kept in the browser's localStorage - no server needed)
 
 - **Progress tracking** - every question has *Needs work* / *Secure* buttons; progress bars appear on the

@@ -139,6 +139,7 @@ ul.ind{margin:4px 0 8px 18px}
 #totop{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--moss);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.2rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop.show{opacity:1;pointer-events:auto}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.jump a{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sand);color:var(--moss);text-decoration:none;font-weight:600}.jump a:hover{background:var(--leaf-light)}
 .real .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}.real .row .ser{font-weight:700;color:var(--head);min-width:150px}.real .row .qn{color:var(--stone);min-width:70px}.real .row .t{flex:1 1 300px}
+.oldtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--stone);color:var(--stone);vertical-align:middle}
 .real .row a{font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sand);text-decoration:none;font-weight:600}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
@@ -278,7 +279,7 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg><span>AQA Environmental Science</span></a><nav><a href="index.html" class="">Topics</a><a href="notes.html" class="">Notes</a><a href="papers.html" class="">Mock papers</a><a href="builder.html" class="on">Build a paper</a><a href="official.html" class="">Past papers</a><a href="practice.html" class="">Practice modes</a><a href="planner.html" class="">Planner</a><a href="search.html" class="">Search</a><button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">&#9790; Dark</button></nav></div></header>
 <section class="hero "><div class="wrap"><h1>Build your own paper</h1><p>Pick the topics you want to revise, set a mark total, and get a paper made for you: <b>Section A</b> of real questions from the published AQA papers and <b>Section B</b> of practice questions with full mark schemes. Nothing is fixed - shuffle it as often as you like, and your choices are remembered in this browser.</p></div></section>
 <main><div class="wrap">
-<div class="bctl noprint"><div class="brow"><div class="bfield"><label for="bMarks">Total marks</label><input type="number" id="bMarks" min="5" max="200" step="5" value="70"><div class="presets"><button type="button" class="chip" data-m="25">25</button><button type="button" class="chip" data-m="40">40</button><button type="button" class="chip" data-m="55">55</button><button type="button" class="chip" data-m="70">70</button><button type="button" class="chip" data-m="95">95</button></div><span class="hint" id="bTime"></span></div><div class="bfield"><label for="bMix">Mix of questions</label><input type="range" id="bMix" min="0" max="100" step="25" value="50"><span class="hint" id="bMixL"></span></div><div class="bfield"><label>Options</label><label class="opt"><input type="checkbox" id="bEssay"> Allow 25-mark essays</label><button type="button" class="btn primary" id="bGo">Build the paper</button></div></div><div class="bavail" id="bAvail"></div></div>
+<div class="bctl noprint"><div class="brow"><div class="bfield"><label for="bMarks">Total marks</label><input type="number" id="bMarks" min="5" max="200" step="5" value="70"><div class="presets"><button type="button" class="chip" data-m="25">25</button><button type="button" class="chip" data-m="40">40</button><button type="button" class="chip" data-m="55">55</button><button type="button" class="chip" data-m="70">70</button><button type="button" class="chip" data-m="95">95</button></div><span class="hint" id="bTime"></span></div><div class="bfield"><label for="bMix">Mix of questions</label><input type="range" id="bMix" min="0" max="100" step="25" value="50"><span class="hint" id="bMixL"></span></div><div class="bfield"><label>Options</label><label class="opt"><input type="checkbox" id="bEssay"> Allow 25-mark essays</label><label class="opt" title="Questions from the old AQA Environmental Studies papers (ENVS1-4, 2010-2016) that still fit the 7447 specification"><input type="checkbox" id="bOld" checked> Include old-spec papers</label><button type="button" class="btn primary" id="bGo">Build the paper</button></div></div><div class="bavail" id="bAvail"></div></div>
 <div class="bpick noprint"><div class="bphead"><h2 class="sec" style="margin:0">Choose your topics</h2><span><button type="button" class="chip" id="bAll">Select all</button> <button type="button" class="chip" id="bNone">Clear</button></span></div><div id="bPick" class="tgrid"></div></div>
 <div id="bOut" class="bout"></div>
 </div></main>
@@ -376,11 +377,12 @@ document.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const open=
 (function(){
 const LS=window.ES.LS,SV=window.ES.SV;const $=s=>document.querySelector(s);
 const TREE=window.QTREE,BANK=window.QBANK,REAL=window.QOFFICIAL;
-const cfg=Object.assign({subs:[],marks:70,mix:50,essay:false},LS('envsci.builder')||{});
+const cfg=Object.assign({subs:[],marks:70,mix:50,essay:false,old:true},LS('envsci.builder')||{});
 const picker=$('#bPick');
 
 /* ---- topic / subtopic picker ---- */
 const realCount={};REAL.forEach(r=>realCount[r.sub]=(realCount[r.sub]||0)+1);
+const oldCount={};REAL.forEach(r=>{if(r.old)oldCount[r.sub]=(oldCount[r.sub]||0)+1;});
 const genCount={};BANK.forEach(q=>genCount[q.sub]=(genCount[q.sub]||0)+1);
 TREE.forEach(t=>{
   const card=document.createElement('div');card.className='tcard';
@@ -391,7 +393,7 @@ TREE.forEach(t=>{
     const g=genCount[sb.slug]||0,r=realCount[sb.slug]||0;
     const l=document.createElement('label');l.className='sub';
     l.innerHTML='<input type="checkbox" data-sub="'+sb.slug+'"> '+sb.name+
-      ' <span class="cnt">'+sb.spec+' &middot; '+g+' generated &middot; '+r+' real</span>';
+      ' <span class="cnt">'+sb.spec+' &middot; '+g+' generated &middot; '+r+' real'+(oldCount[sb.slug]?' ('+oldCount[sb.slug]+' old spec)':'')+'</span>';
     box.appendChild(l);
   });
   picker.appendChild(card);
@@ -406,15 +408,16 @@ $('#bAll').onclick=()=>{subBoxes.forEach(b=>b.checked=true);syncTopics();save();
 $('#bNone').onclick=()=>{subBoxes.forEach(b=>b.checked=false);syncTopics();save();paint();};
 
 /* ---- controls ---- */
-const marksIn=$('#bMarks'),mixIn=$('#bMix'),essayIn=$('#bEssay');
-marksIn.value=cfg.marks;mixIn.value=cfg.mix;essayIn.checked=!!cfg.essay;
+const marksIn=$('#bMarks'),mixIn=$('#bMix'),essayIn=$('#bEssay'),oldIn=$('#bOld');
+marksIn.value=cfg.marks;mixIn.value=cfg.mix;essayIn.checked=!!cfg.essay;oldIn.checked=cfg.old!==false;
+const realOk=q=>(essayIn.checked||!q.essay)&&(oldIn.checked||!q.old);
 cfg.subs.forEach(sl=>{const b=subBoxes.find(x=>x.dataset.sub===sl);if(b)b.checked=true;});
 syncTopics();
 function chosen(){return subBoxes.filter(b=>b.checked).map(b=>b.dataset.sub);}
-function save(){cfg.subs=chosen();cfg.marks=+marksIn.value||70;cfg.mix=+mixIn.value;cfg.essay=essayIn.checked;SV('envsci.builder',cfg);}
-[marksIn,mixIn,essayIn].forEach(el=>el.addEventListener('input',()=>{save();paint();}));
+function save(){cfg.subs=chosen();cfg.marks=+marksIn.value||70;cfg.mix=+mixIn.value;cfg.essay=essayIn.checked;cfg.old=oldIn.checked;SV('envsci.builder',cfg);}
+[marksIn,mixIn,essayIn,oldIn].forEach(el=>el.addEventListener('input',()=>{save();paint();}));
 function paint(){
-  const subs=chosen();const g=BANK.filter(q=>subs.includes(q.sub)),r=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const subs=chosen();const g=BANK.filter(q=>subs.includes(q.sub)),r=REAL.filter(q=>subs.includes(q.sub)&&realOk(q));
   const gm=g.reduce((a,q)=>a+q.marks,0),rm=r.reduce((a,q)=>a+q.marks,0);
   $('#bAvail').innerHTML=subs.length?('<b>'+subs.length+'</b> subtopic'+(subs.length===1?'':'s')+' selected &middot; '+
      g.length+' generated questions ('+gm+' marks) &middot; '+r.length+' real AQA questions ('+rm+' marks) to choose from')
@@ -454,7 +457,7 @@ function build(){
   save();
   const subs=chosen();if(!subs.length)return;
   const target=Math.max(5,+marksIn.value||70);
-  const realPool=REAL.filter(q=>subs.includes(q.sub)&&(essayIn.checked||!q.essay));
+  const realPool=REAL.filter(q=>subs.includes(q.sub)&&realOk(q));
   const genPool=BANK.filter(q=>subs.includes(q.sub)&&(essayIn.checked||q.marks<25));
   let tReal=Math.round(target*(+mixIn.value)/100/5)*5;
   let tGen=target-tReal;
@@ -587,11 +590,11 @@ function render(A,B,target,subs){
   const rl=document.createElement('div');rl.className='real';
   A.forEach((q,i)=>{
     const d=document.createElement('div');d.className='row';
-    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+' &middot; Paper '+q.paper+'</span>'+
+    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+(q.old?'':' &middot; Paper '+q.paper)+'</span>'+
       '<span class="qn">'+(q.essay?'Essay':'Q'+q.qn)+' &middot; '+q.marks+' marks</span>'+
       '<span class="t">'+q.title+'<br><i>'+q.subname+'</i></span>'+
-      '<a href="official/'+q.f+'#page='+q.pg+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
-      (q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':'')+
+      '<a href="'+(q.u||'official/'+q.f+'#page='+q.pg)+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
+      (q.mu?' <a href="'+q.mu+'" target="_blank" rel="noopener">Mark scheme</a>':(q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':''))+
       '<label class="aw">Marks <input class="bscore" type="number" min="0" max="'+q.marks+'" step="1"> / '+q.marks+'</label>';
     rl.appendChild(d);
   });
