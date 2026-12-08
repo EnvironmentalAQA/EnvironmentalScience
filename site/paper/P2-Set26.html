@@ -1,115 +1,141 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Generated Set 26 - AQA Environmental Science</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Source+Sans+3:wght@400;600;700&display=swap');
-:root{--forest:#1f3d2b;--moss:#3f6b4a;--leaf:#7fb069;--leaf-light:#e6f0dc;--sand:#f6f3ec;--sand-dark:#ece6d8;--earth:#8b5e3c;--stone:#5c6660;--ink:#22302a;--line:#dcd6c8;
---p1:#2f5f73;--p1-light:#e2edf2;--p2:#3f6b4a;--p2-light:#e6f0dc;--card:#ffffff;--head:#1f3d2b;--ms-bg:#e6f0dc;--ms-line:#cfe0bf;--note-bg:#fff8e6;--note-line:#ecd9a3;--input:#fff;
---ok:#3f8f5a;--warn:#d9a441;--bad:#c0554a;--ac-bg:#eef7ea;--ac-line:#c6e0b8;--rj-bg:#fdf1ef;--rj-line:#edc9c4}
-[data-theme=dark]{--forest:#0f1a13;--moss:#8fc17f;--leaf:#7fb069;--leaf-light:#22301f;--sand:#131a15;--sand-dark:#1c2620;--earth:#d6a878;--stone:#a6b0a8;--ink:#e4e8e2;--line:#2c3a31;
---p1-light:#1c3140;--p2-light:#22301f;--card:#192219;--head:#dfe9d9;--ms-bg:#1f2d21;--ms-line:#33513a;--note-bg:#2b2716;--note-line:#5a4c22;--input:#0f1611;--ac-bg:#1b2a1d;--ac-line:#35533c;--rj-bg:#2b1d1b;--rj-line:#5a3732}
+<title>Generated Set 26 · AQA A Level Environmental Science</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+:root{--ink:#22302a;--muted:#5c6660;--paper:#f6f3ec;--card:#fff;--line:#dcd6c8;--soft:#ece6d8;--accent:#3f6b4a;--accent-2:#1f3d2b;--accent-soft:#e6f0dc;
+--navy:#1f3d2b;--copper:#8b5e3c;--ms:#eef5e8;--ms-line:#cfe0bf;--input:#fff;--good:#3f8f5a;--bad:#c0554a;--warn:#d9a441;
+--m1:#3f6b4a;--m2:#2f5f73;--m3:#5e8f5a;--m4:#8b5e3c;--m5:#b07a2a;--m6:#4f7d74;--m7:#6b5a8e;--p1:#2f5f73;--p2:#3f6b4a;
+--shadow:0 1px 2px rgba(31,61,43,.06),0 4px 14px rgba(31,61,43,.05);
+/* the older EnvSci names, kept so every older rule follows the same palette */
+--forest:var(--navy);--moss:var(--accent);--leaf:#7fb069;--leaf-light:var(--accent-soft);--sand:var(--paper);--sand-dark:var(--soft);--earth:var(--copper);
+--stone:var(--muted);--head:var(--navy);--ms-bg:var(--ms);--note-bg:#fff8e6;--note-line:#ecd9a3;--ok:var(--good);
+--p1-light:#e2edf2;--p2-light:#e6f0dc;--ac-bg:#eef7ea;--ac-line:#c6e0b8;--rj-bg:#fdf1ef;--rj-line:#edc9c4}
+[data-theme=dark]{--ink:#e4e8e2;--muted:#a6b0a8;--paper:#131a15;--card:#192219;--line:#2c3a31;--soft:#1c2620;--accent:#8fc17f;--accent-2:#a9d49a;--accent-soft:#22301f;
+--navy:#0f1a13;--copper:#d6a878;--ms:#1f2d21;--ms-line:#33513a;--input:#0f1611;--shadow:0 1px 2px rgba(0,0,0,.3);--head:#dfe9d9;--note-bg:#2b2716;--note-line:#5a4c22;
+--p1-light:#1c3140;--p2-light:#22301f;--ac-bg:#1b2a1d;--ac-line:#35533c;--rj-bg:#2b1d1b;--rj-line:#5a3732}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:'Source Sans 3',Segoe UI,Arial,sans-serif;font-size:17px;color:var(--ink);background:var(--sand);line-height:1.55}
-h1,h2,h3,.brand{font-family:Fraunces,Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.01em}
-a{color:var(--moss)}code{background:var(--sand-dark);padding:1px 5px;border-radius:4px;font-size:.9em}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
-header.top{background:var(--forest);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 2px 12px rgba(0,0,0,.18)}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;min-height:62px}
-header.top a{color:#fff;text-decoration:none}.brand{font-size:1.25rem;display:flex;align-items:center;gap:10px}.brand svg{width:30px;height:30px}
-header.top nav{display:flex;align-items:center;flex-wrap:wrap}header.top nav a{margin-left:18px;font-size:.96rem;opacity:.9;padding:6px 0;border-bottom:2px solid transparent}header.top nav a:hover,header.top nav a.on{opacity:1;border-color:var(--leaf)}
-button.icon-btn{margin-left:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:.9rem;font-family:inherit}button.icon-btn:hover{background:rgba(255,255,255,.22)}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#1f3d2b 0%,#2f5a3f 55%,#3f6b4a 100%);color:#fff;padding:54px 0 48px}
-.hero:before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g fill='none' stroke='rgba(255,255,255,0.10)' stroke-width='1.2'><path d='M0 300c60-40 120-40 180 0s120 40 220 0'/><path d='M0 240c60-40 120-40 180 0s120 40 220 0'/><path d='M0 180c60-40 120-40 180 0s120 40 220 0'/><path d='M0 120c60-40 120-40 180 0s120 40 220 0'/><path d='M0 60c60-40 120-40 180 0s120 40 220 0'/><path d='M0 360c60-40 120-40 180 0s120 40 220 0'/></g></svg>");opacity:.9}
-.hero .wrap{position:relative}.hero h1{margin:0 0 10px;font-size:2.4rem;line-height:1.15}.hero p{margin:0;max-width:760px;color:rgba(255,255,255,.88);font-size:1.08rem}
-.hero .crumbs{font-size:.9rem;margin-bottom:14px;color:rgba(255,255,255,.75)}.hero .crumbs a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.4)}.hero .crumbs span{margin:0 8px;opacity:.6}
-.hero.p1{background:linear-gradient(135deg,#1e3f4d 0%,#2f5f73 60%,#3e7a90 100%)}.hero.p2{background:linear-gradient(135deg,#1f3d2b 0%,#3f6b4a 60%,#5e8f5a 100%)}
-.hero.small{padding:34px 0 30px}.hero.small h1{font-size:1.9rem}
-.pill{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:.82rem;margin-right:8px;margin-top:10px}
-main{padding:30px 0 40px}
-h2.sec{font-size:1.55rem;color:var(--head);margin:34px 0 14px;display:flex;align-items:center;gap:12px}h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}@media(max-width:860px){.grid3{grid-template-columns:1fr}}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}@media(max-width:900px){.grid4{grid-template-columns:1fr 1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:0 1px 3px rgba(31,61,43,.06)}
-.card h3{margin:0 0 8px;font-size:1.25rem;color:var(--head)}.card p{margin:0 0 10px;color:var(--stone)}
-.stat{font-family:Fraunces,serif;font-size:2.2rem;color:var(--moss);line-height:1}
-a.btn,button.btn{display:inline-block;background:var(--moss);color:#fff;text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;font-family:inherit}a.btn:hover,button.btn:hover{background:var(--forest)}
-[data-theme=dark] a.btn:hover,[data-theme=dark] button.btn:hover{background:#6fa562}
-a.btn.ghost,button.btn.ghost{background:transparent;color:var(--moss);border:1.5px solid var(--moss)}a.btn.ghost:hover,button.btn.ghost:hover{background:var(--leaf-light)}
-.paper-head{display:flex;align-items:center;gap:14px;margin:8px 0 14px}.paper-head .tag{white-space:nowrap;font-family:Fraunces,serif;font-size:1.05rem;font-weight:700;color:#fff;border-radius:8px;padding:4px 12px}
-.tag.p1{background:var(--p1)}.tag.p2{background:var(--p2)}.paper-head span.assessed{color:var(--stone);font-size:.95rem}
+body{margin:0;font-family:'Source Sans 3',Segoe UI,Arial,sans-serif;font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper)}
+h1,h2,h3,.brand,.num{font-family:Outfit,'Segoe UI',sans-serif;letter-spacing:-.01em}
+main h2,main h3,.q .qh .num{color:var(--head)}
+a{color:var(--accent)}sub,sup{font-size:.72em;line-height:0}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:.9em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem}
+.brand svg{width:30px;height:30px}
+nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:2px}nav.main a{color:#d9def0;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.95rem}
+nav.main a:hover,nav.main a.on{background:rgba(255,255,255,.12);color:#fff}
+.tbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.88rem;margin-left:6px}
+.hero{background:linear-gradient(135deg,#1f3d2b 0%,#2f5a3f 55%,#5e8f5a 120%);color:#fff;padding:46px 0 40px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-60px;top:-40px;width:420px;height:420px;background:radial-gradient(circle,rgba(255,255,255,.10) 0 2px,transparent 3px) 0 0/22px 22px;transform:rotate(12deg);opacity:.7}
+.hero .wrap{position:relative;z-index:1}.hero h1{margin:0 0 8px;font-size:2.3rem;line-height:1.15}.hero p{margin:0;max-width:780px;color:#dfe6f3}
+.hero.small{padding:30px 0 26px}.hero.small h1{font-size:1.8rem}
+.crumbs{font-size:.88rem;margin-bottom:10px;color:#bcc7dc}.crumbs a{color:#fff}.crumbs span{margin:0 6px;opacity:.7}
+.pill{display:inline-block;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);border-radius:999px;padding:2px 11px;font-size:.82rem;margin:10px 6px 0 0}
+main{padding:26px 0 50px}
+h2.sec{font-size:1.45rem;margin:30px 0 12px;display:flex;align-items:center;gap:12px}h2.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(2,1fr)}.g3,.grid3{grid-template-columns:repeat(3,1fr)}.g4,.grid4{grid-template-columns:repeat(4,1fr)}
+.grid3,.grid4{display:grid;gap:16px}
+@media(max-width:900px){.g3,.g4,.grid3,.grid4{grid-template-columns:1fr 1fr}}@media(max-width:640px){.g2,.g3,.g4,.grid3,.grid4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 6px;font-size:1.15rem}.card p{margin:0 0 8px;color:var(--muted)}
+.stat{font-family:Outfit,sans-serif;font-size:2rem;font-weight:700;color:var(--accent);line-height:1.1}
+.btn,a.btn,button.btn{display:inline-block;background:var(--accent);color:#fff!important;text-decoration:none;border:0;border-radius:9px;padding:8px 14px;font:inherit;font-weight:600;font-size:.93rem;cursor:pointer}
+.btn:hover,a.btn:hover,button.btn:hover{background:var(--accent-2)}
+.btn.ghost,a.btn.ghost,button.btn.ghost{background:transparent;color:var(--accent)!important;border:1.5px solid var(--accent)}.btn.ghost:hover{background:var(--accent-soft)}
+.btn.sm{padding:4px 10px;font-size:.84rem}
+[data-theme=dark] .btn:not(.ghost),[data-theme=dark] .links a.nt{color:#10180f!important}
+.ppill{display:inline-block;font-size:.74rem;font-weight:700;border-radius:5px;padding:0 6px;color:#fff;margin-right:3px}.ppill.p1{background:var(--p1)}.ppill.p2{background:var(--p2)}
+/* topics as chemistry's modules: a coloured head, then a two-column list of rows */
+.mod{border-left:5px solid var(--mc,var(--accent))}
+.mod-1{--mc:var(--m1)}.mod-2{--mc:var(--m2)}.mod-3{--mc:var(--m3)}.mod-4{--mc:var(--m4)}.mod-5{--mc:var(--m5)}.mod-6{--mc:var(--m6)}.mod-7{--mc:var(--m7)}
+.modhead{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 12px;margin:26px 0 10px}.modhead .tag{background:var(--mc);color:#fff;border-radius:8px;padding:2px 10px;font-family:Outfit;font-weight:600;font-size:.95rem}
+.modhead h2{margin:0;font-size:1.3rem}.modhead h2 a{color:inherit;text-decoration:none}.modhead h2 a:hover{color:var(--accent)}.modhead .pp{color:var(--muted);font-size:.9rem}
+.tlist{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(max-width:760px){.tlist{grid-template-columns:1fr}}
+.tlist.one{grid-template-columns:1fr}
+.trow{display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;transition:transform .1s,box-shadow .1s}
+a.trow:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.trow .code{font-family:Outfit;font-weight:700;color:var(--mc,var(--accent));min-width:66px;font-size:.92rem}.trow .nm{font-weight:600}.trow a.nm{color:inherit;text-decoration:none}.trow a.nm:hover{color:var(--accent)}
+.trow .meta{font-size:.84rem;color:var(--muted)}.trow>div{flex:1;min-width:0}.trow .prog{margin-top:6px}.trow .prog .bar{max-width:none}.trow .links{margin-top:8px}
+.paper-head{display:flex;align-items:center;gap:14px;margin:8px 0 14px}.paper-head .tag{white-space:nowrap;font-family:Outfit,sans-serif;font-size:1rem;font-weight:600;color:#fff;border-radius:8px;padding:2px 10px}
+.tag.p1{background:var(--p1)}.tag.p2{background:var(--p2)}.paper-head span.assessed{color:var(--muted);font-size:.95rem}
 .papers2{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;align-items:start}
-.papers2 .paper-head{display:block;position:sticky;top:var(--hdr,62px);z-index:6;background:var(--sand);margin:0;padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.papers2 .paper-head{display:block;position:sticky;top:var(--hdr,60px);z-index:6;background:var(--paper);margin:0;padding:10px 0 8px;border-bottom:1px solid var(--line)}
 .papers2 .paper-head .tag{display:inline-block}.papers2 .paper-head span.assessed{display:block;font-size:.85rem;margin-top:5px;min-height:1.3em}
 .papers2 table.list{margin:10px 0 0}
 table.list.compact th,table.list.compact td{padding:7px 10px;font-size:.9rem;vertical-align:top}
-table.list.compact td:first-child{font-family:Fraunces,serif;white-space:nowrap}
+table.list.compact td:first-child{font-family:Outfit,sans-serif;white-space:nowrap}
 table.list.compact td a{text-decoration:none;font-weight:600;white-space:nowrap}table.list.compact td a:hover{text-decoration:underline}
-table.list.compact a.sit{background:var(--leaf-light);border:1px solid var(--leaf);border-radius:999px;padding:1px 9px}
-.tcov{display:inline-block;margin-left:8px;vertical-align:baseline}.tcov summary{cursor:pointer;color:var(--stone);font-size:.78rem;white-space:nowrap}
-.tcov[open]{display:block;margin:3px 0 0}.tcov>div{font-size:.8rem;color:var(--stone);line-height:1.45;margin-top:3px}
+table.list.compact a.sit{background:var(--accent-soft);border:1px solid var(--accent);border-radius:999px;padding:1px 9px}
+.tcov{display:inline-block;margin-left:8px;vertical-align:baseline}.tcov summary{cursor:pointer;color:var(--muted);font-size:.78rem;white-space:nowrap}
+.tcov[open]{display:block;margin:3px 0 0}.tcov>div{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:3px}
 @media(max-width:900px){.papers2{grid-template-columns:1fr}.papers2 .paper-head{position:static}}
-.topic-card{display:flex;gap:16px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;transition:transform .12s,box-shadow .12s}
-.topic-card:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(31,61,43,.12)}
-.topic-card .icon{flex:0 0 52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center}.topic-card .icon svg{width:30px;height:30px}
-.icon.p1{background:var(--p1-light);color:var(--p1)}.icon.p2{background:var(--p2-light);color:var(--p2)}[data-theme=dark] .icon.p1{color:#8fc3d8}[data-theme=dark] .icon.p2{color:#9fd08f}
-.topic-card>div:last-child{flex:1}.topic-card h3{margin:0 0 4px;font-size:1.2rem;color:var(--head)}.topic-card .meta{color:var(--stone);font-size:.9rem}.topic-card .subs{margin:8px 0 0;color:var(--stone);font-size:.9rem;line-height:1.4}
-.sub-list{list-style:none;padding:0;margin:0}
-.sub-item{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:12px 0;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
-.sub-item .t{flex:1 1 380px}.sub-item .t a.name{font-family:Fraunces,serif;font-size:1.15rem;font-weight:700;color:var(--head);text-decoration:none}.sub-item .t a.name:hover{color:var(--moss)}
-.sub-item .meta{color:var(--stone);font-size:.88rem;margin-top:2px}
-.links{display:flex;flex-wrap:wrap;gap:6px}.links a{font-size:.82rem;padding:4px 11px;border-radius:999px;text-decoration:none;border:1px solid var(--line);background:var(--sand);color:var(--moss);font-weight:600}
-.links a:hover{background:var(--leaf-light);border-color:var(--leaf)}.links a.qp{background:var(--leaf-light)}
-table.list{border-collapse:collapse;width:100%;margin:10px 0 24px;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line)}
-table.list th,table.list td{padding:10px 14px;text-align:left;font-size:.95rem;vertical-align:top;border-bottom:1px solid var(--line)}table.list th{background:var(--sand-dark);color:var(--head)}table.list tr:last-child td{border-bottom:0}
-.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 24px;margin:20px 0;box-shadow:0 1px 3px rgba(31,61,43,.05);border-left-width:5px}
-.q[data-status="1"]{border-left-color:var(--warn)}.q[data-status="2"]{border-left-color:var(--ok)}
-.q .qh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:8px}
-.q .qh .num{font-family:Fraunces,serif;font-weight:700;color:var(--head);font-size:1.15rem}.q .meta{font-size:.82rem;color:var(--stone)}
-.q .part{margin:12px 0 6px;padding:8px 0 8px 12px;border-left:3px solid var(--leaf)}.q .part .pn{font-weight:700;color:var(--moss);margin-right:8px;font-family:Fraunces,serif}.q .marks{float:right;font-weight:700;color:var(--earth);font-size:.9rem}
-.q table.data{border-collapse:collapse;margin:12px auto;background:var(--card)}.q table.data th,.q table.data td{border:1px solid var(--stone);padding:5px 12px;text-align:center;font-size:.92rem}.q table.data th{background:var(--sand-dark)}
-.q .cap{text-align:center;font-weight:700;margin:10px 0 2px;font-family:Fraunces,serif;color:var(--head)}
+.links{display:flex;flex-wrap:wrap;gap:6px}.links a{font-size:.8rem;padding:2px 9px;border-radius:7px;text-decoration:none;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600}
+.links a:hover{background:var(--accent-soft)}.links a.nt{background:var(--accent);color:#fff}
+table.list{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.94rem;margin:10px 0 20px}
+table.list th,table.list td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}table.list th{background:var(--soft)}table.list tr:last-child td{border-bottom:0}
+table.list a{font-weight:600;text-decoration:none}
+/* tabs (topic page) */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:18px 0 12px}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 12px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer}
+.tabs button.on{color:var(--ink);border-color:var(--accent)}.tabs .n{font-size:.78rem;background:var(--soft);border-radius:999px;padding:1px 7px;margin-left:4px}
+.panel{display:none}.panel.on{display:block}
+/* question cards, as on the chemistry site */
+.q{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0;box-shadow:var(--shadow)}
+.q[data-status="1"]{border-left-color:var(--warn)}.q[data-status="2"]{border-left-color:var(--good)}
+.q .qh{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}
+.q .qh .num{font-weight:700;font-size:1.08rem}.q .meta{font-size:.84rem;color:var(--muted)}.q .qh .right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tagt{display:inline-block;font-size:.76rem;background:var(--soft);border-radius:999px;padding:1px 8px;margin:0 3px 3px 0;color:var(--muted);text-decoration:none}a.tagt:hover{color:var(--accent)}
+.q .part{display:grid;grid-template-columns:52px 1fr;gap:4px;margin:10px 0}.q .part .pn{font-weight:700;font-family:Outfit,sans-serif}
+.q .marks{float:right;font-weight:700;margin-left:10px;font-size:.92rem}.q .pbody{min-width:0}.qtags{margin:-2px 0 6px}
+.q table.data{border-collapse:collapse;margin:10px auto;background:var(--card)}.q table.data th,.q table.data td{border:1px solid var(--muted);padding:5px 10px;text-align:center;font-size:.93rem}.q table.data th{background:var(--soft)}
+.q .cap{text-align:center;font-weight:700;font-size:.92rem;margin:10px 0 2px}
 .q ul.mcq{list-style:none;padding-left:10px}.q ul.mcq li:before{content:"\2610  ";}
-.q ul.plabels{list-style:none;margin:7px 0 2px;padding:0}.q ul.plabels li{font-weight:600;color:var(--moss);margin:4px 0;padding-left:12px;border-left:3px solid var(--leaf-light)}
+.q ul.plabels{list-style:none;margin:7px 0 2px;padding:0}.q ul.plabels li{font-weight:600;margin:4px 0;padding-left:12px;border-left:3px solid var(--accent-soft)}
 svg.chart{max-width:100%;height:auto;display:block;margin:6px auto;background:#fff;border-radius:8px}
-details.ms{margin-top:12px;background:var(--ms-bg);border:1px solid var(--ms-line);border-radius:10px;padding:10px 14px}details.ms summary{cursor:pointer;font-weight:700;color:var(--moss)}
-details.ms ul{margin:6px 0 8px 18px;padding:0}details.ms .lvl{font-size:.88rem;margin:4px 0;color:var(--stone)}details.ms .src{font-size:.85rem;color:var(--earth);margin-top:8px;border-top:1px dashed var(--ms-line);padding-top:6px}
-.deepintro{color:var(--stone);font-size:.92rem;margin:-4px 0 10px}
-details.deep{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--leaf);border-radius:10px;padding:10px 16px;margin:10px 0}
-details.deep summary{cursor:pointer;font-weight:700;color:var(--head);font-family:Fraunces,serif;font-size:1.05rem}
+details.ms{margin-top:12px;border:1px solid var(--ms-line);background:var(--ms);border-radius:10px;padding:0 12px 6px}
+details.ms>summary{cursor:pointer;padding:8px 0;font-weight:700;color:var(--accent);list-style:none}details.ms>summary::-webkit-details-marker{display:none}
+details.ms>summary:before{content:"\25B8  "}details.ms[open]>summary:before{content:"\25BE  "}
+details.ms ul{margin:6px 0 8px 18px;padding:0}details.ms .lvl{font-size:.88rem;margin:4px 0;color:var(--muted)}details.ms .src{font-size:.85rem;color:var(--copper);margin-top:8px;border-top:1px dashed var(--ms-line);padding-top:6px}
+.deepintro{color:var(--muted);font-size:.92rem;margin:-4px 0 10px}
+details.deep{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 16px;margin:10px 0}
+details.deep summary{cursor:pointer;font-weight:700;font-family:Outfit,sans-serif;font-size:1.05rem}
 details.deep[open] summary{margin-bottom:6px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .deepb p{margin:8px 0;line-height:1.6}.deepb ol,.deepb ul{margin:8px 0 8px 20px}.deepb li{margin:5px 0;line-height:1.55}
-.deepb .step{background:var(--sand);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.deepb .step{background:var(--paper);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:.95rem}
 @media print{details.deep{display:block}details.deep summary{list-style:none}.deepb{display:block!important}}
-.note{background:var(--note-bg);border:1px solid var(--note-line);border-radius:10px;padding:12px 16px;font-size:.95rem}
-footer{background:var(--forest);color:rgba(255,255,255,.75);padding:26px 0;font-size:.88rem;margin-top:40px}footer a{color:#fff}
+.note{background:var(--accent-soft);border:1px solid var(--ms-line);border-radius:12px;padding:12px 16px;font-size:.95rem}
+footer{border-top:1px solid var(--line);padding:22px 0 30px;color:var(--muted);font-size:.85rem}footer a{color:var(--accent)}
+.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.86rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}@media(max-width:860px){.two{grid-template-columns:1fr}}
 /* progress */
-.st{display:inline-flex;gap:4px;margin-left:auto}.st button{font-family:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--sand);color:var(--stone);border-radius:999px;padding:2px 10px;cursor:pointer}
-.st button:hover{border-color:var(--moss)}.st button.on[data-s="1"]{background:var(--warn);color:#222;border-color:var(--warn)}.st button.on[data-s="2"]{background:var(--ok);color:#fff;border-color:var(--ok)}
-.prog{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--stone);margin-top:8px}.prog .bar{flex:1;height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;max-width:260px}
+.st{display:inline-flex;gap:4px;margin-left:auto}.st button{font-family:inherit;font-size:.78rem;border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:999px;padding:2px 9px;cursor:pointer}
+.st button:hover{border-color:var(--moss)}.st button.on[data-s="1"]{background:var(--warn);color:#fff;border-color:var(--warn)}.st button.on[data-s="2"]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.prog{display:flex;align-items:center;gap:10px;font-size:.82rem;color:var(--stone);margin-top:8px}.prog .bar{flex:1;height:6px;background:var(--soft);border-radius:4px;overflow:hidden;display:flex;max-width:260px}
 .prog .bar .ok{background:var(--ok);height:100%}.prog .bar .wk{background:var(--warn);height:100%}.prog .pl{white-space:nowrap;min-width:90px}
 .hero .prog{color:rgba(255,255,255,.85)}.hero .prog .bar{background:rgba(255,255,255,.25)}
 /* filter bar & tools */
-.filterbar{position:sticky;top:var(--hdr,62px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0 6px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.filterbar{position:sticky;top:var(--hdr,60px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0 14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:.92rem;box-shadow:var(--shadow)}
 .filterbar input[type=search]{flex:1 1 220px;font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}
 .filterbar label{font-size:.85rem;color:var(--stone);display:inline-flex;align-items:center;gap:4px;cursor:pointer}.filterbar .chip{border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--sand);color:var(--stone);font-size:.82rem;cursor:pointer;font-family:inherit}
 .filterbar .chip.on{background:var(--moss);color:#fff;border-color:var(--moss)}.filterbar .cnt{font-size:.85rem;color:var(--stone);margin-left:auto}
 .filterbar select{font:inherit;font-size:.88rem;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}
-.tools{position:sticky;top:var(--hdr,62px);z-index:10;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.tools .time{font-family:Fraunces,serif;font-size:1.6rem;font-weight:700;color:var(--head);min-width:120px}.tools .time.low{color:var(--bad)}
-.tools .score{font-weight:700;color:var(--moss)}.tools .score b{font-family:Fraunces,serif;font-size:1.3rem}.tools .pct{font-size:.85rem;color:var(--stone)}
+.tools{position:sticky;top:calc(var(--hdr,60px) + 4px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;margin:10px 0;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;box-shadow:var(--shadow)}
+.tools .time{font-family:Outfit,sans-serif;font-size:1.5rem;font-weight:700;color:var(--head);min-width:120px}.tools .time.low{color:var(--bad)}
+.tools .score{font-weight:700;color:var(--moss)}.tools .score b{font-family:Outfit,sans-serif;font-size:1.3rem}.tools .pct{font-size:.85rem;color:var(--stone)}
 .tools button{font-family:inherit;font-size:.88rem;padding:6px 12px;border-radius:8px;border:1px solid var(--moss);background:transparent;color:var(--moss);cursor:pointer}.tools button.primary{background:var(--moss);color:#fff}
 .aw{display:flex;align-items:center;gap:8px;margin:4px 0 8px;font-size:.88rem;color:var(--stone)}.aw input{width:64px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
 .q.hide{display:none}
 /* quick-fire & search */
-.qf-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:10px 0 16px}.qf-controls label{font-size:.9rem;color:var(--stone);display:inline-flex;gap:5px;align-items:center}
+.qf-controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px;box-shadow:var(--shadow)}.qf-controls label{font-size:.9rem;color:var(--stone);display:inline-flex;gap:5px;align-items:center}
 .qf-controls select,.qf-controls input[type=search]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}
 .kbd{font-size:.8rem;color:var(--stone)}.kbd kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;background:var(--sand-dark);font-family:inherit}
-.res{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0;text-decoration:none;color:inherit}.res:hover{border-color:var(--moss)}
+.res{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:8px 0;text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s}.res:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
 .res .t{font-weight:700;color:var(--head)}.res .m{font-size:.82rem;color:var(--stone)}.res .s{font-size:.92rem;margin-top:4px}.res mark{background:#ffe58a;color:#222;border-radius:3px;padding:0 2px}
 .empty{color:var(--stone);font-style:italic}
 /* mark scheme points, levels, links */
 .mspart{margin:10px 0 14px;background:var(--card);border:1px solid var(--ms-line);border-radius:10px;padding:9px 13px 11px}
 .msh{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:6px;margin-bottom:6px;border-bottom:1px solid var(--ms-line)}
-.msh b{font-family:Fraunces,serif;font-size:1.02rem;color:var(--head)}.msh .mtot{font-size:.78rem;color:var(--earth);font-weight:700}
+.msh b{font-family:Outfit,sans-serif;font-size:1.02rem;color:var(--head)}.msh .mtot{font-size:.78rem;color:var(--earth);font-weight:700}
 .msh .mtag{font-size:.74rem;font-weight:700;background:var(--leaf-light);color:var(--moss);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px}
 .msh .tcount{margin-left:auto;font-size:.78rem;color:var(--stone)}.msh .tcount.full{color:var(--ok);font-weight:700}
 .mrule{font-size:.85rem;color:var(--stone);margin:0;line-height:1.45}
@@ -138,15 +164,15 @@ ul.ind{margin:4px 0 8px 18px}
 .st button.lnk{padding:2px 7px}
 #totop{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--moss);color:#fff;border:0;border-radius:50%;width:42px;height:42px;font-size:1.2rem;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .2s}#totop.show{opacity:1;pointer-events:auto}
 .jump{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px}.jump a{font-size:.82rem;padding:3px 10px;border-radius:999px;border:1px solid var(--line);background:var(--sand);color:var(--moss);text-decoration:none;font-weight:600}.jump a:hover{background:var(--leaf-light)}
-.real .row{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed var(--line);font-size:.95rem}.real .row .ser{font-weight:700;color:var(--head);min-width:150px}.real .row .qn{color:var(--stone);min-width:70px}.real .row .t{flex:1 1 300px}
+.real .row{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--p1);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.95rem;box-shadow:var(--shadow)}.real .row.p2{border-left-color:var(--p2)}.real .row.old{border-left-color:var(--muted)}.real .row.empty{border-left-color:var(--line);color:var(--muted);font-style:italic}.real .row .ser{font-family:Outfit,sans-serif;font-weight:700;min-width:150px}.real .row .qn{color:var(--muted);font-size:.86rem;min-width:90px}.real .row .t{flex:1 1 260px}
 .oldtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--stone);color:var(--stone);vertical-align:middle}
-.real .row a{font-size:.82rem;padding:2px 9px;border-radius:999px;border:1px solid var(--line);background:var(--sand);text-decoration:none;font-weight:600}
+.real .row a{font-size:.84rem;padding:3px 10px;border-radius:9px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font-weight:600;white-space:nowrap}.real .row a:hover{background:var(--accent-soft)}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
 .brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;align-items:start}
 .bfield{display:flex;flex-direction:column;gap:7px}
 .bfield>label:first-child{font-weight:700;color:var(--head);font-size:.92rem}
-.bfield input[type=number]{font:inherit;font-size:1.3rem;font-family:Fraunces,serif;font-weight:700;color:var(--head);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);width:130px}
+.bfield input[type=number]{font:inherit;font-size:1.3rem;font-family:Outfit,sans-serif;font-weight:700;color:var(--head);padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);width:130px}
 .bfield input[type=range]{width:100%;max-width:260px;accent-color:var(--moss)}
 .bfield .hint{font-size:.85rem;color:var(--stone)}
 .bfield .opt{font-size:.9rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px;cursor:pointer}
@@ -159,7 +185,7 @@ ul.ind{margin:4px 0 8px 18px}
 .bphead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:26px 0 10px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
 .tcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
-.tcard .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:Fraunces,serif;font-size:1.03rem;color:var(--head);cursor:pointer;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.tcard .th{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-family:Outfit,sans-serif;font-size:1.03rem;color:var(--head);cursor:pointer;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .tcard .th .pn{margin-left:auto;font-family:"Source Sans 3",sans-serif;font-size:.76rem;color:var(--stone);font-weight:600;white-space:nowrap}
 .tcard .subs{display:flex;flex-direction:column;gap:3px;margin-top:8px}
 .tcard .sub{display:block;font-size:.9rem;padding:4px 6px;border-radius:7px;cursor:pointer;line-height:1.35}
@@ -172,7 +198,7 @@ ul.ind{margin:4px 0 8px 18px}
 .bpaper-head .meta .warn{color:var(--warn)}
 .bpaper-head .tools{position:static;box-shadow:none;border:0;padding:12px 0 0;margin:8px 0 0;border-top:1px solid var(--line);border-radius:0}
 .bsec{margin:18px 0 26px}
-.bsec>h3{font-family:Fraunces,serif;font-size:1.25rem;color:var(--head);margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bsec>h3{font-family:Outfit,sans-serif;font-size:1.25rem;color:var(--head);margin:0 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .bsec>h3 .m{font-size:.8rem;font-weight:700;color:var(--moss);background:var(--leaf-light);border:1px solid var(--leaf);border-radius:999px;padding:1px 10px;font-family:"Source Sans 3",sans-serif}
 .bsec>h3:after{content:"";flex:1;height:1px;background:var(--line);min-width:30px}
 .bsec .sub{font-size:.9rem;color:var(--stone);margin:0 0 10px}.bsec .sub.empty{font-style:italic}
@@ -181,7 +207,7 @@ ul.ind{margin:4px 0 8px 18px}
 @media(max-width:720px){.tgrid{grid-template-columns:1fr}}
 /* boxed AQA question numbers + printable paper */
 .qbox{display:inline-flex;gap:2px;vertical-align:middle;white-space:nowrap}
-.qbox>span{display:inline-block;min-width:1.15em;padding:0 3px;border:1px solid var(--head);border-radius:2px;text-align:center;font-family:Fraunces,serif;font-weight:700;line-height:1.35}
+.qbox>span{display:inline-block;min-width:1.15em;padding:0 3px;border:1px solid var(--head);border-radius:2px;text-align:center;font-family:Outfit,sans-serif;font-weight:700;line-height:1.35}
 .qbox>span.dot{border:0;min-width:.3em;padding:0}
 .bsec .real .row .ser .qbox>span{border-color:var(--stone)}
 .pdfdoc{display:none}
@@ -233,9 +259,9 @@ ul.ind{margin:4px 0 8px 18px}
 #bPrint .pdfbar button{font-family:inherit;font-size:.88rem;padding:6px 14px;border-radius:8px;border:1px solid var(--moss);background:transparent;color:var(--moss);cursor:pointer}#bPrint .pdfbar button.primary{background:var(--moss);color:#fff}
 #bPrint .mtag{background:none;border:1px solid #888;color:#000}
 #bPrint .tol{background:none!important;border:1px solid #999!important}#bPrint .tol>b{color:#000}
-.plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Fraunces,serif;font-size:2rem;color:var(--moss)}
+.plan input[type=date]{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.plan .big{font-family:Outfit,sans-serif;font-size:2rem;color:var(--moss)}
 table.list td .bar{height:8px;background:var(--sand-dark);border-radius:999px;overflow:hidden;display:flex;width:140px}table.list td .bar .ok{background:var(--ok)}table.list td .bar .wk{background:var(--warn)}
-@media(max-width:720px){header.top{position:static}header.top nav a{margin-left:12px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}
+@media(max-width:720px){header.top{position:static}nav.main a{padding:6px 8px;font-size:.88rem}.filterbar,.tools{top:0}.hero h1{font-size:1.8rem}.hero{padding:34px 0 28px}.sub-item .t{flex-basis:100%}}
 /* write-first mode, exemplars, drills */
 .modew{font-size:.85rem;color:var(--stone);display:inline-flex;align-items:center;gap:5px;cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:2px 10px;background:var(--sand)}
 body.wmode .q:not(.revealed) details.ms{display:none}
@@ -248,11 +274,11 @@ details.ex{margin:10px 0 4px;background:var(--card);border:1px solid var(--ms-li
 .exa{border-radius:8px;padding:10px 14px;font-size:.93rem;line-height:1.5}.exa p{margin:0 0 8px}.exa.top{background:var(--leaf-light);border-left:4px solid var(--ok)}.exa.low{background:var(--note-bg);border-left:4px solid var(--warn)}
 .exh{font-weight:700;font-size:.85rem;margin-bottom:6px;color:var(--head)}.exn{margin-top:10px;font-size:.9rem}.exn ul{margin:4px 0 0 18px}
 .drill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;margin:14px 0;min-height:160px}
-.drill .term{font-family:Fraunces,serif;font-size:1.6rem;color:var(--head);margin:0 0 6px}.drill .def{font-size:1.05rem;margin:8px 0}.drill .src{font-size:.82rem;color:var(--stone)}
+.drill .term{font-family:Outfit,sans-serif;font-size:1.6rem;color:var(--head);margin:0 0 6px}.drill .def{font-size:1.05rem;margin:8px 0}.drill .src{font-size:.82rem;color:var(--stone)}
 .drill .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.drill input.ans{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink);width:100%;max-width:520px}
 .drill .fb{margin-top:8px;font-weight:700}.drill .fb.ok{color:var(--ok)}.drill .fb.bad{color:var(--bad)}
 .drill .work{white-space:pre-line;background:var(--sand-dark);border-radius:8px;padding:10px 14px;font-size:.92rem;margin-top:8px}
-.modecard{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px}.modecard .mi{font-size:1.6rem;flex:0 0 40px;text-align:center}.modecard h3{margin:0 0 4px;color:var(--head)}.modecard p{margin:0 0 8px;color:var(--stone)}
+.modecard{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow);transition:transform .1s}.modecard:hover{transform:translateY(-1px)}.modecard .mi{font-size:1.6rem;flex:0 0 40px;text-align:center}.modecard h3{margin:0 0 4px;color:var(--head)}.modecard p{margin:0 0 8px;color:var(--stone)}
 .due{font-size:.85rem;color:var(--stone)}
 /* revision notes */
 .notes{max-width:900px}.notes h2{font-size:1.4rem;color:var(--head);margin:34px 0 8px;padding-top:8px;border-top:1px solid var(--line);display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -260,7 +286,7 @@ details.ex{margin:10px 0 4px;background:var(--card);border:1px solid var(--ms-li
 .notes p{margin:8px 0}.notes ul,.notes ol{margin:6px 0 10px 22px;padding:0}.notes li{margin:4px 0}
 .notes .summary{font-size:1.1rem;line-height:1.6;background:var(--leaf-light);border-left:4px solid var(--leaf);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0}
 table.nt{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:.93rem;background:var(--card)}table.nt th,table.nt td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}table.nt th{background:var(--sand-dark);color:var(--head)}
-figure.diag{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}figure.diag figcaption{font-family:Fraunces,serif;font-weight:700;color:var(--head);margin-bottom:6px}
+figure.diag{margin:18px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px 8px}figure.diag figcaption{font-family:Outfit,sans-serif;font-weight:700;color:var(--head);margin-bottom:6px}
 figure.diag svg{max-width:100%;height:auto;display:block;margin:0 auto;background:#fff;border-radius:8px}figure.diag .dcap{font-size:.85rem;color:var(--stone);margin-top:6px}
 [data-theme=dark] figure.diag svg{background:#f6f3ec}
 .toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:14px 0 6px;font-size:.92rem}.toc b{color:var(--head)}.toc a{margin-right:14px;white-space:nowrap;line-height:1.9}
@@ -268,29 +294,30 @@ figure.diag svg{max-width:100%;height:auto;display:block;margin:0 auto;backgroun
 .examh{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 18px;margin:16px 0}
 .nlinks{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
 .notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:860px){.notes-grid{grid-template-columns:1fr}}
-.ncard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;text-decoration:none;color:inherit}.ncard:hover{border-color:var(--moss)}.ncard b{color:var(--head)}.ncard span{display:block;font-size:.85rem;color:var(--stone)}
+.ncard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:inherit;transition:transform .1s,box-shadow .1s}.ncard:hover{transform:translateY(-1px);box-shadow:var(--shadow)}.ncard b{color:var(--head)}.ncard span{display:block;font-size:.85rem;color:var(--stone)}
 /* print */
 @media print{header.top,footer,.tools,.filterbar,.st,.pill,.aw,.hero .crumbs,.prog,.noprint{display:none!important}
-body{background:#fff;color:#000;font-size:12pt}.hero{background:#fff!important;color:#000;padding:10px 0}.hero p,.hero h1{color:#000}.hero:before{display:none}
+body{background:#fff;color:#000;font-size:12pt}.hero{background:#fff!important;color:#000;padding:10px 0}.hero p,.hero h1{color:#000}.hero:after{display:none}
 .q{break-inside:avoid;box-shadow:none;border:1px solid #999;page-break-inside:avoid}.mspart{break-inside:avoid;border:1px solid #bbb}button.mk{background:#fff!important;color:#000!important;border:1px solid #000!important}.tol{background:#f6f6f6!important;border:1px solid #bbb!important}.mshelp{display:none}details.ms{display:none}body.print-ms details.ms{display:block;background:#f3f3f3}body.print-ms details.ms summary{display:none}
 svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 </style>
 <script>try{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}catch(e){}</script></head><body data-paper="P2-Set26" data-max="120">
-<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg><span>AQA Environmental Science</span></a><nav><a href="../index.html" class="">Topics</a><a href="../notes.html" class="">Notes</a><a href="../papers.html" class="">Mock papers</a><a href="../builder.html" class="">Build a paper</a><a href="../official.html" class="">Past papers</a><a href="../practice.html" class="">Practice modes</a><a href="../planner.html" class="">Planner</a><a href="../search.html" class="">Search</a><button class="icon-btn" id="themeBtn" type="button" title="Toggle dark mode">&#9790; Dark</button></nav></div></header>
-<section class="hero p2 small"><div class="wrap"><div class="crumbs"><a href="../papers.html">Mock papers</a><span>&rsaquo;</span>Set 26</div><h1>Paper 2 &mdash; Generated Set 26</h1><p>120 marks &middot; 3 hours &middot; <a style="color:#fff" href="../pdf/papers/P2-Set26-QP.pdf">Question paper PDF</a> &middot; <a style="color:#fff" href="../pdf/papers/P2-Set26-MS.pdf">Mark scheme PDF</a></p></div></section>
+<header class="top"><div class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg><span>Environmental Science · 7447</span></a>
+<nav class="main"><a href="../index.html" class="">Topics</a><a href="../notes.html" class="">Notes</a><a href="../official.html" class="">Past papers</a><a href="../papers.html" class="on">Mock papers</a><a href="../builder.html" class="">Build a paper</a><a href="../practice.html" class="">Practice</a><a href="../planner.html" class="">Planner</a><a href="../search.html" class="">Search</a><button class="tbtn" id="themeBtn" type="button" title="Light / dark">&#9680;</button></nav></div></header>
+<section class="hero small"><div class="wrap"><div class="crumbs"><a href="../papers.html">Mock papers</a></div><h1>Paper 2 &mdash; Generated Set 26</h1><p>120 marks &middot; 3 hours &middot; <a style="color:#fff" href="../pdf/papers/P2-Set26-QP.pdf">Question paper PDF</a> &middot; <a style="color:#fff" href="../pdf/papers/P2-Set26-MS.pdf">Mark scheme PDF</a></p></div></section>
 <main><div class="wrap">
 <div class="tools noprint"><span class="time" id="clock">3:00:00</span><button type="button" class="primary" id="startBtn">Start exam</button><button type="button" id="resetBtn">Reset timer</button><span class="score">Score <b id="scoreN">0</b>/120 <span class="pct" id="scorePct">0%</span></span><button type="button" id="clearScore">Clear marks</button><button type="button" data-reveal="1">Show all mark schemes</button><button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button><label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label><span class="kbd">Tick the marking points you made, or type the marks straight in; the score is saved for this paper.</span></div><details class="mshelp noprint"><summary>How to read these mark schemes</summary><ul><li>The green chip in each heading says how the marks are shared out - how many points you need, and whether there is a choice.</li><li>Each row is worth the mark shown on its left. The first line is the point an examiner looks for; the indented lines are detail or a second route to the same mark.</li><li><b>Click a mark</b> to tick off a point you made - the counter in the heading keeps your total.</li><li><b>Also accept</b> lists other wordings and answers that earn the same mark; <b>Do not credit</b> lists the answers that look right and score nothing.</li></ul></details>
 <div class="jump noprint"><a href="#AGR-05">Q1 &middot; 10</a><a href="#BIOV-05">Q2 &middot; 5</a><a href="#RM-07">Q3 &middot; 10</a><a href="#MON-02">Q4 &middot; 10</a><a href="#HAB-01">Q5 &middot; 10</a><a href="#FISH-02">Q6 &middot; 10</a><a href="#LIFE-04">Q7 &middot; 5</a><a href="#CBR-03">Q8 &middot; 10</a><a href="#SUS-03">Q9 &middot; 10</a><a href="#AGI-07">Q10 &middot; 15</a><a href="#essay">Q11 &middot; essay</a></div>
-<div class="q" id="AGR-05" data-qid="AGR-05" data-marks="10" data-pm="4,2,3,1" data-flags=""><div class="qh"><span class="num">Question 1</span><span class="meta">10 marks &middot; <a href="../subtopic/agroecosystems.html">Agroecosystems: abiotic &amp; biotic factors</a> &middot; spec 3.5.1.1 &middot; Genn pp. 316-320 &middot; AGR-05</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[4 marks]</span><span class="pn">01.1</span>Describe <b>two</b> case studies of biological control, one successful and one that caused problems.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">01.2</span>Explain how pheromone traps can be used in pest control.
-</div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">01.3</span>Explain why the use of antibiotics as growth promoters in livestock is a concern for human health.
-</div>
-<div class="part"><span class="marks">[1 mark]</span><span class="pn">01.4</span>Give <b>one</b> way farmers can support crop pollinators.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="q" id="AGR-05" data-qid="AGR-05" data-marks="10" data-pm="4,2,3,1" data-flags=""><div class="qh"><div><span class="num">Question 1</span> <span class="meta">10 marks &middot; Genn pp. 316-320 &middot; AGR-05</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/agroecosystems.html">3.5.1.1 Agroecosystems: abiotic &amp; biotic factors</a></div>
+<div class="part"><span class="pn">01.1</span><div class="pbody"><span class="marks">[4 marks]</span>Describe <b>two</b> case studies of biological control, one successful and one that caused problems.
+</div></div>
+<div class="part"><span class="pn">01.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain how pheromone traps can be used in pest control.
+</div></div>
+<div class="part"><span class="pn">01.3</span><div class="pbody"><span class="marks">[3 marks]</span>Explain why the use of antibiotics as growth promoters in livestock is a concern for human health.
+</div></div>
+<div class="part"><span class="pn">01.4</span><div class="pbody"><span class="marks">[1 mark]</span>Give <b>one</b> way farmers can support crop pollinators.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>01.1</b><span class="mtot">4 marks</span><span class="mtag">Marks shared</span><span class="tcount"></span></div>
 <p class="mrule">Up to 4 marks in total - share them between the 3 points below according to how completely each one is made.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="" aria-pressed="false" title="Tick this if you made the point">up to 2</button><div class="pb"><p class="pm"><b class="plab">Success:</b> Cactoblastis moth introduced from South America controlled prickly pear cactus in Australia</p><ul class="pd"><li>Encarsia parasitic wasps control greenhouse whitefly</li></ul></div></li><li><button type="button" class="mk" data-mk="" aria-pressed="false" title="Tick this if you made the point">up to 2</button><div class="pb"><p class="pm"><b class="plab">Problems:</b> cane toads introduced to Australia to control sugar cane beetles did not control them but ate many other species and are toxic to predators</p><ul class="pd"><li>rosy wolfsnail introduced to Polynesia to control African land snails ate endemic Partulid snails (48 species extinct)</li><li>harlequin ladybirds introduced to Europe eat native ladybirds</li></ul></div></li><li><button type="button" class="mk" data-mk="" aria-pressed="false" title="Tick this if you made the point">up to 2</button><div class="pb"><p class="pm"><b class="plab">Lesson:</b> control agents should be specialist feeders on the pest</p></div></li></ol>
@@ -316,14 +343,14 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="AGR-05.4"></label> / 1</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 316-320; AQA spec 3.5.1.1.</div></details></div>
-<div class="q" id="BIOV-05" data-qid="BIOV-05" data-marks="5" data-pm="2,2,1" data-flags=""><div class="qh"><span class="num">Question 2</span><span class="meta">5 marks &middot; <a href="../subtopic/biodiversity-value.html">Importance of biodiversity: resources &amp; ecosystem services</a> &middot; spec 3.1.2.1.1 &middot; Genn pp. 11 &middot; BIOV-05</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">02.1</span>Give <b>two</b> wild species with potential as new food species and, for each, one characteristic that makes it useful.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">02.2</span>Explain why indigenous species may be better for domestication than introduced livestock or crops.
-</div>
-<div class="part"><span class="marks">[1 mark]</span><span class="pn">02.3</span>Explain how species of the spinach family could help to solve a problem caused by irrigation.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="q" id="BIOV-05" data-qid="BIOV-05" data-marks="5" data-pm="2,2,1" data-flags=""><div class="qh"><div><span class="num">Question 2</span> <span class="meta">5 marks &middot; Genn pp. 11 &middot; BIOV-05</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/biodiversity-value.html">3.1.2.1.1 Importance of biodiversity: resources &amp; ecosystem services</a></div>
+<div class="part"><span class="pn">02.1</span><div class="pbody"><span class="marks">[2 marks]</span>Give <b>two</b> wild species with potential as new food species and, for each, one characteristic that makes it useful.
+</div></div>
+<div class="part"><span class="pn">02.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why indigenous species may be better for domestication than introduced livestock or crops.
+</div></div>
+<div class="part"><span class="pn">02.3</span><div class="pbody"><span class="marks">[1 mark]</span>Explain how species of the spinach family could help to solve a problem caused by irrigation.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>02.1</b><span class="mtot">2 marks</span><span class="mtag">Any 2 of 6</span><span class="tcount"></span></div>
 <p class="mrule">1 mark each for any 2 of the 6 points below, in any order, maximum 2.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Potato bean (N America): high protein content</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Morama bean (southern Africa): protein content similar to soya, drought resistant</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Yeheb tree (Somalia): edible nuts, drought resistant, grows on poor soils</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Perennial maize (Mexico) / Kernza: no need to buy seed each year, less ploughing so less soil erosion</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">American bison:</b> graze grassland too poor for cattle</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Common eland:</b> browse and graze so can be kept with cattle without severe competition</p></div></li></ol>
@@ -343,15 +370,15 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="BIOV-05.3"></label> / 1</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 11; AQA spec 3.1.2.1.1.</div></details></div>
-<div class="q" id="RM-07" data-qid="RM-07" data-marks="10" data-pm="6,2,2" data-flags="data table"><div class="qh"><span class="num">Question 3</span><span class="meta">10 marks &middot; <a href="../subtopic/sampling.html">Sampling techniques &amp; measuring abiotic factors</a> &middot; spec 3.7.2.1 &middot; Genn pp. 397-399 &middot; RM-07</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[6 marks]</span><span class="pn">03.1</span>Complete Table 1 to show a suitable sampling technique for each group of organisms and one limitation of the technique.
+<div class="q" id="RM-07" data-qid="RM-07" data-marks="10" data-pm="6,2,2" data-flags="data table"><div class="qh"><div><span class="num">Question 3</span> <span class="meta">10 marks &middot; Genn pp. 397-399 &middot; RM-07</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/sampling.html">3.7.2.1 Sampling techniques &amp; measuring abiotic factors</a><span class="tagt">Data / figure</span><span class="tagt">Complete a table</span></div>
+<div class="part"><span class="pn">03.1</span><div class="pbody"><span class="marks">[6 marks]</span>Complete Table 1 to show a suitable sampling technique for each group of organisms and one limitation of the technique.
 <div class="cap">Table 1</div><table class="data"><tr><th>Organisms</th><th>Technique</th><th>One limitation</th></tr><tr><td>Invertebrates active on the ground surface at night</td><td></td><td></td></tr><tr><td>Invertebrates living in leaf litter</td><td></td><td></td></tr><tr><td>Invertebrates on tree branches</td><td></td><td></td></tr></table>
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">03.2</span>Explain why a light trap cannot be used to prove that a moth species is absent from a site.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">03.3</span>Explain how a motor-driven suction sampler can give a population density, whereas a pooter cannot.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+</div></div>
+<div class="part"><span class="pn">03.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why a light trap cannot be used to prove that a moth species is absent from a site.
+</div></div>
+<div class="part"><span class="pn">03.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain how a motor-driven suction sampler can give a population density, whereas a pooter cannot.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>03.1</b><span class="mtot">6 marks</span><span class="mtag">2 marks per point</span><span class="tcount"></span></div>
 <p class="mrule">2 marks for each of the 3 points below; award 1 mark where a point is only partly made.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Ground surface:</b> pitfall trap (container sunk level with the surface, cover, checked after 24 h) - only mobile surface animals</p><ul class="pd"><li>trapped predators eat others</li><li>preservative attracts / repels</li><li>escapes</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Leaf litter:</b> Tullgren funnel (sample on mesh under a light; heat / light drive invertebrates down into a container for a standard time) - only species repelled by heat / light</p><ul class="pd"><li>some die or stop moving</li><li>large ones cannot pass the mesh</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Branches:</b> beating tray (branch beaten a set number of times over a sheet) - hard to standardise vigour</p><ul class="pd"><li>some species not dislodged / fly away</li><li>high branches unreachable</li></ul></div></li></ol>
@@ -371,13 +398,13 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="RM-07.3"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 397-399; AQA spec 3.7.2.1.</div></details></div>
-<div class="q" id="MON-02" data-qid="MON-02" data-marks="10" data-pm="8,2" data-flags=""><div class="qh"><span class="num">Question 4</span><span class="meta">10 marks &middot; <a href="../subtopic/eco-monitoring.html">Ecological monitoring &amp; new technologies</a> &middot; spec 3.1.2.3.6 &middot; Genn pp. 402-406 &middot; MON-02</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[8 marks]</span><span class="pn">04.1</span>Explain how each of the following new technologies improves the validity of ecological research.
+<div class="q" id="MON-02" data-qid="MON-02" data-marks="10" data-pm="8,2" data-flags=""><div class="qh"><div><span class="num">Question 4</span> <span class="meta">10 marks &middot; Genn pp. 402-406 &middot; MON-02</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/eco-monitoring.html">3.1.2.3.6 Ecological monitoring &amp; new technologies</a></div>
+<div class="part"><span class="pn">04.1</span><div class="pbody"><span class="marks">[8 marks]</span>Explain how each of the following new technologies improves the validity of ecological research.
 <ul class="plabels"><li>Satellite / radio / GPS tracking</li><li>DNA databases and eDNA</li><li>Image recognition software</li><li>Acoustic monitoring / sonograms</li></ul>
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">04.2</span>Explain why new technologies allow the collection of 'more representative' data.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+</div></div>
+<div class="part"><span class="pn">04.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why new technologies allow the collection of 'more representative' data.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>04.1</b><span class="mtot">8 marks</span><span class="mtag">2 marks per point</span><span class="tcount"></span></div>
 <p class="mrule">2 marks for each of the 4 points below; award 1 mark where a point is only partly made.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Tracking:</b> continuous data on movements, territory size, migration routes and habitat use without disturbance, over large areas and long periods</p><ul class="pd"><li>acoustic tags in seawater</li><li>geolocators for small birds</li><li>more representative than occasional sightings</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">DNA:</b> identifies individuals, gene pool size / inbreeding and regional populations (tracing ivory, timber, fish)</p><ul class="pd"><li>eDNA detects rare or hidden aquatic species (great crested newt, invasive carp) from shed cells without capture</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Image recognition:</b> software identifies individuals from unique markings (tiger stripes, whale shark spots, fin damage) in camera-trap / drone / satellite images, giving population size, lifespan, social structure from large image sets quickly and objectively</p></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Acoustic:</b> bat detectors, hydrophones and sonograms record species that are hard to see (bats, cetaceans, insects), giving presence, abundance and activity continuously, day and night</p></div></li></ol>
@@ -391,14 +418,14 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="MON-02.2"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 402-406; AQA spec 3.1.2.3.6.</div></details></div>
-<div class="q" id="HAB-01" data-qid="HAB-01" data-marks="10" data-pm="4,3,3" data-flags=""><div class="qh"><span class="num">Question 5</span><span class="meta">10 marks &middot; <a href="../subtopic/habitats.html">Habitat case studies: woodland, rainforest, reefs, islands, mangroves, Antarctica</a> &middot; spec 3.1.2.3.4 &middot; Genn pp. 50-52 &middot; HAB-01</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[4 marks]</span><span class="pn">05.1</span>Describe the ecological features of temperate broadleaf woodland and explain how woodland floor plants such as bluebells are adapted to them.
-</div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">05.2</span>Explain why an ancient woodland (existing before 1600) usually has higher biodiversity than a recently planted woodland.
-</div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">05.3</span>Describe <b>three</b> threats to UK broadleaf woodland.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="q" id="HAB-01" data-qid="HAB-01" data-marks="10" data-pm="4,3,3" data-flags=""><div class="qh"><div><span class="num">Question 5</span> <span class="meta">10 marks &middot; Genn pp. 50-52 &middot; HAB-01</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/habitats.html">3.1.2.3.4 Habitat case studies: woodland, rainforest, reefs, islands, mangroves, Antarctica</a></div>
+<div class="part"><span class="pn">05.1</span><div class="pbody"><span class="marks">[4 marks]</span>Describe the ecological features of temperate broadleaf woodland and explain how woodland floor plants such as bluebells are adapted to them.
+</div></div>
+<div class="part"><span class="pn">05.2</span><div class="pbody"><span class="marks">[3 marks]</span>Explain why an ancient woodland (existing before 1600) usually has higher biodiversity than a recently planted woodland.
+</div></div>
+<div class="part"><span class="pn">05.3</span><div class="pbody"><span class="marks">[3 marks]</span>Describe <b>three</b> threats to UK broadleaf woodland.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>05.1</b><span class="mtot">4 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 4 points below.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">No major temperature extremes</p><ul class="pd"><li>regular water supply with no pronounced dry season</li><li>deep fertile soils built by leaf litter and root binding</li><li>strong seasonality</li></ul></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Deciduous canopy present spring to autumn shades the floor during the best growing temperatures</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Bluebells, snowdrops, lesser celandine grow and flower early in spring before the trees leaf</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Winter food shortage causes animals to hibernate (dormice), store food or migrate</p></div></li></ol>
@@ -418,16 +445,16 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="3" step="1" data-kind="part" data-key="HAB-01.3"></label> / 3</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 50-52; AQA spec 3.1.2.3.4.</div></details></div>
-<div class="q" id="FISH-02" data-qid="FISH-02" data-marks="10" data-pm="6,2,2" data-flags="data table"><div class="qh"><span class="num">Question 6</span><span class="meta">10 marks &middot; <a href="../subtopic/fishing.html">Marine productivity &amp; fishing</a> &middot; spec 3.5.2.2 &middot; Genn pp. 340-343 &middot; FISH-02</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
+<div class="q" id="FISH-02" data-qid="FISH-02" data-marks="10" data-pm="6,2,2" data-flags="data table"><div class="qh"><div><span class="num">Question 6</span> <span class="meta">10 marks &middot; Genn pp. 340-343 &middot; FISH-02</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/fishing.html">3.5.2.2 Marine productivity &amp; fishing</a><span class="tagt">Data / figure</span><span class="tagt">Complete a table</span></div>
 <p>Table 1 shows features of some fishing methods.</p>
-<div class="part"><span class="marks">[6 marks]</span><span class="pn">06.1</span>Complete Table 1.
+<div class="part"><span class="pn">06.1</span><div class="pbody"><span class="marks">[6 marks]</span>Complete Table 1.
 <div class="cap">Table 1</div><table class="data"><tr><th>Method</th><th>Target species</th><th>One environmental disadvantage</th></tr><tr><td>Demersal trawling</td><td></td><td></td></tr><tr><td>Purse seining</td><td></td><td></td></tr><tr><td>Pelagic long-lining</td><td></td><td></td></tr></table>
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">06.2</span>Explain why by-catch is a particular problem with shrimp trawling and drift netting.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">06.3</span>Explain what is meant by <b>ghost fishing</b> and describe <b>two</b> ways it can be reduced.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+</div></div>
+<div class="part"><span class="pn">06.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why by-catch is a particular problem with shrimp trawling and drift netting.
+</div></div>
+<div class="part"><span class="pn">06.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain what is meant by <b>ghost fishing</b> and describe <b>two</b> ways it can be reduced.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>06.1</b><span class="mtot">6 marks</span><span class="mtag">2 marks per point</span><span class="tcount"></span></div>
 <p class="mrule">2 marks for each of the 3 points below; award 1 mark where a point is only partly made.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Demersal trawl:</b> seabed species - cod, haddock, plaice, shrimps, scampi</p><ul class="pd"><li>chains / weights damage the seabed (mix aerobic and anaerobic layers, destroy sea fans, corals, seagrass)</li><li>high by-catch in mixed fisheries</li><li>high fuel use</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Purse seine:</b> shoaling pelagic species - tuna, sardines, herring, anchovy</p><ul class="pd"><li>can remove whole shoals</li><li>dolphins associated with tuna shoals may be caught</li></ul></div></li><li><button type="button" class="mk" data-mk="2" aria-pressed="false" title="Tick this if you made the point">2</button><div class="pb"><p class="pm"><b class="plab">Pelagic long-line:</b> tuna, squid</p><ul class="pd"><li>albatrosses (long-lived, low breeding rate) drown on baited hooks</li><li>sharks and turtles caught</li></ul></div></li></ol>
@@ -447,15 +474,15 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="FISH-02.3"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 340-343; AQA spec 3.5.2.2.</div></details></div>
-<div class="q" id="LIFE-04" data-qid="LIFE-04" data-marks="5" data-pm="1,2,2" data-flags="mcq"><div class="qh"><span class="num">Question 7</span><span class="meta">5 marks &middot; <a href="../subtopic/life-conditions.html">Conditions for life on Earth</a> &middot; spec 3.1.1.1 &middot; Genn pp. 5-7 &middot; LIFE-04</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[1 mark]</span><span class="pn">07.1</span>Which feature of the Earth prevents most atmospheric gases from escaping into space? Tick <b>one</b> box.
+<div class="q" id="LIFE-04" data-qid="LIFE-04" data-marks="5" data-pm="1,2,2" data-flags="mcq"><div class="qh"><div><span class="num">Question 7</span> <span class="meta">5 marks &middot; Genn pp. 5-7 &middot; LIFE-04</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/life-conditions.html">3.1.1.1 Conditions for life on Earth</a><span class="tagt">Multiple choice</span></div>
+<div class="part"><span class="pn">07.1</span><div class="pbody"><span class="marks">[1 mark]</span>Which feature of the Earth prevents most atmospheric gases from escaping into space? Tick <b>one</b> box.
 <ul class="mcq"><li>A&nbsp; Its mass</li><li>B&nbsp; Its magnetic field</li><li>C&nbsp; Its distance from the Sun</li><li>D&nbsp; Its speed of rotation</li></ul>
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">07.2</span>Explain how the speed of rotation of the Earth and the tilt of its axis affect the conditions for life.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">07.3</span>Explain why the presence of liquid water on Earth depends on <b>both</b> the distance from the Sun <b>and</b> atmospheric pressure.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+</div></div>
+<div class="part"><span class="pn">07.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain how the speed of rotation of the Earth and the tilt of its axis affect the conditions for life.
+</div></div>
+<div class="part"><span class="pn">07.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why the presence of liquid water on Earth depends on <b>both</b> the distance from the Sun <b>and</b> atmospheric pressure.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>07.1</b><span class="mtot">1 mark</span><span class="mtag">Correct answer only</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for the correct option. No mark if more than one box is ticked.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">A:</b> Its mass</p></div></li></ol>
@@ -475,14 +502,14 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="LIFE-04.3"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 5-7; AQA spec 3.1.1.1.</div></details></div>
-<div class="q" id="CBR-03" data-qid="CBR-03" data-marks="10" data-pm="3,5,2" data-flags=""><div class="qh"><span class="num">Question 8</span><span class="meta">10 marks &middot; <a href="../subtopic/cbr-habitat.html">Captive breeding, habitat creation &amp; management</a> &middot; spec 3.1.2.3.3 &middot; Genn pp. 36-37 &middot; CBR-03</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">08.1</span>Explain the difference between hard and soft release and state the types of species for which each is suitable.
-</div>
-<div class="part"><span class="marks">[5 marks]</span><span class="pn">08.2</span>Describe <b>five</b> features of a suitable release site.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">08.3</span>Explain the importance of post-release monitoring.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="q" id="CBR-03" data-qid="CBR-03" data-marks="10" data-pm="3,5,2" data-flags=""><div class="qh"><div><span class="num">Question 8</span> <span class="meta">10 marks &middot; Genn pp. 36-37 &middot; CBR-03</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/cbr-habitat.html">3.1.2.3.3 Captive breeding, habitat creation &amp; management</a></div>
+<div class="part"><span class="pn">08.1</span><div class="pbody"><span class="marks">[3 marks]</span>Explain the difference between hard and soft release and state the types of species for which each is suitable.
+</div></div>
+<div class="part"><span class="pn">08.2</span><div class="pbody"><span class="marks">[5 marks]</span>Describe <b>five</b> features of a suitable release site.
+</div></div>
+<div class="part"><span class="pn">08.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain the importance of post-release monitoring.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>08.1</b><span class="mtot">3 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 3 points below.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Hard release:</b> individuals released with no post-release support - suitable for species whose behaviour is instinctive and need no learned skills (insects, fish, amphibians, reptiles)</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Soft release:</b> gradual release into larger areas with food provided while they learn to find food, avoid predators - needed for mammals and birds</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Problems faced:</b> finding / recognising food and poisonous foods, hunting skills (captive-born predators never learned), avoiding predators, acceptance into wild social groups</p></div></li></ol>
@@ -502,16 +529,16 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="CBR-03.3"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 36-37; AQA spec 3.1.2.3.3.</div></details></div>
-<div class="q" id="SUS-03" data-qid="SUS-03" data-marks="10" data-pm="4,3,3" data-flags="data"><div class="qh"><span class="num">Question 9</span><span class="meta">10 marks &middot; <a href="../subtopic/natural-systems.html">Energy &amp; material cycles: natural vs human systems</a> &middot; spec 3.6.2 &middot; Genn pp. 373 &middot; SUS-03</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
+<div class="q" id="SUS-03" data-qid="SUS-03" data-marks="10" data-pm="4,3,3" data-flags="data"><div class="qh"><div><span class="num">Question 9</span> <span class="meta">10 marks &middot; Genn pp. 373 &middot; SUS-03</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/natural-systems.html">3.6.2 Energy &amp; material cycles: natural vs human systems</a><span class="tagt">Data / figure</span></div>
 <p>Table 1 compares nitrogen fixation by Rhizobium bacteria in legume root nodules with the Haber process.</p>
 <div class="cap">Table 1</div><table class="data"><tr><th>Feature</th><th>Biological fixation</th><th>Haber process</th></tr><tr><td>Energy source</td><td>Sunlight captured by the plant (carbohydrates)</td><td>Fossil fuels (natural gas / coal)</td></tr><tr><td>Temperature</td><td>Soil temperature (10-30 &deg;C)</td><td>About 450 &deg;C</td></tr><tr><td>Pressure</td><td>Atmospheric</td><td>200 atmospheres</td></tr><tr><td>Catalyst</td><td>Nitrogenase enzyme</td><td>Iron</td></tr><tr><td>Energy density of input</td><td>Low</td><td>High</td></tr><tr><td>Waste products</td><td>None - all products used</td><td>CO<sub>2</sub>, NOx</td></tr></table>
-<div class="part"><span class="marks">[4 marks]</span><span class="pn">09.1</span>Use Table 1 to explain how natural processes differ from human industrial processes in their use of energy.
-</div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">09.2</span>Give <b>three</b> other natural processes driven by solar energy that human society depends on.
-</div>
-<div class="part"><span class="marks">[3 marks]</span><span class="pn">09.3</span>Explain how the principle of low-temperature natural processes is being applied in human systems.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="part"><span class="pn">09.1</span><div class="pbody"><span class="marks">[4 marks]</span>Use Table 1 to explain how natural processes differ from human industrial processes in their use of energy.
+</div></div>
+<div class="part"><span class="pn">09.2</span><div class="pbody"><span class="marks">[3 marks]</span>Give <b>three</b> other natural processes driven by solar energy that human society depends on.
+</div></div>
+<div class="part"><span class="pn">09.3</span><div class="pbody"><span class="marks">[3 marks]</span>Explain how the principle of low-temperature natural processes is being applied in human systems.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>09.1</b><span class="mtot">4 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 4 points below.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Natural processes are driven by renewable, low energy-density solar energy captured by photosynthesis</p><ul class="pd"><li>human processes usually use high energy-density non-renewable fossil fuels</li></ul></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Natural processes occur at low temperatures because enzymes lower the activation energy of reactions</p><ul class="pd"><li>human processes need high temperatures and pressures</li></ul></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Natural processes produce no toxic wastes / their products are raw materials for other processes</p><ul class="pd"><li>industrial processes emit CO2 and NOx</li></ul></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">So natural fixation is sustainable indefinitely with a low carbon footprint</p></div></li></ol>
@@ -531,16 +558,16 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="3" step="1" data-kind="part" data-key="SUS-03.3"></label> / 3</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 373; AQA spec 3.6.2.</div></details></div>
-<div class="q" id="AGI-07" data-qid="AGI-07" data-marks="15" data-pm="2,2,2,9" data-flags="ext"><div class="qh"><span class="num">Question 10</span><span class="meta">15 marks &middot; <a href="../subtopic/agri-impacts.html">Impacts of agriculture, social/political factors &amp; sustainable agriculture</a> &middot; spec 3.5.1.5 &middot; Genn pp. 335-337 &middot; AGI-07</span><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">10.1</span>Explain why the potential to increase food supplies by cultivating new land is limited.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">10.2</span>Explain why importing food may reduce the availability of food in the area where it is produced.
-</div>
-<div class="part"><span class="marks">[2 marks]</span><span class="pn">10.3</span>Explain why organic agriculture is more than simply 'not using pesticides and artificial fertilisers'.
-</div>
-<div class="part"><span class="marks">[9 marks]</span><span class="pn">10.4</span>Evaluate the strategies that could be used to make agriculture more sustainable.
-</div>
-<details class="ms"><summary>Show mark scheme</summary>
+<div class="q" id="AGI-07" data-qid="AGI-07" data-marks="15" data-pm="2,2,2,9" data-flags="ext"><div class="qh"><div><span class="num">Question 10</span> <span class="meta">15 marks &middot; Genn pp. 335-337 &middot; AGI-07</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/agri-impacts.html">3.5.1.5 Impacts of agriculture, social/political factors &amp; sustainable agriculture</a><span class="tagt">9-mark extended</span></div>
+<div class="part"><span class="pn">10.1</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why the potential to increase food supplies by cultivating new land is limited.
+</div></div>
+<div class="part"><span class="pn">10.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why importing food may reduce the availability of food in the area where it is produced.
+</div></div>
+<div class="part"><span class="pn">10.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why organic agriculture is more than simply 'not using pesticides and artificial fertilisers'.
+</div></div>
+<div class="part"><span class="pn">10.4</span><div class="pbody"><span class="marks">[9 marks]</span>Evaluate the strategies that could be used to make agriculture more sustainable.
+</div></div>
+<details class="ms"><summary>Mark scheme</summary>
 <div class="mspart"><div class="msh"><b>10.1</b><span class="mtot">2 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 2 points below.</p>
 <ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">About 10% of land is already cultivated and 25% grazed</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Most remaining land is too dry, wet, cold, hot or steep, is covered in ice, or has no soil</p></div></li></ol>
@@ -568,14 +595,20 @@ svg.chart{max-width:420px}a{color:#000;text-decoration:none}}
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="9" step="1" data-kind="part" data-key="AGI-07.4"></label> / 9</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 335-337; AQA spec 3.5.1.5.</div></details></div>
-<div class="q" id="essay"><div class="qh"><span class="num">Question 11 &mdash; Essay (answer ONE)</span><span class="meta">25 marks</span></div>
-<div class="part"><span class="marks">[25 marks]</span><span class="pn">11.1</span>Using named examples, discuss how the ecological features of a habitat determine its importance, the threats it faces and the conservation strategies that are appropriate.</div>
+<div class="q" id="essay"><div class="qh"><div><span class="num">Question 11 &ndash; Essay (answer ONE)</span> <span class="meta">25 marks</span></div></div>
+<div class="part"><span class="pn">11.1</span><div class="pbody"><span class="marks">[25 marks]</span>Using named examples, discuss how the ecological features of a habitat determine its importance, the threats it faces and the conservation strategies that are appropriate.</div></div>
 <details class="ms"><summary>Indicative content</summary><table class="levels"><tr><th>Level</th><th>Marks</th><th>What the answer must show</th></tr><tr><td><b>Level 5</b></td><td class="r">21-25</td><td>Comprehensive and detailed knowledge and understanding drawn from across the specification, applied accurately to the question. Argument is coherent, well-structured and supported by a wide range of relevant, well-chosen examples and quantitative detail where appropriate. Interconnections between topics are made explicitly and a clear, justified conclusion is reached.</td></tr><tr><td><b>Level 4</b></td><td class="r">16-20</td><td>Detailed knowledge and understanding with good application to the question. Argument is logically organised with relevant examples; some links between different areas of the specification are made. Conclusions are drawn but may be less fully justified.</td></tr><tr><td><b>Level 3</b></td><td class="r">11-15</td><td>Sound knowledge and understanding, mostly applied to the question. Some structure and relevant examples, but coverage may be uneven or descriptive rather than analytical. Limited linking of topics.</td></tr><tr><td><b>Level 2</b></td><td class="r">6-10</td><td>Basic knowledge and understanding with partial relevance. Answer is largely descriptive with few examples and limited structure; some errors or omissions.</td></tr><tr><td><b>Level 1</b></td><td class="r">1-5</td><td>Limited, fragmented knowledge with little relevance to the question. Little structure; examples absent or inappropriate.</td></tr><tr><td><b>&nbsp;</b></td><td class="r">0</td><td>No relevant content.</td></tr></table><div class="lvl"><b>Indicative content</b> &mdash; students are not expected to cover all of these:</div><ol class="pts"><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Temperate broadleaf woodland:</b> seasonality, deep soils, high biodiversity, resources, climate and soil regulation</p><ul class="pd"><li>deforestation, fragmentation, management change</li><li>SSSIs, ancient woodland protection, coppicing, mixed planting</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Tropical rainforest:</b> stable warm wet climate, stratification, very high biodiversity, carbon and hydrological roles, thin soils</p><ul class="pd"><li>fuelwood, timber, agriculture, mining, reservoirs, climate change</li><li>protected areas, debt-for-nature swaps, sustainable exploitation</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Tropical coral reefs:</b> cnidarian-zooxanthellae symbiosis, light, temperature, turbidity, salinity</p><ul class="pd"><li>fisheries, erosion protection, medicines, tourism</li><li>damage, souvenirs, sedimentation, pollution, bleaching, fishing, introduced species</li><li>MPAs, no-take zones, control of activities</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Deep-water reefs:</b> cold, dark, slow growth</p><ul class="pd"><li>research, fisheries</li><li>trawling, oil / gas, acidification</li><li>SACs</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Oceanic islands:</b> isolation, endemism, no mammal predators</p><ul class="pd"><li>exploitation, introduced species, habitat change, sea level</li><li>eradications, control of development and visitors</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Mangroves:</b> halophytes, anaerobic mud</p><ul class="pd"><li>erosion protection, fisheries nurseries, sediment trapping</li><li>clearance for aquaculture / urban / ports, pollution, climate change</li><li>protection, replanting</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Antarctica:</b> extreme cold, seasonality, marine nutrients, ice</p><ul class="pd"><li>water store, albedo, carbon, research</li><li>climate change, ozone, tourism, fishing, minerals</li><li>Antarctic Treaty, CCAMLR, tourism and waste rules</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Synthesis:</b> features -&gt; importance -&gt; threats -&gt; strategy</p><ul class="pd"><li>evaluation of success</li><li>conclusion</li></ul></div></li></ol><p class="mnote">Credit any relevant, accurate material, including points that are not listed here. Reward a clear line of argument and a supported conclusion.</p><div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="25" step="1" data-kind="essay" data-key="ESS-P2-HABITATS"></label> / 25 (only the higher of the two essays counts)</div><div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 50-71; spec 3.1.2.3.4.</div></details>
-<div class="part"><span class="marks">[25 marks]</span><span class="pn">11.2</span>Discuss how ecological monitoring and the development of new technologies have improved the planning and evaluation of conservation strategies.</div>
+<div class="part"><span class="pn">11.2</span><div class="pbody"><span class="marks">[25 marks]</span>Discuss how ecological monitoring and the development of new technologies have improved the planning and evaluation of conservation strategies.</div></div>
 <details class="ms"><summary>Indicative content</summary><table class="levels"><tr><th>Level</th><th>Marks</th><th>What the answer must show</th></tr><tr><td><b>Level 5</b></td><td class="r">21-25</td><td>Comprehensive and detailed knowledge and understanding drawn from across the specification, applied accurately to the question. Argument is coherent, well-structured and supported by a wide range of relevant, well-chosen examples and quantitative detail where appropriate. Interconnections between topics are made explicitly and a clear, justified conclusion is reached.</td></tr><tr><td><b>Level 4</b></td><td class="r">16-20</td><td>Detailed knowledge and understanding with good application to the question. Argument is logically organised with relevant examples; some links between different areas of the specification are made. Conclusions are drawn but may be less fully justified.</td></tr><tr><td><b>Level 3</b></td><td class="r">11-15</td><td>Sound knowledge and understanding, mostly applied to the question. Some structure and relevant examples, but coverage may be uneven or descriptive rather than analytical. Limited linking of topics.</td></tr><tr><td><b>Level 2</b></td><td class="r">6-10</td><td>Basic knowledge and understanding with partial relevance. Answer is largely descriptive with few examples and limited structure; some errors or omissions.</td></tr><tr><td><b>Level 1</b></td><td class="r">1-5</td><td>Limited, fragmented knowledge with little relevance to the question. Little structure; examples absent or inappropriate.</td></tr><tr><td><b>&nbsp;</b></td><td class="r">0</td><td>No relevant content.</td></tr></table><div class="lvl"><b>Indicative content</b> &mdash; students are not expected to cover all of these:</div><ol class="pts"><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Why monitor:</b> species present, population size, density, distribution, survival, age structure, breeding rates, movements</p><ul class="pd"><li>baseline and evaluation</li><li>Red List categorisation and quotas rely on it</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Standard techniques and their limitations:</b> quadrats, transects, nets, traps, Lincoln index, Simpson's index, DAFOR</p><ul class="pd"><li>sampling design (random / systematic, size, number, timing, standardisation)</li></ul></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">New technologies:</b> satellite / radio / GPS / acoustic tracking, geolocators, camera traps, CCTV, image recognition databases, DNA databases, eDNA, sonograms, drones / ROVs / AUVs, satellite sensors, data loggers</p></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">How they improve validity:</b> representative data over large areas and times, less disturbance, individual identification, detection of hidden species, objectivity</p></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Examples:</b> penguin colonies from satellites, tiger camera traps, ivory DNA, MCZ monitoring, released animals tracked</p></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm"><b class="plab">Limitations:</b> cost, battery / tag weight, data handling, ethics, still need ground truthing</p></div></li><li><span class="mk">&bull;</span><div class="pb"><p class="pm">Judgement</p></div></li></ol><p class="mnote">Credit any relevant, accurate material, including points that are not listed here. Reward a clear line of argument and a supported conclusion.</p><div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="25" step="1" data-kind="essay" data-key="ESS-P2-MONITOR"></label> / 25 (only the higher of the two essays counts)</div><div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 393-394, 400-407; spec 3.1.2.3.5-3.1.2.3.6, 3.7.</div></details>
 </div>
 </div></main>
-<footer><div class="wrap">Original practice questions and mark schemes written to the AQA A-level Environmental Science (7447) specification. Every question cites the printed page numbers of R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018). AQA past papers are &copy; AQA. Progress, scores and timers are saved only in this browser. &nbsp;&middot;&nbsp; <a href="../index.html">Topics</a> &middot; <a href="../papers.html">Mock papers</a> &middot; <a href="../builder.html">Build a paper</a> &middot; <a href="../official.html">Past papers</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../practice.html">Practice modes</a> &middot; <a href="../essays.html">Essay bank</a> &middot; <a href="../pastq.html">Real questions by topic</a> &middot; <a href="../planner.html">Planner</a> &middot; <a href="../search.html">Search</a><div style="margin-top:10px;color:#fff">Created by Haden Stanley</div></div></footer>
+<footer><div class="wrap">Revision site for AQA A Level Environmental Science (7447). Practice questions, mock papers and mark schemes on this site are original,
+written to the AQA specification; every question cites the printed page numbers of R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018). Real past papers and mark schemes are &copy; AQA and are linked
+for private revision. Progress, scores and timers are saved only in this browser.
+<div style="margin-top:8px"><a href="../index.html">Topics</a> &middot; <a href="../notes.html">Notes</a> &middot; <a href="../official.html">Past papers</a> &middot;
+<a href="../pastq.html">Real questions by topic</a> &middot; <a href="../papers.html">Mock papers</a> &middot; <a href="../builder.html">Build a paper</a> &middot;
+<a href="../essays.html">Essay bank</a> &middot; <a href="../practice.html">Practice modes</a> &middot; <a href="../planner.html">Planner</a> &middot; <a href="../search.html">Search</a></div>
+<div style="margin-top:8px">Created by Haden Stanley</div></div></footer>
 <script>
 (function(){
 const LS=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -583,7 +616,7 @@ const SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 window.ES={LS,SV};
 /* ---- theme ---- */
 const root=document.documentElement;
-function applyTheme(t){if(t==='dark')root.dataset.theme='dark';else delete root.dataset.theme;const b=document.getElementById('themeBtn');if(b)b.textContent=t==='dark'?'\u2600 Light':'\u263E Dark';}
+function applyTheme(t){if(t==='dark')root.dataset.theme='dark';else delete root.dataset.theme;}
 applyTheme(LS('envsci.theme')||'light');
 const tb=document.getElementById('themeBtn');if(tb)tb.onclick=()=>{const t=root.dataset.theme==='dark'?'light':'dark';SV('envsci.theme',t);applyTheme(t);};
 /* ---- progress ---- */
@@ -598,6 +631,10 @@ function paint(){
   const ov=document.getElementById('overall');if(ov){const all=(ov.dataset.qids||'').split(',').filter(Boolean);const ok=all.filter(i=>prog[i]===2).length,wk=all.filter(i=>prog[i]===1).length;ov.querySelector('.stat').textContent=Math.round(100*ok/all.length)+'%';ov.querySelector('.detail').textContent=ok+' secure, '+wk+' to revisit, '+(all.length-ok-wk)+' not attempted of '+all.length+' questions.';}
 }
 window.ES.paint=paint;
+/* ---- tabs (subtopic pages): open the tab holding the linked question ---- */
+document.querySelectorAll('.tabs').forEach(t=>{const bs=[...t.querySelectorAll('button')];const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));if(window.ES.onFilter)window.ES.onFilter();};
+  bs.forEach(b=>b.onclick=()=>show(b));let tgt=null;try{tgt=location.hash&&document.querySelector(location.hash);}catch(e){}
+  const pn=tgt&&tgt.closest('.panel');if(pn){const b=bs.find(x=>x.dataset.p===pn.id);if(b){show(b);setTimeout(()=>tgt.scrollIntoView(),0);}}});
 document.addEventListener('click',e=>{const b=e.target.closest('.st button[data-s]');if(!b)return;const q=b.closest('.q');const s=+b.dataset.s;const cur=prog[q.dataset.qid]||0;if(s===cur||s===0)delete prog[q.dataset.qid];else prog[q.dataset.qid]=s;SV('envsci.progress',prog);window.ES.schedule(q.dataset.qid,prog[q.dataset.qid]||0);paint();if(window.ES.onFilter)window.ES.onFilter();});
 const rs=document.getElementById('resetProg');if(rs)rs.onclick=()=>{if(confirm('Clear all saved progress on this browser?')){prog={};SV('envsci.progress',prog);paint();}};
 paint();
