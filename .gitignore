@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .claude/
+# crops rendered by tools/past.py and tools/legacy.py --crops; build.py copies the used ones to site/past/
+/past/

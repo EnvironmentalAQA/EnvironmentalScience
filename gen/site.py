@@ -186,6 +186,15 @@ ul.ind{margin:4px 0 8px 18px}
 .real .row{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--p1);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.95rem;box-shadow:var(--shadow)}.real .row.p2{border-left-color:var(--p2)}.real .row.old{border-left-color:var(--muted)}.real .row.empty{border-left-color:var(--line);color:var(--muted);font-style:italic}.real .row .ser{font-family:Outfit,sans-serif;font-weight:700;min-width:150px}.real .row .qn{color:var(--muted);font-size:.86rem;min-width:90px}.real .row .t{flex:1 1 260px}
 .oldtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--stone);color:var(--stone);vertical-align:middle}
 .real .row a{font-size:.84rem;padding:3px 10px;border-radius:9px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font-weight:600;white-space:nowrap}.real .row a:hover{background:var(--accent-soft)}
+/* real AQA questions, shown open: the question cropped from the paper, its mark scheme one click away */
+.q.past{border-left:5px solid var(--p1)}.q.past.p2{border-left-color:var(--p2)}.q.past.old{border-left-color:var(--muted)}
+.q.past .ptitle{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+.q.past .crop{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto}
+.q.past .crop img{display:block;max-width:100%;height:auto;margin:0 auto}
+.q.past .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q.past .msimg{margin-top:10px}.q.past .msimg[hidden]{display:none}
+.q.past .showms.on{background:var(--accent-2)}
+[data-theme="dark"] .q.past .crop{filter:invert(.88) hue-rotate(180deg);background:#fff}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
 .brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;align-items:start}
@@ -347,7 +356,7 @@ const tb=document.getElementById('themeBtn');if(tb)tb.onclick=()=>{const t=root.
 let prog=LS('envsci.progress')||{};
 window.ES.prog=()=>prog;
 function paint(){
-  document.querySelectorAll('.q[data-qid]').forEach(el=>{const s=prog[el.dataset.qid]||0;el.dataset.status=s;el.querySelectorAll('.st button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s&&s>0));});
+  document.querySelectorAll('.q[data-qid],.q[data-rid]').forEach(el=>{const s=prog[el.dataset.qid||el.dataset.rid]||0;el.dataset.status=s;el.querySelectorAll('.st button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s&&s>0));});
   document.querySelectorAll('[data-qids]').forEach(el=>{const ids=el.dataset.qids.split(',').filter(Boolean);const n=ids.length;if(!n)return;
     const ok=ids.filter(i=>prog[i]===2).length,wk=ids.filter(i=>prog[i]===1).length;
     const o=el.querySelector('.bar .ok'),w=el.querySelector('.bar .wk'),p=el.querySelector('.pl');
@@ -359,7 +368,11 @@ window.ES.paint=paint;
 document.querySelectorAll('.tabs').forEach(t=>{const bs=[...t.querySelectorAll('button')];const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));if(window.ES.onFilter)window.ES.onFilter();};
   bs.forEach(b=>b.onclick=()=>show(b));let tgt=null;try{tgt=location.hash&&document.querySelector(location.hash);}catch(e){}
   const pn=tgt&&tgt.closest('.panel');if(pn){const b=bs.find(x=>x.dataset.p===pn.id);if(b){show(b);setTimeout(()=>tgt.scrollIntoView(),0);}}});
-document.addEventListener('click',e=>{const b=e.target.closest('.st button[data-s]');if(!b)return;const q=b.closest('.q');const s=+b.dataset.s;const cur=prog[q.dataset.qid]||0;if(s===cur||s===0)delete prog[q.dataset.qid];else prog[q.dataset.qid]=s;SV('envsci.progress',prog);window.ES.schedule(q.dataset.qid,prog[q.dataset.qid]||0);paint();if(window.ES.onFilter)window.ES.onFilter();});
+document.addEventListener('click',e=>{const b=e.target.closest('.st button[data-s]');if(!b)return;const q=b.closest('.q');const s=+b.dataset.s;
+  if(q.dataset.rid){const r=q.dataset.rid;if(s===(prog[r]||0))delete prog[r];else prog[r]=s;SV('envsci.progress',prog);paint();return;}const cur=prog[q.dataset.qid]||0;if(s===cur||s===0)delete prog[q.dataset.qid];else prog[q.dataset.qid]=s;SV('envsci.progress',prog);window.ES.schedule(q.dataset.qid,prog[q.dataset.qid]||0);paint();if(window.ES.onFilter)window.ES.onFilter();});
+document.addEventListener('click',e=>{const b=e.target.closest('.showms');if(!b)return;const box=b.closest('.q').querySelector('.msimg');if(!box)return;
+  const im=box.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src');}
+  box.hidden=!box.hidden;b.textContent=box.hidden?'Mark scheme':'Hide mark scheme';b.classList.toggle('on',!box.hidden);});
 const rs=document.getElementById('resetProg');if(rs)rs.onclick=()=>{if(confirm('Clear all saved progress on this browser?')){prog={};SV('envsci.progress',prog);paint();}};
 paint();
 /* ---- spaced repetition: secure questions come back after 1, 3, 7, 14, 30 days ---- */
@@ -916,7 +929,7 @@ def subtopic_page(slug, sets):
     pr = " · ".join(f'<a href="../pdf/topic/{slug}-set{k}-QP.pdf">Set {k} question paper (PDF)</a> · <a href="../pdf/topic/{slug}-set{k}-MS.pdf">Set {k} mark scheme (PDF)</a>' for k in range(1, len(sets) + 1))
     body.append(f'<p class="small noprint" style="margin-top:12px">Printable: {pr} · <a href="../notes/{slug}.html">Revision notes</a> · <a href="../quickfire.html?sub={slug}">Quick-fire this subtopic</a></p>')
     body.append(f'<div style="margin-top:12px">{progress_bar(ids)}</div>')
-    real = official_rows(slug)
+    real = official_rows(slug, open_=True)
     body.append(f'<div class="tabs noprint"><button type="button" data-p="tq" class="on">Practice questions<span class="n">{len(ids)}</span></button>'
                 f'<button type="button" data-p="tp">Real AQA questions<span class="n">{len(real)}</span></button>'
                 f'<button type="button" data-p="ts">Question sets<span class="n">{len(sets)}</span></button></div>')
@@ -928,7 +941,7 @@ def subtopic_page(slug, sets):
             qn += 1
             body.append(html_question(qn, q))
     body.append("</div>")
-    body.append('<div class="panel" id="tp">' + ('<p class="small muted">Every question AQA has set on this subtopic, newest first; the links open the official paper at the right page and its mark scheme. '
+    body.append('<div class="panel" id="tp">' + ('<p class="small muted">Every question AQA has set on this subtopic, newest first, as it appears on the paper; press Mark scheme under a question to see how it was marked. '
                 'Questions from the older Environmental Studies papers that still fit the specification are marked <span class="oldtag">old spec</span>.</p><div class="real">' + "".join(real) + "</div>"
                 if real else '<p class="muted">AQA has not examined this subtopic directly in the papers indexed.</p>') + "</div>")
     body.append('<div class="panel" id="ts"><table class="list"><tr><th>Set</th><th>Questions</th><th>Marks</th><th>Question paper</th><th>Mark scheme</th></tr>')
@@ -1207,7 +1220,46 @@ def _ms_for(qp_name, official):
 OFFICIAL_FILES = []   # set by build.py before pages are rendered
 
 
-def official_rows(slug, root="../"):
+# Crops of every real question and its mark scheme (tools/past.py --crops, tools/legacy.py --crops), shown open on
+# the subtopic pages.  build.py copies past/img/ to site/past/.
+def _crop_items():
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    out = {}
+    for name in ("past.json", "legacy_raw.json"):
+        try:
+            with open(os.path.join(here, "data", name), encoding="utf-8") as f:
+                for rec in json.load(f):
+                    for it in rec["items"]:
+                        out[it["id"]] = it
+        except (OSError, ValueError):
+            pass
+    return out
+
+
+CROPS = _crop_items()
+CROPS_USED = set()   # the crop images the pages refer to; build.py copies just these to site/past/
+
+
+def _crop_id(fname, qn):
+    """The crop id of a question: 1-JUN22-03 for AQA-74471-QP-JUN22.PDF Q3, 2-SPEC-11 for the specimen."""
+    m = re.match(r"AQA-7447([12])-(?:QP-([A-Z]{3}\d\d)|SQP)", fname, re.I)
+    return f"{m.group(1)}-{(m.group(2) or 'SPEC').upper()}-{qn:02d}" if m else None
+
+
+def real_card(rid, cls, head, kind, marks, title, links, root="../"):
+    it = CROPS.get(rid) or {}
+    CROPS_USED.update(it[k] for k in ("img", "ms_img") if it.get(k))
+    img = f'<div class="crop"><img src="{root}past/{it["img"]}" alt="{html.escape(head)}, {kind}" loading="lazy"></div>' if it.get("img") else ""
+    msb = '<button type="button" class="btn sm showms">Mark scheme</button>' if it.get("ms_img") else ""
+    msimg = f'<div class="msimg crop" hidden><img data-src="{root}past/{it["ms_img"]}" alt="Mark scheme for {html.escape(head)}, {kind}"></div>' if it.get("ms_img") else ""
+    return (f'<article class="q past {cls}" id="R-{rid}" data-rid="R-{rid}">'
+            f'<div class="qh"><div><span class="num">{head}</span> <span class="meta">{kind} &middot; {marks} marks</span></div><div class="right">{STATUS_BTNS}</div></div>'
+            f'<div class="ptitle">{html.escape(title)}</div>{img}<div class="acts">{msb}{links}</div>{msimg}</article>')
+
+
+def official_rows(slug, root="../", open_=False):
+    """Real AQA questions on a subtopic, newest first: open cards (question and mark scheme crops) when open_,
+    otherwise compact link rows (notes pages and the all-topics list)."""
     idx = subtopic_index()
     rows = []
     for fname, entries in OFFICIAL_INDEX.items():
@@ -1216,11 +1268,15 @@ def official_rows(slug, root="../"):
         for qn, page, marks, sub, title in entries:
             if sub != slug:
                 continue
-            kind = "Essay" if qn == 11 else f"Q{qn}"
-            links = f'<a href="{root}official/{fname}#page={page}">Question (p.{page})</a>'
+            kind = ("Essay (Question 11)" if qn == 11 else f"Question {qn}") if open_ else ("Essay" if qn == 11 else f"Q{qn}")
+            bt = ' class="btn ghost sm" target="_blank"' if open_ else ""
+            links = f'<a{bt} href="{root}official/{fname}#page={page}">{"Question paper p." if open_ else "Question (p."}{page}{"" if open_ else ")"}</a>'
             if ms:
-                links += f' <a href="{root}official/{ms}">Mark scheme</a>'
-            rows.append((fname, qn, f'<div class="row p{pno}"><span class="ser">{_series_label(fname)} &middot; Paper {pno}</span><span class="qn">{kind} &middot; {marks} marks</span><span class="t">{html.escape(title)}</span>{links}</div>'))
+                links += f' <a{bt} href="{root}official/{ms}">{"Mark scheme PDF" if open_ else "Mark scheme"}</a>'
+            if open_:
+                rows.append((fname, qn, real_card(_crop_id(fname, qn) or f"{pno}-{qn}", f"p{pno}", f"{_series_label(fname)} &middot; Paper {pno}", kind, marks, title, links, root)))
+            else:
+                rows.append((fname, qn, f'<div class="row p{pno}"><span class="ser">{_series_label(fname)} &middot; Paper {pno}</span><span class="qn">{kind} &middot; {marks} marks</span><span class="t">{html.escape(title)}</span>{links}</div>'))
     def key(r):
         m = re.search(r"-(JUN|NOV)(\d\d)", r[0])
         return ((int(m.group(2)), 1 if m.group(1) == "JUN" else 2) if m else (0, 0), r[1])
@@ -1231,13 +1287,15 @@ def official_rows(slug, root="../"):
         for qn, page, marks, sub, title, ms_page, essay in entries:
             if sub != slug:
                 continue
-            links = f'<a href="{html.escape(of["qp"])}#page={page}" target="_blank" rel="noopener">Question (p.{page})</a>'
+            bt = ' class="btn ghost sm"' if open_ else ""
+            links = f'<a{bt} href="{html.escape(of["qp"])}#page={page}" target="_blank" rel="noopener">{"Question paper p." if open_ else "Question (p."}{page}{"" if open_ else ")"}</a>'
             if of["ms"]:
-                links += f' <a href="{html.escape(of["ms"])}#page={ms_page}" target="_blank" rel="noopener">Mark scheme</a>'
-            kind = ("Essay" if essay else f"Q{qn}")
+                links += f' <a{bt} href="{html.escape(of["ms"])}#page={ms_page}" target="_blank" rel="noopener">{"Mark scheme PDF" if open_ else "Mark scheme"}</a>'
+            kind = ("Essay" if essay else (f"Question {qn}" if open_ else f"Q{qn}"))
+            ser = f'{_old_series(of["series"])} &middot; {of["unit"]} <span class="oldtag">old spec</span>'
             old.append(((int(of["series"][3:]), of["series"][:3] == "JUN", of["unit"], qn),
-                        f'<div class="row old"><span class="ser">{_old_series(of["series"])} &middot; {of["unit"]} <span class="oldtag">old spec</span></span>'
-                        f'<span class="qn">{kind} &middot; {marks} marks</span><span class="t">{html.escape(title)}</span>{links}</div>'))
+                        real_card(f'L-{of["unit"]}-{of["series"]}-{qn:02d}', "old", ser, kind, marks, title, links, root) if open_ else
+                        f'<div class="row old"><span class="ser">{ser}</span><span class="qn">{kind} &middot; {marks} marks</span><span class="t">{html.escape(title)}</span>{links}</div>'))
     old.sort(key=lambda r: r[0], reverse=True)
     return [r[2] for r in rows] + [r[1] for r in old]
 

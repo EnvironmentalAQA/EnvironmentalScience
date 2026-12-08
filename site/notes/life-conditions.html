@@ -167,6 +167,15 @@ ul.ind{margin:4px 0 8px 18px}
 .real .row{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--p1);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.95rem;box-shadow:var(--shadow)}.real .row.p2{border-left-color:var(--p2)}.real .row.old{border-left-color:var(--muted)}.real .row.empty{border-left-color:var(--line);color:var(--muted);font-style:italic}.real .row .ser{font-family:Outfit,sans-serif;font-weight:700;min-width:150px}.real .row .qn{color:var(--muted);font-size:.86rem;min-width:90px}.real .row .t{flex:1 1 260px}
 .oldtag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;border:1px solid var(--stone);color:var(--stone);vertical-align:middle}
 .real .row a{font-size:.84rem;padding:3px 10px;border-radius:9px;border:1.5px solid var(--accent);color:var(--accent);background:transparent;text-decoration:none;font-weight:600;white-space:nowrap}.real .row a:hover{background:var(--accent-soft)}
+/* real AQA questions, shown open: the question cropped from the paper, its mark scheme one click away */
+.q.past{border-left:5px solid var(--p1)}.q.past.p2{border-left-color:var(--p2)}.q.past.old{border-left-color:var(--muted)}
+.q.past .ptitle{color:var(--muted);font-size:.92rem;margin:2px 0 10px}
+.q.past .crop{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;overflow-x:auto}
+.q.past .crop img{display:block;max-width:100%;height:auto;margin:0 auto}
+.q.past .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.q.past .msimg{margin-top:10px}.q.past .msimg[hidden]{display:none}
+.q.past .showms.on{background:var(--accent-2)}
+[data-theme="dark"] .q.past .crop{filter:invert(.88) hue-rotate(180deg);background:#fff}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
 .brow{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px 26px;align-items:start}
@@ -344,7 +353,7 @@ const tb=document.getElementById('themeBtn');if(tb)tb.onclick=()=>{const t=root.
 let prog=LS('envsci.progress')||{};
 window.ES.prog=()=>prog;
 function paint(){
-  document.querySelectorAll('.q[data-qid]').forEach(el=>{const s=prog[el.dataset.qid]||0;el.dataset.status=s;el.querySelectorAll('.st button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s&&s>0));});
+  document.querySelectorAll('.q[data-qid],.q[data-rid]').forEach(el=>{const s=prog[el.dataset.qid||el.dataset.rid]||0;el.dataset.status=s;el.querySelectorAll('.st button[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s===s&&s>0));});
   document.querySelectorAll('[data-qids]').forEach(el=>{const ids=el.dataset.qids.split(',').filter(Boolean);const n=ids.length;if(!n)return;
     const ok=ids.filter(i=>prog[i]===2).length,wk=ids.filter(i=>prog[i]===1).length;
     const o=el.querySelector('.bar .ok'),w=el.querySelector('.bar .wk'),p=el.querySelector('.pl');
@@ -356,7 +365,11 @@ window.ES.paint=paint;
 document.querySelectorAll('.tabs').forEach(t=>{const bs=[...t.querySelectorAll('button')];const show=b=>{bs.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.p));if(window.ES.onFilter)window.ES.onFilter();};
   bs.forEach(b=>b.onclick=()=>show(b));let tgt=null;try{tgt=location.hash&&document.querySelector(location.hash);}catch(e){}
   const pn=tgt&&tgt.closest('.panel');if(pn){const b=bs.find(x=>x.dataset.p===pn.id);if(b){show(b);setTimeout(()=>tgt.scrollIntoView(),0);}}});
-document.addEventListener('click',e=>{const b=e.target.closest('.st button[data-s]');if(!b)return;const q=b.closest('.q');const s=+b.dataset.s;const cur=prog[q.dataset.qid]||0;if(s===cur||s===0)delete prog[q.dataset.qid];else prog[q.dataset.qid]=s;SV('envsci.progress',prog);window.ES.schedule(q.dataset.qid,prog[q.dataset.qid]||0);paint();if(window.ES.onFilter)window.ES.onFilter();});
+document.addEventListener('click',e=>{const b=e.target.closest('.st button[data-s]');if(!b)return;const q=b.closest('.q');const s=+b.dataset.s;
+  if(q.dataset.rid){const r=q.dataset.rid;if(s===(prog[r]||0))delete prog[r];else prog[r]=s;SV('envsci.progress',prog);paint();return;}const cur=prog[q.dataset.qid]||0;if(s===cur||s===0)delete prog[q.dataset.qid];else prog[q.dataset.qid]=s;SV('envsci.progress',prog);window.ES.schedule(q.dataset.qid,prog[q.dataset.qid]||0);paint();if(window.ES.onFilter)window.ES.onFilter();});
+document.addEventListener('click',e=>{const b=e.target.closest('.showms');if(!b)return;const box=b.closest('.q').querySelector('.msimg');if(!box)return;
+  const im=box.querySelector('img[data-src]');if(im){im.src=im.dataset.src;im.removeAttribute('data-src');}
+  box.hidden=!box.hidden;b.textContent=box.hidden?'Mark scheme':'Hide mark scheme';b.classList.toggle('on',!box.hidden);});
 const rs=document.getElementById('resetProg');if(rs)rs.onclick=()=>{if(confirm('Clear all saved progress on this browser?')){prog={};SV('envsci.progress',prog);paint();}};
 paint();
 /* ---- spaced repetition: secure questions come back after 1, 3, 7, 14, 30 days ---- */

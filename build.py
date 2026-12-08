@@ -196,6 +196,17 @@ def main():
         f.write(site.calc_page())
     with open(os.path.join(SITE, "notes.html"), "w", encoding="utf-8") as f:
         f.write(site.notes_index_page(sets_by_sub))
+    # ---- crops of the real AQA questions shown open on the subtopic pages (tools/past.py, tools/legacy.py --crops) ----
+    pdir = os.path.join(SITE, "past")
+    os.makedirs(pdir, exist_ok=True)
+    for n in os.listdir(pdir):
+        if n not in site.CROPS_USED:
+            os.remove(os.path.join(pdir, n))
+    for n in sorted(site.CROPS_USED):
+        src = os.path.join(ROOT, "past", "img", n)
+        if os.path.exists(src):
+            shutil.copy2(src, os.path.join(pdir, n))
+    print(f"  {len(site.CROPS_USED)} question and mark-scheme crops")
     print(f"Done -> {os.path.join(SITE, 'index.html')}")
 
 
