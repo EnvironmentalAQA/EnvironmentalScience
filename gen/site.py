@@ -465,7 +465,7 @@ def page(title, body, root="", active="", extra_js="", body_attrs=""):
                    ("builder.html", "Build a paper"), ("practice.html", "Practice"), ("planner.html", "Planner"), ("search.html", "Search")])
     return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · AQA A Level Environmental Science</title><style>{CSS}</style>
-<script>try{{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}}catch(e){{}}</script></head><body {body_attrs}>
+<script>try{{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}}catch(e){{}}</script><script src="/StanleyStudyingSection/account.js" defer></script></head><body {body_attrs}>
 <header class="top"><div class="wrap"><a class="brand" href="{root}index.html">{LEAF}<span>Environmental Science · 7447</span></a>
 <nav class="main">{nav}<button class="tbtn" id="themeBtn" type="button" title="Light / dark">&#9680;</button></nav></div></header>
 {body}
