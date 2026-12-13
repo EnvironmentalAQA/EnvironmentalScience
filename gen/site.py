@@ -40,7 +40,7 @@ a{color:var(--accent)}sub,sup{font-size:.72em;line-height:0}code{background:var(
 header.top{background:var(--navy);color:#fff;position:sticky;top:0;z-index:30}
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:700;font-size:1.15rem}
-.brand svg{width:30px;height:30px}
+.brand svg{display:block;box-sizing:border-box;width:38px;height:38px;padding:8px;border-radius:10px;color:#fff;flex:none;background:linear-gradient(145deg,color-mix(in oklab,#3f8f5a 82%,#fff),#3f8f5a 55%,color-mix(in oklab,#3f8f5a 75%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -2px 0 rgba(0,0,0,.2),0 6px 16px -8px #3f8f5a;transition:transform .22s}.brand:hover svg{transform:rotate(-6deg) scale(1.06)}@media (prefers-reduced-motion:reduce){.brand svg{transition:none}.brand:hover svg{transform:none}}
 nav.main{display:flex;flex-wrap:wrap;align-items:center;gap:2px}nav.main a{color:#d9def0;text-decoration:none;padding:7px 11px;border-radius:8px;font-size:.95rem}
 nav.main a:hover,nav.main a.on{background:rgba(255,255,255,.12);color:#fff}
 .tbtn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);color:#fff;border-radius:8px;padding:5px 10px;cursor:pointer;font:inherit;font-size:.88rem;margin-left:6px}
@@ -339,7 +339,8 @@ ICONS = {
     "bioresources": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9c-3 0-5-2-5-5 3 0 5 2 5 5zM12 9c3 0 5-2 5-5-3 0-5 2-5 5zM12 15c-3 0-5-2-5-5 3 0 5 2 5 5zM12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg>',
     "sustainability": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.2"/><path d="M3 12a9 9 0 0 1 15.5-6.2"/><path d="m18.5 2.8.2 4-4-.2"/><path d="m5.5 21.2-.2-4 4 .2"/></svg>',
 }
-LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="#7fb069" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 4c-8 0-14 4-14 12 0 1.5.3 3 1 4 2-6 6-9 11-11-4 3-7 6-8 12 8 0 12-6 10-17z"/></svg>'
+LEAF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18C4 10 9 4 20 3.5 20.5 15 14 20 6 18z"/><path d="M3.5 21C7 15.5 11 11.5 15.5 8.5"/></svg>'  # subject icon, shared with the Stanley Studying Section hub
+FAVICON = '<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%227%22 fill=%22%233f8f5a%22/%3E%3Cg transform=%22translate(4 4)%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%222.1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 18C4 10 9 4 20 3.5 20.5 15 14 20 6 18z%22/%3E%3Cpath d=%22M3.5 21C7 15.5 11 11.5 15.5 8.5%22/%3E%3C/g%3E%3C/svg%3E">'
 
 # Shared JavaScript: theme, progress tracking, filtering, print helpers.  Runs on every page.
 JS = r"""
@@ -476,7 +477,7 @@ def page(title, body, root="", active="", extra_js="", body_attrs=""):
     nav = "".join(f'<a href="{root}{h}" class="{"on" if active == h else ""}">{t}</a>' for h, t in
                   [("index.html", "Topics"), ("notes.html", "Notes"), ("official.html", "Past papers"), ("papers.html", "Mock papers"),
                    ("builder.html", "Build a paper"), ("practice.html", "Practice"), ("planner.html", "Planner"), ("search.html", "Search")])
-    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    return f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">{FAVICON}<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)} · AQA A Level Environmental Science</title><style>{CSS}</style>
 <script>try{{if(localStorage.getItem('envsci.theme')==='"dark"')document.documentElement.dataset.theme='dark';}}catch(e){{}}</script><script src="/StanleyStudyingSection/account.js" defer></script></head><body {body_attrs}>
 <header class="top"><div class="wrap"><a class="brand" href="{root}index.html">{LEAF}<span>Environmental Science · 7447</span></a>
