@@ -172,3 +172,10 @@ copies of `filestore.aqa.org.uk`; the site links to those copies at the right pa
 
 315 questions across all 43 spec subtopics (30 five-markers, 258 ten-markers, 27 fifteen-markers,
 of which 32 contain the 9-mark levels question), 31 essay titles, 40 mock papers per paper.
+
+## A* deep dives
+
+`deep/*.py` holds the A* deep dives: step-by-step breakdowns, SVG diagrams, step-through animations, full-marks model answers
+and self-tests (the block types are listed at the top of `tools/deepdive.py`; `deep/_svg.py` has the drawing helpers).
+`python tools/deepdive.py` injects them into the built notes and topic pages and adds `site/deep.css` and `site/deep.js`;
+`build.py` runs it at the end, and running it again replaces what it added.
