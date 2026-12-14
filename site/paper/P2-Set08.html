@@ -740,7 +740,7 @@ let mode=LS('envsci.mode')||'read';
 function applyMode(){document.body.classList.toggle('wmode',mode==='write');document.querySelectorAll('input.modeW').forEach(c=>c.checked=mode==='write');
   document.querySelectorAll('.q[data-qid]').forEach(setupW);}
 /* answer boxes also appear when auto-mark mode (automark.js) is on; the reveal gate is write-first only */
-function setupW(q){const w=mode==='write',am=LS('envsci.automark')===true;
+function setupW(q){const w=mode==='write',am=LS('ss.automark')===true;
   if(!w){q.classList.remove('revealed');q.querySelectorAll('.wctl').forEach(e=>e.remove());}
   if(!w&&!am){q.querySelectorAll('.wbox').forEach(e=>e.remove());return;}
   if(q.querySelector('.wbox,.bans')){if(w&&!q.classList.contains('revealed')&&!q.querySelector('.wctl')&&q.querySelector('.wbox'))addCtl(q);return;}

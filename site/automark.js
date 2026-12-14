@@ -99,7 +99,7 @@ async function svgToBlock(svg){
 }
 
 /* ------------------------------------------------------------------ state */
-const K_ON=SITE.prefix+'.automark',K_KEY=SITE.prefix+'.amkey',K_RES=SITE.prefix+'.amres';
+const K_ON='ss.automark',K_KEY='ss.amkey',K_RES=SITE.prefix+'.amres';  /* switch and key shared with the other subject sites */
 const isOn=()=>LS(K_ON)===true;
 const getKey=()=>{try{return localStorage.getItem(K_KEY)||''}catch(e){return ''}};
 function setKey(k){try{if(k)localStorage.setItem(K_KEY,k);else localStorage.removeItem(K_KEY);}catch(e){}}
