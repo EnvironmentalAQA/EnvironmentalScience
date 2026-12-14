@@ -176,6 +176,9 @@ ul.ind{margin:4px 0 8px 18px}
 .q.past .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .q.past .msimg{margin-top:10px}.q.past .msimg[hidden]{display:none}
 .q.past .showms.on{background:var(--accent-2)}
+.bans{margin:8px 0 4px}.bans .wa{min-height:110px}.q.past .acts .aw{margin-left:auto;font-size:.86rem;color:var(--stone);display:inline-flex;align-items:center;gap:6px}
+.q.past .acts .aw input{width:58px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
+.pimg{margin:6px 0 10px;text-align:center}.pimg img{max-width:100%;height:auto}
 [data-theme="dark"] .q.past .crop{filter:invert(.88) hue-rotate(180deg);background:#fff}
 /* paper builder */
 .bctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:14px 0}
@@ -588,9 +591,9 @@ function cover(kind,tot,subs,A,B){
     '<tr><th>Section A</th><td>Questions 01 to '+num2(A.length)+' &middot; '+A.reduce((a,q)=>a+q.marks,0)+' marks &middot; questions from the published AQA papers</td></tr>'+
     '<tr><th>Section B</th><td>Question'+(B.length===1?' ':'s ')+num2(A.length+1)+(B.length>1?' to '+num2(A.length+B.length):'')+' &middot; '+
       B.reduce((a,q)=>a+q.marks,0)+' marks &middot; practice questions written to the specification</td></tr></table>'+
-    (kind==='ms'?'<div class="pc-note"><b>Mark schemes</b> for Section A are AQA\'s own - open the mark scheme named with each question. Section B schemes are printed in full below.</div>'
+    (kind==='ms'?'<div class="pc-note"><b>Mark schemes</b> for Section A are AQA\'s own, reproduced from the published mark schemes. Section B schemes are printed in full below.</div>'
                 :'<div class="pc-note"><b>Instructions:</b> answer all questions in the spaces provided. Show your working in calculations. The marks for each question are shown in brackets.<br>'+
-                 '<b>Section A</b> gives the published paper and page to open for each question - the questions themselves are AQA copyright and are not reproduced here.</div>')+
+                 '<b>Section A</b> questions are reproduced from the published AQA papers.</div>')+
     '<div class="pc-name"><span>Name</span><span>Date</span></div></div>';
 }
 function sectionAPrint(kind,A,start){
@@ -600,22 +603,23 @@ function sectionAPrint(kind,A,start){
     const n=num2(i+1);
     h+='<div class="pq"><div class="pqh">'+boxNum(n)+'<div class="pqt"><b>'+q.series+' &middot; Paper '+q.paper+' &middot; '+
        (q.essay?'Essay':'Question '+q.qn)+'</b><br>'+q.title+' <i>('+q.subname+')</i><br>'+
-       '<span class="popen">Open <b>'+q.f+'</b> at page '+q.pg+'</span>'+
-       (kind==='ms'&&q.ms?'<br><span class="popen">Mark scheme: <b>'+q.ms+'</b></span>':'')+
+       (q.img?'':'<span class="popen">Open <b>'+q.f+'</b> at page '+q.pg+'</span>')+
+       (kind==='ms'&&q.ms&&!q.mi?'<br><span class="popen">Mark scheme: <b>'+q.ms+'</b></span>':'')+
        '</div><div class="pmk">['+q.marks+' marks]</div></div>'+
-       (kind==='ms'?'':answerLines(q.marks,q.essay?'essay':''))+'</div>';
+       (kind==='ms'?(q.mi?'<div class="pimg"><img src="past/'+q.mi+'" alt=""></div>':'')
+                   :(q.img?'<div class="pimg"><img src="past/'+q.img+'" alt=""></div>':'')+answerLines(q.marks,q.essay?'essay':''))+'</div>';
   });
   return h;
 }
 function sectionBPrint(kind,B,start){
   if(!B.length)return '';
   let h='<h2 class="psec">Section B &middot; Practice questions</h2>';
-  const cards=[...document.querySelectorAll('#bOut .bsec .q')];
+  const cards=[...document.querySelectorAll('#bOut .bsec .q:not(.past)')];
   B.forEach((q,i)=>{
     const card=cards[i];if(!card)return;
     const n=num2(start+i+1);
     const clone=card.cloneNode(true);
-    clone.querySelectorAll('.st,.aw,.mshelp,.qh .meta').forEach(e=>e.remove());
+    clone.querySelectorAll('.st,.aw,.mshelp,.qh .meta,.bans').forEach(e=>e.remove());
     const ms=clone.querySelector('details.ms');
     let msHtml='';
     if(ms){msHtml=ms.innerHTML.replace(/<summary[\s\S]*?<\/summary>/,'');ms.remove();}
@@ -677,17 +681,28 @@ function render(A,B,target,subs){
 
   const secA=document.createElement('section');secA.className='bsec';
   secA.innerHTML='<h3>Section A &middot; Real AQA questions <span class="m">'+aM+' marks</span></h3>'+
-    (A.length?'<p class="sub">Straight from the published papers. Each link opens the official question paper at the right page, and its mark scheme. Write your answers on paper, then enter the marks you award yourself.</p>'
+    (A.length?'<p class="sub">Straight from the published papers, shown open so you can answer them here. Type your answer in the box under each question, '+
+               'open its mark scheme when you are done, then enter the marks you award yourself. The official PDFs are linked if you would rather see the whole paper.</p>'
              :'<p class="sub empty">No real AQA questions have been set on the subtopics you chose, so the whole paper is from the practice bank.</p>');
   const rl=document.createElement('div');rl.className='real';
+  const ans=LS('envsci.answers')||{};
   A.forEach((q,i)=>{
-    const d=document.createElement('div');d.className='row';
-    d.innerHTML='<span class="ser">'+boxNum(num2(i+1))+' &middot; '+q.series+(q.old?'':' &middot; Paper '+q.paper)+'</span>'+
-      '<span class="qn">'+(q.essay?'Essay':'Q'+q.qn)+' &middot; '+q.marks+' marks</span>'+
-      '<span class="t">'+q.title+'<br><i>'+q.subname+'</i></span>'+
-      '<a href="'+(q.u||'official/'+q.f+'#page='+q.pg)+'" target="_blank" rel="noopener">Question (p.'+q.pg+')</a>'+
-      (q.mu?' <a href="'+q.mu+'" target="_blank" rel="noopener">Mark scheme</a>':(q.ms?' <a href="official/'+q.ms+'" target="_blank" rel="noopener">Mark scheme</a>':''))+
-      '<label class="aw">Marks <input class="bscore" type="number" min="0" max="'+q.marks+'" step="1"> / '+q.marks+'</label>';
+    const d=document.createElement('article');d.className='q past '+(q.old?'old':'p'+q.paper);d.dataset.rid='R-'+q.rid;
+    const qp=q.u||'official/'+q.f+'#page='+q.pg,mp=q.mu||(q.ms?'official/'+q.ms:'');
+    const kind=q.essay?'Essay':'Question '+q.qn;
+    d.innerHTML='<div class="qh"><div><span class="num">Question '+boxNum(num2(i+1))+'</span> <span class="meta">'+q.series+(q.old?'':' &middot; Paper '+q.paper)+
+        ' &middot; '+kind+' &middot; '+q.marks+' marks</span></div></div>'+
+      '<div class="ptitle">'+(q.title&&q.title!==q.sub?q.title+' <i>('+q.subname+')</i>':q.subname)+'</div>'+
+      (q.img?'<div class="crop"><img src="past/'+q.img+'" alt="'+q.series+', '+kind+'" loading="lazy"></div>'
+            :'<p class="sub">This question is not available as an image yet - open it in the question paper below.</p>')+
+      '<div class="bans"><textarea class="wa bwa" placeholder="Write your answer here, then open the mark scheme to check it..."></textarea></div>'+
+      '<div class="acts">'+(q.mi?'<button type="button" class="btn sm showms">Mark scheme</button>':'')+
+      '<a class="btn ghost sm" href="'+qp+'" target="_blank" rel="noopener">Question paper PDF (p.'+q.pg+')</a>'+
+      (mp?'<a class="btn ghost sm" href="'+mp+'" target="_blank" rel="noopener">Mark scheme PDF</a>':'')+
+      '<label class="aw">Marks awarded <input class="bscore" type="number" min="0" max="'+q.marks+'" step="1"> / '+q.marks+'</label></div>'+
+      (q.mi?'<div class="msimg crop" hidden><img data-src="past/'+q.mi+'" alt="Mark scheme for '+q.series+', '+kind+'"></div>':'');
+    const ta=d.querySelector('textarea'),k='R-'+q.rid;ta.value=ans[k]||'';
+    ta.addEventListener('input',()=>{const a=LS('envsci.answers')||{};a[k]=ta.value;SV('envsci.answers',a);});
     rl.appendChild(d);
   });
   if(A.length)secA.appendChild(rl);
@@ -695,7 +710,7 @@ function render(A,B,target,subs){
 
   const secB=document.createElement('section');secB.className='bsec';
   secB.innerHTML='<h3>Section B &middot; Practice questions <span class="m">'+bM+' marks</span></h3>'+
-    (B.length?'<p class="sub">Written to the specification from the textbook, with full mark schemes. Tick the marking points you made and the marks fill in themselves.</p>'
+    (B.length?'<p class="sub">Written to the specification from the textbook, with full mark schemes. Answer each part in its box, then open the mark scheme and enter the marks you award yourself.</p>'
              :'<p class="sub empty">You asked for real AQA questions only, so this section is empty. Move the mix slider left to add practice questions with mark schemes.</p>');
   out.appendChild(secB);
   B.forEach((q,i)=>{
@@ -712,7 +727,13 @@ function render(A,B,target,subs){
       mp.appendChild(aw);
     });
     secB.appendChild(card);
+    if(!document.body.classList.contains('wmode'))card.querySelectorAll('.part').forEach((part,j)=>{
+      const w=document.createElement('div');w.className='bans';const t=document.createElement('textarea');t.className='wa bwa';
+      t.placeholder='Write your answer here...';const k=q.id+'.'+(j+1);t.value=ans[k]||'';
+      t.addEventListener('input',()=>{const a=LS('envsci.answers')||{};a[k]=t.value;SV('envsci.answers',a);});
+      w.appendChild(t);part.after(w);});
   });
+  if(window.ES.applyMode)window.ES.applyMode();
 
   /* score */
   const sN=document.getElementById('bScoreN'),sP=document.getElementById('bScoreP');
@@ -725,7 +746,11 @@ function render(A,B,target,subs){
   document.getElementById('bPdfQ').onclick=()=>exportPaper('qp');
   document.getElementById('bPdfM').onclick=()=>exportPaper('ms');
   head.querySelectorAll('[data-reveal]').forEach(b=>b.onclick=()=>{const open=b.dataset.reveal==='1';
-    out.querySelectorAll('details.ms').forEach(d=>d.open=open);b.dataset.reveal=open?'0':'1';
+    out.querySelectorAll('details.ms').forEach(d=>d.open=open);
+    out.querySelectorAll('.q.past').forEach(p=>{const box=p.querySelector('.msimg'),sb=p.querySelector('.showms');if(!box)return;
+      const im=box.querySelector('img[data-src]');if(im&&open){im.src=im.dataset.src;im.removeAttribute('data-src');}
+      box.hidden=!open;if(sb){sb.textContent=open?'Hide mark scheme':'Mark scheme';sb.classList.toggle('on',open);}});
+    b.dataset.reveal=open?'0':'1';
     b.textContent=open?'Hide all mark schemes':'Show all mark schemes';});
 
   /* timer */
