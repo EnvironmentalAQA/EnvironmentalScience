@@ -22,6 +22,8 @@ bank/terms.py       key terms and definitions per subtopic for the definitions d
 bank/topics.py      the topic tree: Paper 1 / Paper 2 → topic → subtopic (slug, spec ref, book pages)
 bank/p1_*.py        Paper 1 question bank (physical environment, energy, pollution)
 bank/p2_*.py        Paper 2 question bank (living environment, biological resources, sustainability)
+bank/x1_*.py, x2_*.py, x_research.py  extra questions: a new 9-mark question for every subtopic plus a mix of recall,
+                    multiple-choice, calculation and data questions (December 2026)
 bank/rm_methods.py  research methods (examined in both papers)
 gen/model.py        Q / P / Table / Chart / Essay data classes
 gen/pdf.py          AQA-style PDF renderer (reportlab; uses Arial from C:\Windows\Fonts)
@@ -162,7 +164,7 @@ copies of `filestore.aqa.org.uk`; the site links to those copies at the right pa
   answer boxes appear, the mark scheme stays hidden until revealed, then you self-mark and your status is set);
   **Definitions drill** (`terms.html`, flashcards with spaced repetition and a Question-1-style table test,
   from `bank/terms.py`); **Calculations** (`calc.html`, generated questions with fresh numbers and worked
-  solutions); **Model answers** for every 9-mark question and two essays (`bank/exemplars.py`, shown inside
+  solutions); **Model answers** for the original 9-mark questions, the new genetic manipulation question (FS-21) and two essays (`bank/exemplars.py`, shown inside
   mark schemes online and in the MS PDFs); **Spaced repetition** - secure questions return in quick-fire after
   1, 3, 7, 14, 30 days and the planner shows what is due (`quickfire.html?due=1`).
 - Quick-fire weights questions marked *needs work* three times more heavily; `quickfire.html?sub=<slug>`
@@ -170,8 +172,8 @@ copies of `filestore.aqa.org.uk`; the site links to those copies at the right pa
 
 ## Current contents
 
-315 questions across all 43 spec subtopics (30 five-markers, 258 ten-markers, 27 fifteen-markers,
-of which 32 contain the 9-mark levels question), 31 essay titles, 40 mock papers per paper.
+402 questions across all 43 spec subtopics (55 five-markers, 315 ten-markers, 32 fifteen-markers,
+of which 76 contain the 9-mark levels question - every subtopic has at least one), 31 essay titles, 40 mock papers per paper.
 
 ## A* deep dives
 
