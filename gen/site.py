@@ -300,6 +300,14 @@ body.wmode .q:not(.revealed) details.ms{display:none}
 .wa{display:block;width:100%;min-height:70px;font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink);margin:6px 0 2px;resize:vertical}
 .wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}.wctl .hint{font-size:.82rem;color:var(--stone)}
 .sm{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;padding:8px 12px;border:1px dashed var(--ms-line);border-radius:8px;font-size:.88rem}.sm input{width:60px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
+.am{margin:10px 0 4px}.amctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.amhint{font-size:.82rem;color:var(--stone)}.amhint a{color:var(--moss)}
+.amres{margin-top:10px;border:1px solid var(--ms-line);border-left:5px solid var(--ok);border-radius:10px;background:var(--card);padding:10px 14px;font-size:.93rem}.amres.mid{border-left-color:var(--warn)}.amres.low{border-left-color:var(--bad)}
+.amtot{font-size:1.05rem;margin-bottom:6px}.amtot span{font-size:.85rem;color:var(--stone)}.ampart{border-top:1px dashed var(--ms-line);padding:7px 0}.amph{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.amm{font-weight:700;color:var(--moss)}.amlvl{font-size:.78rem;font-weight:700;background:var(--leaf-light);color:var(--moss);border:1px solid var(--leaf);border-radius:999px;padding:1px 9px}
+.amres ul{margin:3px 0 4px 18px;padding:0}.amc>b{color:var(--ok);font-size:.85rem}.amx>b{color:var(--bad);font-size:.85rem}.amf,.amo{margin:5px 0}.amn{margin-top:6px}.amnote{font-size:.8rem;color:var(--stone);margin:8px 0 0}
+.amerr{color:var(--bad);font-weight:600;margin:8px 0}.amwait{color:var(--stone);margin:8px 0;display:flex;align-items:center;gap:8px}.amspin{width:14px;height:14px;border:2px solid var(--ms-line);border-top-color:var(--moss);border-radius:50%;animation:amspin .8s linear infinite}@keyframes amspin{to{transform:rotate(360deg)}}
+dialog.amdlg{max-width:560px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 22px}dialog.amdlg::backdrop{background:rgba(0,0,0,.4)}dialog.amdlg h3{margin:0 0 8px;color:var(--head)}dialog.amdlg p{font-size:.92rem}dialog.amdlg a{color:var(--moss)}
+.amk{display:block;font-weight:700;font-size:.9rem}.amk input{display:block;width:100%;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.amwarn{color:var(--earth)}.ambtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sm .res{font-weight:700}.sm .res.ok{color:var(--ok)}.sm .res.wk{color:var(--warn)}
 details.ex{margin:10px 0 4px;background:var(--card);border:1px solid var(--ms-line);border-radius:8px;padding:8px 12px}details.ex summary{cursor:pointer;font-weight:700;color:var(--earth)}
 .exwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}@media(max-width:860px){.exwrap{grid-template-columns:1fr}}
@@ -429,10 +437,16 @@ window.ES.schedule=(id,s)=>{if(s===2){const prev=srs[id]&&srs[id].ivl||0;const i
 let mode=LS('envsci.mode')||'read';
 function applyMode(){document.body.classList.toggle('wmode',mode==='write');document.querySelectorAll('input.modeW').forEach(c=>c.checked=mode==='write');
   document.querySelectorAll('.q[data-qid]').forEach(setupW);}
-function setupW(q){if(mode!=='write'){q.querySelectorAll('.wbox').forEach(e=>e.remove());q.classList.remove('revealed');return;}
-  if(q.querySelector('.wbox'))return;const id=q.dataset.qid;const ans=LS('envsci.answers')||{};
-  q.querySelectorAll('.part').forEach((part,i)=>{const w=document.createElement('div');w.className='wbox';const ta=document.createElement('textarea');ta.className='wa';ta.placeholder='Write your answer here before revealing the mark scheme...';ta.value=ans[id+'.'+(i+1)]||'';
+/* answer boxes also appear when auto-mark mode (automark.js) is on; the reveal gate is write-first only */
+function setupW(q){const w=mode==='write',am=LS('envsci.automark')===true;
+  if(!w){q.classList.remove('revealed');q.querySelectorAll('.wctl').forEach(e=>e.remove());}
+  if(!w&&!am){q.querySelectorAll('.wbox').forEach(e=>e.remove());return;}
+  if(q.querySelector('.wbox,.bans')){if(w&&!q.classList.contains('revealed')&&!q.querySelector('.wctl')&&q.querySelector('.wbox'))addCtl(q);return;}
+  const id=q.dataset.qid;const ans=LS('envsci.answers')||{};
+  q.querySelectorAll('.part').forEach((part,i)=>{const w=document.createElement('div');w.className='wbox';const ta=document.createElement('textarea');ta.className='wa';ta.placeholder=mode==='write'?'Write your answer here before revealing the mark scheme...':'Write your answer here...';ta.value=ans[id+'.'+(i+1)]||'';
     ta.addEventListener('input',()=>{const a=LS('envsci.answers')||{};a[id+'.'+(i+1)]=ta.value;SV('envsci.answers',a);});w.appendChild(ta);part.after(w);});
+  if(w)addCtl(q);}
+function addCtl(q){
   const ctl=document.createElement('div');ctl.className='wbox wctl';ctl.innerHTML='<button type="button" class="btn reveal">Reveal mark scheme &amp; self-mark</button><span class="hint">Your answers are saved in this browser.</span>';
   const ms=q.querySelector('details.ms');if(ms)ms.before(ctl);
   ctl.querySelector('.reveal').onclick=()=>{q.classList.add('revealed');if(ms)ms.open=true;ctl.remove();buildSelfMark(q);};}
@@ -535,7 +549,7 @@ for private revision. Progress, scores and timers are saved only in this browser
 <a href="{root}pastq.html">Real questions by topic</a> &middot; <a href="{root}papers.html">Mock papers</a> &middot; <a href="{root}builder.html">Build a paper</a> &middot;
 <a href="{root}essays.html">Essay bank</a> &middot; <a href="{root}practice.html">Practice modes</a> &middot; <a href="{root}planner.html">Planner</a> &middot; <a href="{root}search.html">Search</a></div>
 <div style="margin-top:8px">Created by Haden Stanley</div></div></footer>
-<script>{JS}</script>{extra_js}</body></html>"""
+<script>{JS}</script>{extra_js}<script src="{root}automark.js" defer></script></body></html>"""
 
 
 def hero(title, sub, crumbs=None, cls="", pills=None, extra=""):
@@ -859,7 +873,7 @@ def filter_bar(show_status=True):
     status = ('<select class="status" title="Filter by your progress"><option value="all">All progress</option><option value="todo">Not attempted</option>'
               '<option value="work">Needs work</option><option value="secure">Secure</option><option value="notsecure">Not yet secure</option></select>')
     return (f'<div class="filterbar noprint"><input type="search" placeholder="Filter questions by keyword (e.g. albedo, quota, Simpson)">{chips}{status}'
-            '<button type="button" class="chip clear">Clear</button><label class="modew" title="Type your answer before the mark scheme can be opened"><input type="checkbox" class="modeW"> Write-first mode</label><span class="cnt"></span>'
+            '<button type="button" class="chip clear">Clear</button><label class="modew" title="Type your answer before the mark scheme can be opened"><input type="checkbox" class="modeW"> Write-first mode</label><label class="modew" title="Have Claude (AI) mark your typed answers against the mark scheme, using your own Anthropic API key"><input type="checkbox" class="modeA"> Auto-mark (AI)</label><span class="cnt"></span>'
             '<button type="button" class="chip" data-reveal="1">Show all mark schemes</button>'
             '<button type="button" class="chip" data-print="qp" title="Print the questions only">Print</button><button type="button" class="chip" data-print="ms" title="Print questions with mark schemes">Print + MS</button></div>' + MS_HELP)
 
@@ -1033,7 +1047,7 @@ def paper_online_page(g):
     body.append('<div class="tools noprint"><span class="time" id="clock">3:00:00</span><button type="button" class="primary" id="startBtn">Start exam</button><button type="button" id="resetBtn">Reset timer</button>'
                 f'<span class="score">Score <b id="scoreN">0</b>/{total} <span class="pct" id="scorePct">0%</span></span><button type="button" id="clearScore">Clear marks</button>'
                 '<button type="button" data-reveal="1">Show all mark schemes</button><button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button>'
-                '<label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label>'
+                '<label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label><label class="modew" title="Have Claude (AI) mark your typed answers against the mark scheme, using your own Anthropic API key"><input type="checkbox" class="modeA"> Auto-mark (AI)</label>'
                 '<span class="kbd">Tick the marking points you made, or type the marks straight in; the score is saved for this paper.</span></div>' + MS_HELP)
     body.append('<div class="jump noprint">' + "".join(f'<a href="#{q.id}">Q{i} &middot; {q.marks}</a>' for i, q in enumerate(g["questions"], 1)) + (f'<a href="#essay">Q{len(g["questions"]) + 1} &middot; essay</a>' if g["essays"] else "") + "</div>")
     for i, q in enumerate(g["questions"], 1):
@@ -1238,7 +1252,7 @@ def quickfire_page():
                 '<label>Paper <select id="qfPaper"><option value="any">Both papers</option><option value="1">Paper 1</option><option value="2">Paper 2</option></select></label>'
                 '<label>Topic <select id="qfTopic"><option value="any">All topics</option></select></label>'
                 '<label>Marks <select id="qfMarks"><option value="any">Any</option><option value="5">5</option><option value="10">10</option><option value="15">15</option></select></label>'
-                '<label><input type="checkbox" id="qfSkip" checked> Skip secure questions until they are due for review</label><label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label>'
+                '<label><input type="checkbox" id="qfSkip" checked> Skip secure questions until they are due for review</label><label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label><label class="modew" title="Have Claude (AI) mark your typed answers against the mark scheme, using your own Anthropic API key"><input type="checkbox" class="modeA"> Auto-mark (AI)</label>'
                 '<button type="button" class="btn" id="qfNext">Next question &rarr;</button><span class="kbd" id="qfStat"></span></div>'
                 '<p class="kbd">Shortcuts: <kbd>N</kbd> or <kbd>space</kbd> next question &middot; <kbd>M</kbd> toggle mark scheme &middot; <kbd>1</kbd> needs work &middot; <kbd>2</kbd> secure</p>'
                 '<div id="qfHost"><p class="empty">Press <b>Next question</b> to begin.</p></div></div></main>')
@@ -1587,6 +1601,7 @@ function render(A,B,target,subs){
     '</p><div class="tools noprint"><span class="time" id="bClock">0:00:00</span><button type="button" class="primary" id="bStart">Start</button>'+
     '<button type="button" id="bReset">Reset timer</button><span class="score">Score <b id="bScoreN">0</b>/'+tot+
     ' <span class="pct" id="bScoreP">0%</span></span><button type="button" data-reveal="1">Show all mark schemes</button>'+
+    '<label class="modew" title="Have Claude (AI) mark your typed answers against the mark scheme, using your own Anthropic API key"><input type="checkbox" class="modeA"> Auto-mark (AI)</label>'+
     '<button type="button" class="primary" id="bPdfQ">Question paper (PDF)</button>'+
     '<button type="button" id="bPdfM">Mark scheme (PDF)</button></div>';
   out.appendChild(head);

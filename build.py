@@ -177,6 +177,10 @@ def main():
     # question data for the quick-fire and search pages (plain JS so it works from file://)
     with open(os.path.join(SITE, "qdata.js"), "w", encoding="utf-8") as f:
         f.write(site.qdata_js(sets_by_sub))
+    # opt-in auto-mark mode: its script and the Anthropic SDK it loads on demand
+    os.makedirs(os.path.join(SITE, "vendor"), exist_ok=True)
+    shutil.copy2(os.path.join(ROOT, "gen", "automark.js"), os.path.join(SITE, "automark.js"))
+    shutil.copy2(os.path.join(ROOT, "gen", "vendor", "anthropic-sdk.min.js"), os.path.join(SITE, "vendor", "anthropic-sdk.min.js"))
     with open(os.path.join(SITE, "builder.html"), "w", encoding="utf-8") as f:
         f.write(site.builder_page())
     with open(os.path.join(SITE, "quickfire.html"), "w", encoding="utf-8") as f:

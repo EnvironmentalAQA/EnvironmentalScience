@@ -281,6 +281,14 @@ body.wmode .q:not(.revealed) details.ms{display:none}
 .wa{display:block;width:100%;min-height:70px;font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink);margin:6px 0 2px;resize:vertical}
 .wctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 4px}.wctl .hint{font-size:.82rem;color:var(--stone)}
 .sm{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:8px 0;padding:8px 12px;border:1px dashed var(--ms-line);border-radius:8px;font-size:.88rem}.sm input{width:60px;font:inherit;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--input);color:var(--ink)}
+.am{margin:10px 0 4px}.amctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.amhint{font-size:.82rem;color:var(--stone)}.amhint a{color:var(--moss)}
+.amres{margin-top:10px;border:1px solid var(--ms-line);border-left:5px solid var(--ok);border-radius:10px;background:var(--card);padding:10px 14px;font-size:.93rem}.amres.mid{border-left-color:var(--warn)}.amres.low{border-left-color:var(--bad)}
+.amtot{font-size:1.05rem;margin-bottom:6px}.amtot span{font-size:.85rem;color:var(--stone)}.ampart{border-top:1px dashed var(--ms-line);padding:7px 0}.amph{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.amm{font-weight:700;color:var(--moss)}.amlvl{font-size:.78rem;font-weight:700;background:var(--leaf-light);color:var(--moss);border:1px solid var(--leaf);border-radius:999px;padding:1px 9px}
+.amres ul{margin:3px 0 4px 18px;padding:0}.amc>b{color:var(--ok);font-size:.85rem}.amx>b{color:var(--bad);font-size:.85rem}.amf,.amo{margin:5px 0}.amn{margin-top:6px}.amnote{font-size:.8rem;color:var(--stone);margin:8px 0 0}
+.amerr{color:var(--bad);font-weight:600;margin:8px 0}.amwait{color:var(--stone);margin:8px 0;display:flex;align-items:center;gap:8px}.amspin{width:14px;height:14px;border:2px solid var(--ms-line);border-top-color:var(--moss);border-radius:50%;animation:amspin .8s linear infinite}@keyframes amspin{to{transform:rotate(360deg)}}
+dialog.amdlg{max-width:560px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);padding:18px 22px}dialog.amdlg::backdrop{background:rgba(0,0,0,.4)}dialog.amdlg h3{margin:0 0 8px;color:var(--head)}dialog.amdlg p{font-size:.92rem}dialog.amdlg a{color:var(--moss)}
+.amk{display:block;font-weight:700;font-size:.9rem}.amk input{display:block;width:100%;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--input);color:var(--ink)}.amwarn{color:var(--earth)}.ambtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .sm .res{font-weight:700}.sm .res.ok{color:var(--ok)}.sm .res.wk{color:var(--warn)}
 details.ex{margin:10px 0 4px;background:var(--card);border:1px solid var(--ms-line);border-radius:8px;padding:8px 12px}details.ex summary{cursor:pointer;font-weight:700;color:var(--earth)}
 .exwrap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}@media(max-width:860px){.exwrap{grid-template-columns:1fr}}
@@ -360,8 +368,8 @@ header.top nav a{color:color-mix(in oklab,#fff 82%,#3f8f5a)}header.top nav a:hov
 <nav class="main"><a href="../index.html" class="">Topics</a><a href="../notes.html" class="">Notes</a><a href="../official.html" class="">Past papers</a><a href="../papers.html" class="on">Mock papers</a><a href="../builder.html" class="">Build a paper</a><a href="../practice.html" class="">Practice</a><a href="../planner.html" class="">Planner</a><a href="../search.html" class="">Search</a><button class="tbtn" id="themeBtn" type="button" title="Light / dark">&#9680;</button></nav></div></header>
 <section class="hero small"><div class="wrap"><div class="crumbs"><a href="../papers.html">Mock papers</a></div><h1>Paper 2 &mdash; Generated Set 25</h1><p>120 marks &middot; 3 hours &middot; <a style="color:#fff" href="../pdf/papers/P2-Set25-QP.pdf">Question paper PDF</a> &middot; <a style="color:#fff" href="../pdf/papers/P2-Set25-MS.pdf">Mark scheme PDF</a></p></div></section>
 <main><div class="wrap">
-<div class="tools noprint"><span class="time" id="clock">3:00:00</span><button type="button" class="primary" id="startBtn">Start exam</button><button type="button" id="resetBtn">Reset timer</button><span class="score">Score <b id="scoreN">0</b>/120 <span class="pct" id="scorePct">0%</span></span><button type="button" id="clearScore">Clear marks</button><button type="button" data-reveal="1">Show all mark schemes</button><button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button><label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label><span class="kbd">Tick the marking points you made, or type the marks straight in; the score is saved for this paper.</span></div><details class="mshelp noprint"><summary>How to read these mark schemes</summary><ul><li>The green chip in each heading says how the marks are shared out - how many points you need, and whether there is a choice.</li><li>Each row is worth the mark shown on its left. The first line is the point an examiner looks for; the indented lines are detail or a second route to the same mark.</li><li><b>Click a mark</b> to tick off a point you made - the counter in the heading keeps your total.</li><li><b>Also accept</b> lists other wordings and answers that earn the same mark; <b>Do not credit</b> lists the answers that look right and score nothing.</li></ul></details>
-<div class="jump noprint"><a href="#LIFE-01">Q1 &middot; 10</a><a href="#SUS-10">Q2 &middot; 5</a><a href="#RM-44">Q3 &middot; 10</a><a href="#FS-23">Q4 &middot; 5</a><a href="#SUS-03">Q5 &middot; 10</a><a href="#CBR-22">Q6 &middot; 5</a><a href="#PRI-06">Q7 &middot; 15</a><a href="#AGI-06">Q8 &middot; 10</a><a href="#HAB-12">Q9 &middot; 10</a><a href="#FISH-07">Q10 &middot; 15</a><a href="#essay">Q11 &middot; essay</a></div>
+<div class="tools noprint"><span class="time" id="clock">3:00:00</span><button type="button" class="primary" id="startBtn">Start exam</button><button type="button" id="resetBtn">Reset timer</button><span class="score">Score <b id="scoreN">0</b>/120 <span class="pct" id="scorePct">0%</span></span><button type="button" id="clearScore">Clear marks</button><button type="button" data-reveal="1">Show all mark schemes</button><button type="button" data-print="qp">Print</button><button type="button" data-print="ms">Print + MS</button><label class="modew"><input type="checkbox" class="modeW"> Write-first mode</label><label class="modew" title="Have Claude (AI) mark your typed answers against the mark scheme, using your own Anthropic API key"><input type="checkbox" class="modeA"> Auto-mark (AI)</label><span class="kbd">Tick the marking points you made, or type the marks straight in; the score is saved for this paper.</span></div><details class="mshelp noprint"><summary>How to read these mark schemes</summary><ul><li>The green chip in each heading says how the marks are shared out - how many points you need, and whether there is a choice.</li><li>Each row is worth the mark shown on its left. The first line is the point an examiner looks for; the indented lines are detail or a second route to the same mark.</li><li><b>Click a mark</b> to tick off a point you made - the counter in the heading keeps your total.</li><li><b>Also accept</b> lists other wordings and answers that earn the same mark; <b>Do not credit</b> lists the answers that look right and score nothing.</li></ul></details>
+<div class="jump noprint"><a href="#LIFE-01">Q1 &middot; 10</a><a href="#LP-22">Q2 &middot; 5</a><a href="#RM-44">Q3 &middot; 10</a><a href="#FS-05">Q4 &middot; 5</a><a href="#SUS-03">Q5 &middot; 10</a><a href="#CBR-22">Q6 &middot; 5</a><a href="#PRI-06">Q7 &middot; 15</a><a href="#AGI-06">Q8 &middot; 10</a><a href="#HAB-12">Q9 &middot; 10</a><a href="#FISH-07">Q10 &middot; 15</a><a href="#essay">Q11 &middot; essay</a></div>
 <div class="q" id="LIFE-01" data-qid="LIFE-01" data-marks="10" data-pm="3,3,2,2" data-flags="data"><div class="qh"><div><span class="num">Question 1</span> <span class="meta">10 marks &middot; Genn pp. 5-7 &middot; LIFE-01</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/life-conditions.html">3.1.1.1 Conditions for life on Earth</a><span class="tagt">Data / figure</span></div>
 <p>Table 1 shows some features of Earth, Mars and Venus.</p>
 <div class="cap">Table 1</div><table class="data"><tr><th>Feature</th><th>Venus</th><th>Earth</th><th>Mars</th></tr><tr><td>Mean distance from Sun / million km</td><td>108</td><td>150</td><td>228</td></tr><tr><td>Mass relative to Earth</td><td>0.82</td><td>1.0</td><td>0.11</td></tr><tr><td>Atmospheric pressure relative to Earth</td><td>92</td><td>1.0</td><td>0.006</td></tr><tr><td>Mean surface temperature / &deg;C</td><td>460</td><td>15</td><td>-60</td></tr><tr><td>Magnetic field</td><td>Very weak</td><td>Strong</td><td>Very weak</td></tr><tr><td>Rotation period / hours</td><td>5 800</td><td>24</td><td>25</td></tr></table>
@@ -399,33 +407,125 @@ header.top nav a{color:color-mix(in oklab,#fff 82%,#3f8f5a)}header.top nav a:hov
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="LIFE-01.4"></label> / 2</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 5-7; AQA spec 3.1.1.1.</div></details></div>
-<div class="q" id="SUS-10" data-qid="SUS-10" data-marks="5" data-pm="2,2,1" data-flags=""><div class="qh"><div><span class="num">Question 2</span> <span class="meta">5 marks &middot; Genn pp. 370 &middot; SUS-10</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/dynamic-equilibria.html">3.6.1 Dynamic equilibria, feedback &amp; tipping points</a></div>
-<div class="part"><span class="pn">02.1</span><div class="pbody"><span class="marks">[2 marks]</span>Explain the difference between approaches to sustainable lifestyles based on <b>moral belief</b> and on <b>enlightened self-interest</b>.
+<div class="q" id="LP-22" data-qid="LP-22" data-marks="5" data-pm="1,2,1,1" data-flags="data mcq"><div class="qh"><div><span class="num">Question 2</span> <span class="meta">5 marks &middot; Genn pp. 72-85 &middot; LP-22</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/life-processes.html">3.1.3.2, 3.1.3.4 Adaptation, terminology, succession &amp; population control</a><span class="tagt">Data / figure</span><span class="tagt">Multiple choice</span></div>
+<p>Figure 1 shows the growth of a deer population after it was introduced to an island with no predators.</p>
+<div class="cap">Figure 1</div>
+<svg class="chart" viewBox="0 0 600 348" xmlns="http://www.w3.org/2000/svg" font-family="Arial" font-size="11">
+<rect x="66" y="18" width="516" height="272" fill="#fff"/>
+<line x1="66.00" y1="290.00" x2="582.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="280.93" x2="582.00" y2="280.93" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="271.87" x2="582.00" y2="271.87" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="262.80" x2="582.00" y2="262.80" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="253.73" x2="582.00" y2="253.73" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="244.67" x2="582.00" y2="244.67" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="235.60" x2="582.00" y2="235.60" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="226.53" x2="582.00" y2="226.53" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="217.47" x2="582.00" y2="217.47" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="208.40" x2="582.00" y2="208.40" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="199.33" x2="582.00" y2="199.33" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="190.27" x2="582.00" y2="190.27" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="181.20" x2="582.00" y2="181.20" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="172.13" x2="582.00" y2="172.13" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="163.07" x2="582.00" y2="163.07" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="154.00" x2="582.00" y2="154.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="144.93" x2="582.00" y2="144.93" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="135.87" x2="582.00" y2="135.87" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="126.80" x2="582.00" y2="126.80" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="117.73" x2="582.00" y2="117.73" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="108.67" x2="582.00" y2="108.67" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="99.60" x2="582.00" y2="99.60" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="90.53" x2="582.00" y2="90.53" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="81.47" x2="582.00" y2="81.47" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="72.40" x2="582.00" y2="72.40" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="63.33" x2="582.00" y2="63.33" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="54.27" x2="582.00" y2="54.27" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="45.20" x2="582.00" y2="45.20" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="36.13" x2="582.00" y2="36.13" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="27.07" x2="582.00" y2="27.07" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="66.00" y1="18.00" x2="582.00" y2="18.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="66.00" y1="18.00" x2="66.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="91.80" y1="18.00" x2="91.80" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="117.60" y1="18.00" x2="117.60" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="143.40" y1="18.00" x2="143.40" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="169.20" y1="18.00" x2="169.20" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="195.00" y1="18.00" x2="195.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="220.80" y1="18.00" x2="220.80" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="246.60" y1="18.00" x2="246.60" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="272.40" y1="18.00" x2="272.40" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="298.20" y1="18.00" x2="298.20" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="324.00" y1="18.00" x2="324.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="349.80" y1="18.00" x2="349.80" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="375.60" y1="18.00" x2="375.60" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="401.40" y1="18.00" x2="401.40" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="427.20" y1="18.00" x2="427.20" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="453.00" y1="18.00" x2="453.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<line x1="478.80" y1="18.00" x2="478.80" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="504.60" y1="18.00" x2="504.60" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="530.40" y1="18.00" x2="530.40" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="556.20" y1="18.00" x2="556.20" y2="290.00" stroke="#d6e0d7" stroke-width="0.6"/>
+<line x1="582.00" y1="18.00" x2="582.00" y2="290.00" stroke="#a7b9aa" stroke-width="1"/>
+<polyline points="66.0,280.9 117.6,274.1 169.2,253.7 220.8,212.9 272.4,154.0 324.0,104.1 375.6,76.9 427.2,67.9 478.8,65.6 530.4,67.0" fill="none" stroke="#22302a" stroke-width="2"/>
+<circle cx="66.0" cy="280.9" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="117.6" cy="274.1" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="169.2" cy="253.7" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="220.8" cy="212.9" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="272.4" cy="154.0" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="324.0" cy="104.1" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="375.6" cy="76.9" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="427.2" cy="67.9" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="478.8" cy="65.6" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<circle cx="530.4" cy="67.0" r="2.8" fill="#22302a" stroke="#fff" stroke-width="0.8"/>
+<line x1="66.0" y1="290" x2="66.0" y2="295" stroke="#38463c"/><text x="66.0" y="307" text-anchor="middle">0</text>
+<line x1="195.0" y1="290" x2="195.0" y2="295" stroke="#38463c"/><text x="195.0" y="307" text-anchor="middle">5</text>
+<line x1="324.0" y1="290" x2="324.0" y2="295" stroke="#38463c"/><text x="324.0" y="307" text-anchor="middle">10</text>
+<line x1="453.0" y1="290" x2="453.0" y2="295" stroke="#38463c"/><text x="453.0" y="307" text-anchor="middle">15</text>
+<line x1="582.0" y1="290" x2="582.0" y2="295" stroke="#38463c"/><text x="582.0" y="307" text-anchor="middle">20</text>
+<line x1="61" y1="290.0" x2="66" y2="290.0" stroke="#38463c"/><text x="57" y="294.0" text-anchor="end">0</text>
+<line x1="61" y1="244.7" x2="66" y2="244.7" stroke="#38463c"/><text x="57" y="248.7" text-anchor="end">100</text>
+<line x1="61" y1="199.3" x2="66" y2="199.3" stroke="#38463c"/><text x="57" y="203.3" text-anchor="end">200</text>
+<line x1="61" y1="154.0" x2="66" y2="154.0" stroke="#38463c"/><text x="57" y="158.0" text-anchor="end">300</text>
+<line x1="61" y1="108.7" x2="66" y2="108.7" stroke="#38463c"/><text x="57" y="112.7" text-anchor="end">400</text>
+<line x1="61" y1="63.3" x2="66" y2="63.3" stroke="#38463c"/><text x="57" y="67.3" text-anchor="end">500</text>
+<line x1="61" y1="18.0" x2="66" y2="18.0" stroke="#38463c"/><text x="57" y="22.0" text-anchor="end">600</text>
+<rect x="66" y="18" width="516" height="272" fill="none" stroke="#38463c" stroke-width="1.3"/>
+<text x="324.0" y="340" text-anchor="middle" font-weight="bold">Years after introduction</text>
+<text transform="translate(15,154.0) rotate(-90)" text-anchor="middle" font-weight="bold">Number of deer</text>
+</svg>
+<div class="part"><span class="pn">02.1</span><div class="pbody"><span class="marks">[1 mark]</span>Use Figure 1 to estimate the carrying capacity of the island for deer.
 </div></div>
-<div class="part"><span class="pn">02.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why the overall environmental impact of humans depends on two main factors.
+<div class="part"><span class="pn">02.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why the population stops increasing.
 </div></div>
-<div class="part"><span class="pn">02.3</span><div class="pbody"><span class="marks">[1 mark]</span>Give <b>one</b> activity that is sustainable with a small population but unsustainable if the population is too large.
+<div class="part"><span class="pn">02.3</span><div class="pbody"><span class="marks">[1 mark]</span>Which term describes the role of a species in its community, including its use of resources and its interactions with other species? Tick <b>one</b> box.
+<ul class="mcq"><li>A&nbsp; Biome</li><li>B&nbsp; Ecological niche</li><li>C&nbsp; Population</li><li>D&nbsp; Taxon</li></ul>
+</div></div>
+<div class="part"><span class="pn">02.4</span><div class="pbody"><span class="marks">[1 mark]</span>State <b>one</b> density-independent factor that could reduce the deer population.
 </div></div>
 <details class="ms"><summary>Mark scheme</summary>
-<div class="mspart"><div class="msh"><b>02.1</b><span class="mtot">2 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
-<p class="mrule">1 mark for each of the 2 points below.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Moral belief:</b> protecting the environment is the 'right' thing to do regardless of benefit to people</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">Enlightened self-interest:</b> protecting the environment is done because it causes fewer difficulties (for people) than not doing so</p></div></li></ol>
-<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li><li>The converse of any point, ie the same comparison written the other way round.</li><li><b>sustainable</b> &rarr; meeting present needs without stopping future generations meeting theirs</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>'sustainable means it lasts a long time' - it means use that can continue without reducing what is available in future</li></ul></div>
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="SUS-10.1"></label> / 2</div>
+<div class="mspart"><div class="msh"><b>02.1</b><span class="mtot">1 mark</span><span class="tcount"></span></div>
+<p class="mrule">1 mark for the point below.</p>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">About 490-500 deer</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li><li><b>carrying capacity</b> &rarr; the largest population the area can support</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>'the population cannot grow any more' as a definition - numbers fluctuate around the carrying capacity</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="LP-22.1"></label> / 1</div>
 </div>
 <div class="mspart"><div class="msh"><b>02.2</b><span class="mtot">2 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 2 points below.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Total impact = population size x the individual (per capita) impact of each person</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Per capita impact rises with affluence / access to energy, so both a larger population and a more affluent population increase the total impact</p></div></li></ol>
-<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>Points after the first two - the question asks for two, so a list of extras cannot pick up the marks.</li></ul></div>
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="SUS-10.2"></label> / 2</div>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Density-dependent factors such as competition for food / grazing, and disease, increase as the population grows</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Birth rate falls and / or death rate rises until they are equal</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="LP-22.2"></label> / 2</div>
 </div>
-<div class="mspart"><div class="msh"><b>02.3</b><span class="mtot">1 mark</span><span class="mtag">Any 1 of 3</span><span class="tcount"></span></div>
-<p class="mrule">1 mark each for any 1 of the 3 points below, in any order, maximum 1.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Slash and burn agriculture</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Fishing</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Discharge of sewage / biodegradable pollutants</p></div></li></ol>
-<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li><li><b>sustainable</b> &rarr; meeting present needs without stopping future generations meeting theirs</li><li><b>biodegradable</b> &rarr; broken down by decomposers</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>'sustainable means it lasts a long time' - it means use that can continue without reducing what is available in future</li><li>quotas described as solving overfishing on their own - undersized fish are still caught and discarded</li></ul></div>
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="SUS-10.3"></label> / 1</div>
+<div class="mspart"><div class="msh"><b>02.3</b><span class="mtot">1 mark</span><span class="mtag">Correct answer only</span><span class="tcount"></span></div>
+<p class="mrule">1 mark for the correct option. No mark if more than one box is ticked.</p>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">B:</b> Ecological niche</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li><b>niche</b> &rarr; the role a species plays and the conditions it needs</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="LP-22.3"></label> / 1</div>
 </div>
-<div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 370; AQA spec 3.6.1.</div></details></div>
+<div class="mspart"><div class="msh"><b>02.4</b><span class="mtot">1 mark</span><span class="tcount"></span></div>
+<p class="mrule">1 mark for the point below.</p>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Severe weather (cold winter, drought, flood) / fire</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="LP-22.4"></label> / 1</div>
+</div>
+<div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 72-85; AQA spec 3.1.3.2, 3.1.3.4.</div></details></div>
 <div class="q" id="RM-44" data-qid="RM-44" data-marks="10" data-pm="2,4,3,1" data-flags="calc data"><div class="qh"><div><span class="num">Question 3</span> <span class="meta">10 marks &middot; Genn pp. 394-419 &middot; RM-44</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/sampling.html">3.7.2.1 Sampling techniques &amp; measuring abiotic factors</a><span class="tagt">Calculation</span><span class="tagt">Data / figure</span></div>
 <p>A student used pitfall traps to estimate the population of a ground beetle in a field. On the first night 40 beetles were caught, marked with a small dot of non-toxic paint and released. On the second night 50 beetles were caught, of which 8 were marked. The student also counted plants in a quadrat survey of the same field (Table 1).</p>
 <div class="cap">Table 1</div><table class="data"><tr><th>Species</th><th>Number of individuals, n</th></tr><tr><td>Ribwort plantain</td><td>10</td></tr><tr><td>Yarrow</td><td>6</td></tr><tr><td>Self-heal</td><td>3</td></tr><tr><td>Bird's-foot trefoil</td><td>1</td></tr></table>
@@ -463,34 +563,33 @@ header.top nav a{color:color-mix(in oklab,#fff 82%,#3f8f5a)}header.top nav a:hov
 <div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="RM-44.4"></label> / 1</div>
 </div>
 <div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 394-419; AQA spec 3.7.2.1.</div></details></div>
-<div class="q" id="FS-23" data-qid="FS-23" data-marks="5" data-pm="1,2,2" data-flags="mcq"><div class="qh"><div><span class="num">Question 4</span> <span class="meta">5 marks &middot; Genn pp. 321-324 &middot; FS-23</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/food-species.html">3.5.1.2 Manipulation of food species &amp; agricultural energetics</a><span class="tagt">Multiple choice</span></div>
-<div class="part"><span class="pn">04.1</span><div class="pbody"><span class="marks">[1 mark]</span>Which method of genetic manipulation produces offspring that are genetically identical to the parent? Tick <b>one</b> box.
-<ul class="mcq"><li>A&nbsp; Cross-breeding</li><li>B&nbsp; Selective breeding</li><li>C&nbsp; Transgenics</li><li>D&nbsp; Vegetative propagation</li></ul>
+<div class="q" id="FS-05" data-qid="FS-05" data-marks="5" data-pm="1,2,2" data-flags=""><div class="qh"><div><span class="num">Question 4</span> <span class="meta">5 marks &middot; Genn pp. 321-322 &middot; FS-05</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/food-species.html">3.5.1.2 Manipulation of food species &amp; agricultural energetics</a></div>
+<div class="part"><span class="pn">04.1</span><div class="pbody"><span class="marks">[1 mark]</span>State what is meant by <b>hybrid vigour</b>.
 </div></div>
-<div class="part"><span class="pn">04.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain why selective breeding can reduce the genetic diversity of a crop or livestock breed.
+<div class="part"><span class="pn">04.2</span><div class="pbody"><span class="marks">[2 marks]</span>Explain how cross-breeding Zebu and Ayrshire cattle produced a breed suited to hot climates.
 </div></div>
-<div class="part"><span class="pn">04.3</span><div class="pbody"><span class="marks">[2 marks]</span>Explain what is meant by genetic contamination as an environmental impact of agriculture.
+<div class="part"><span class="pn">04.3</span><div class="pbody"><span class="marks">[2 marks]</span>Give <b>two</b> potential applications of cloning to livestock farming.
 </div></div>
 <details class="ms"><summary>Mark scheme</summary>
-<div class="mspart"><div class="msh"><b>04.1</b><span class="mtot">1 mark</span><span class="mtag">Correct answer only</span><span class="tcount"></span></div>
-<p class="mrule">1 mark for the correct option. No mark if more than one box is ticked.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm"><b class="plab">D:</b> Vegetative propagation</p></div></li></ol>
-
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="FS-23.1"></label> / 1</div>
+<div class="mspart"><div class="msh"><b>04.1</b><span class="mtot">1 mark</span><span class="tcount"></span></div>
+<p class="mrule">1 mark for the point below.</p>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Cross-bred offspring are healthier / more productive because the problems caused by homozygous recessive genes in inbred varieties are reduced (heterosis)</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="1" step="1" data-kind="part" data-key="FS-05.1"></label> / 1</div>
 </div>
 <div class="mspart"><div class="msh"><b>04.2</b><span class="mtot">2 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
 <p class="mrule">1 mark for each of the 2 points below.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Only individuals with the desired characteristics are used as parents, so other alleles are lost from the gene pool</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Breeding from a few related individuals causes inbreeding, increasing the risk of genetic disease / reduced vigour</p></div></li></ol>
-<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li><li><b>genetic diversity</b> &rarr; the range of alleles / genes present in a population</li></ul></div>
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="FS-23.2"></label> / 2</div>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Zebu tolerate heat but have a low milk yield</p><ul class="pd"><li>Ayrshire have a high milk yield but are not heat tolerant</li></ul></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Cross-breeding combined the desirable characteristics: heat tolerance with a high milk yield</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li><li><b>tolerance</b> &rarr; the range of conditions in which a species can survive</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="FS-05.2"></label> / 2</div>
 </div>
-<div class="mspart"><div class="msh"><b>04.3</b><span class="mtot">2 marks</span><span class="mtag">1 mark each</span><span class="tcount"></span></div>
-<p class="mrule">1 mark for each of the 2 points below.</p>
-<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Genes from crops (especially GM genes, eg herbicide resistance) spread by pollen into wild relatives or non-GM crops</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Wild populations lose their distinct genetic characteristics / herbicide-resistant weeds could develop</p></div></li></ol>
-<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>'GM crops are unnatural' as an environmental impact - credit gene flow, resistance, effects on non-target species or reduced pesticide use</li></ul></div>
-<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="FS-23.3"></label> / 2</div>
+<div class="mspart"><div class="msh"><b>04.3</b><span class="mtot">2 marks</span><span class="mtag">Any 2 of 3</span><span class="tcount"></span></div>
+<p class="mrule">1 mark each for any 2 of the 3 points below, in any order, maximum 2.</p>
+<ol class="pts"><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Replacement of valuable animals that die with genetically identical individuals</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Replacement of herds culled during a disease outbreak</p></div></li><li><button type="button" class="mk" data-mk="1" aria-pressed="false" title="Tick this if you made the point">1</button><div class="pb"><p class="pm">Production of large numbers of individuals with desirable characteristics</p></div></li></ol>
+<div class="tol ac"><b>Also accept</b><ul><li>Any other correct, relevant point of the same kind - wording never has to match these notes.</li></ul></div><div class="tol rj"><b>Do not credit</b><ul><li>Points after the first two - the question asks for two, so a list of extras cannot pick up the marks.</li></ul></div>
+<div class="aw"><label>Marks awarded <input class="aw-in" type="number" min="0" max="2" step="1" data-kind="part" data-key="FS-05.3"></label> / 2</div>
 </div>
-<div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 321-324; AQA spec 3.5.1.2.</div></details></div>
+<div class="src">Source: R. Genn, Environmental Science A level AQA (Insight &amp; Perspective, 2018), pp. 321-322; AQA spec 3.5.1.2.</div></details></div>
 <div class="q" id="SUS-03" data-qid="SUS-03" data-marks="10" data-pm="4,3,3" data-flags="data"><div class="qh"><div><span class="num">Question 5</span> <span class="meta">10 marks &middot; Genn pp. 373 &middot; SUS-03</span></div><div class="right"><span class="st noprint"><button type="button" class="lnk" data-copy title="Copy a link to this question">&#128279;</button><button type="button" data-s="1" title="Attempted but needs more work">Needs work</button><button type="button" data-s="2" title="Confident with this question">Secure</button></span></div></div><div class="qtags"><a class="tagt" href="../subtopic/natural-systems.html">3.6.2 Energy &amp; material cycles: natural vs human systems</a><span class="tagt">Data / figure</span></div>
 <p>Table 1 compares nitrogen fixation by Rhizobium bacteria in legume root nodules with the Haber process.</p>
 <div class="cap">Table 1</div><table class="data"><tr><th>Feature</th><th>Biological fixation</th><th>Haber process</th></tr><tr><td>Energy source</td><td>Sunlight captured by the plant (carbohydrates)</td><td>Fossil fuels (natural gas / coal)</td></tr><tr><td>Temperature</td><td>Soil temperature (10-30 &deg;C)</td><td>About 450 &deg;C</td></tr><tr><td>Pressure</td><td>Atmospheric</td><td>200 atmospheres</td></tr><tr><td>Catalyst</td><td>Nitrogenase enzyme</td><td>Iron</td></tr><tr><td>Energy density of input</td><td>Low</td><td>High</td></tr><tr><td>Waste products</td><td>None - all products used</td><td>CO<sub>2</sub>, NOx</td></tr></table>
@@ -748,10 +847,16 @@ window.ES.schedule=(id,s)=>{if(s===2){const prev=srs[id]&&srs[id].ivl||0;const i
 let mode=LS('envsci.mode')||'read';
 function applyMode(){document.body.classList.toggle('wmode',mode==='write');document.querySelectorAll('input.modeW').forEach(c=>c.checked=mode==='write');
   document.querySelectorAll('.q[data-qid]').forEach(setupW);}
-function setupW(q){if(mode!=='write'){q.querySelectorAll('.wbox').forEach(e=>e.remove());q.classList.remove('revealed');return;}
-  if(q.querySelector('.wbox'))return;const id=q.dataset.qid;const ans=LS('envsci.answers')||{};
-  q.querySelectorAll('.part').forEach((part,i)=>{const w=document.createElement('div');w.className='wbox';const ta=document.createElement('textarea');ta.className='wa';ta.placeholder='Write your answer here before revealing the mark scheme...';ta.value=ans[id+'.'+(i+1)]||'';
+/* answer boxes also appear when auto-mark mode (automark.js) is on; the reveal gate is write-first only */
+function setupW(q){const w=mode==='write',am=LS('envsci.automark')===true;
+  if(!w){q.classList.remove('revealed');q.querySelectorAll('.wctl').forEach(e=>e.remove());}
+  if(!w&&!am){q.querySelectorAll('.wbox').forEach(e=>e.remove());return;}
+  if(q.querySelector('.wbox,.bans')){if(w&&!q.classList.contains('revealed')&&!q.querySelector('.wctl')&&q.querySelector('.wbox'))addCtl(q);return;}
+  const id=q.dataset.qid;const ans=LS('envsci.answers')||{};
+  q.querySelectorAll('.part').forEach((part,i)=>{const w=document.createElement('div');w.className='wbox';const ta=document.createElement('textarea');ta.className='wa';ta.placeholder=mode==='write'?'Write your answer here before revealing the mark scheme...':'Write your answer here...';ta.value=ans[id+'.'+(i+1)]||'';
     ta.addEventListener('input',()=>{const a=LS('envsci.answers')||{};a[id+'.'+(i+1)]=ta.value;SV('envsci.answers',a);});w.appendChild(ta);part.after(w);});
+  if(w)addCtl(q);}
+function addCtl(q){
   const ctl=document.createElement('div');ctl.className='wbox wctl';ctl.innerHTML='<button type="button" class="btn reveal">Reveal mark scheme &amp; self-mark</button><span class="hint">Your answers are saved in this browser.</span>';
   const ms=q.querySelector('details.ms');if(ms)ms.before(ctl);
   ctl.querySelector('.reveal').onclick=()=>{q.classList.add('revealed');if(ms)ms.open=true;ctl.remove();buildSelfMark(q);};}
@@ -826,4 +931,4 @@ btn.onclick=()=>{if(tm.running){tm.left=left();tm.running=false;}else{if(tm.left
 document.getElementById('resetBtn').onclick=()=>{tm={left:TOTAL,running:false,at:0};save();tick();};
 tick();setInterval(tick,1000);
 })();
-</script></body></html>
+</script><script src="../automark.js" defer></script></body></html>

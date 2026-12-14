@@ -34,6 +34,17 @@ site/               OUTPUT: index.html, notes.html + notes/<slug>.html, topic/<t
                     quickfire.html, search.html, qdata.js (question data for those two), pdf/topic/*, pdf/papers/*
 ```
 
+## Auto-mark mode (opt-in, AI)
+
+Tick **Auto-mark (AI)** on any question page (subtopic pages, quick-fire, mock papers, the paper builder).
+It is off by default. The first time, it asks for the student's own Anthropic API key, which is kept only in
+that browser's localStorage. Each question then gets a **Mark my answer** button: the question (charts are sent
+as images; real AQA questions as the cropped question and mark-scheme images), the mark scheme and the typed
+answer go to Claude (`claude-opus-5-5`), which returns the marks per part, the level for levels-of-response
+questions, what earned credit, what was missed and how to improve. The marks are copied into the page's own
+"marks awarded" boxes. Code: `gen/automark.js` (copied to `site/automark.js` by `build.py`) and the bundled
+SDK in `gen/vendor/` (see its README). It needs the online site: browsers block the module load from `file://`.
+
 ## Rebuild
 
 ```bash
