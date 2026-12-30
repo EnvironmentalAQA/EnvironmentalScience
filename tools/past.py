@@ -293,7 +293,22 @@ def regions(doc, start, stop, top_default=45, skip_blank=True):
     return out
 
 
-def render(doc, regs, path, x0=X0, x1=X1, zoom=1.5):
+def right_edge(doc, regs, x1):
+    """Some papers (specimens, and those without a "do not write" margin) print words past the usual column edge."""
+    for pn, ys, ye in regs:
+        page = doc[pn]
+        rows = {}
+        for w in page.get_text("words"):
+            if w[4].strip("_. "):
+                rows.setdefault(w[5:7], []).append(w)
+        for ws in rows.values():
+            if ys - 2 <= ws[0][1] < ye and min(w[0] for w in ws) < x1 < max(w[2] for w in ws) - 1:
+                x1 = min(max(w[2] for w in ws) + 4, page.rect.width - 15)
+    return x1
+
+
+def render(doc, regs, path, x0=X0, x1=None, zoom=1.5):
+    x1 = x1 or right_edge(doc, regs, X1)
     ims = []
     for pn, ys, ye in regs:
         page = doc[pn]
