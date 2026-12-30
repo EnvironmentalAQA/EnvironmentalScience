@@ -49,6 +49,7 @@ SDK in `gen/vendor/` (see its README). It needs the online site: browsers block 
 
 ```bash
 python build.py               # 30 mock papers per paper (default) + all topic PDFs
+python tools/context.py                   # after build.py: re-cut the questions in data/context.json so each shows its own scenario / insert page
 python build.py --papers 60   # more mock papers
 python build.py --no-pdf      # HTML only (fast, for checking new questions)
 ```
