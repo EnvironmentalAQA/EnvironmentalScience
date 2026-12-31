@@ -177,7 +177,7 @@ QUESTIONS = [
                 "Raised UV harms planktonic algae, krill and fish / sea urchin larvae in surface waters (land animals protected by fur / feathers)", "Disturbance of wildlife, introduction of non-indigenous species and pathogens, fuel and sewage pollution; visitor numbers rising rapidly at a few landing sites",
                 "Reserves of coal, oil, gold, uranium, platinum etc; pressure to exploit will rise as reserves elsewhere deplete though currently banned and operations extremely difficult"]),
           P("Describe the main features of the Antarctic Treaty (1959) and the regulations that protect Antarctica.", 6,
-            ms=["Treaty signed by 52 countries including all active there; no military activity (except supporting research), no nuclear explosions or radioactive waste dumping", "No commercial mineral exploitation",
+            ms=["Treaty signed by more than 50 countries including all active there; no military activity (except supporting research), no nuclear explosions or radioactive waste dumping", "No commercial mineral exploitation",
                 "Fisheries regulated by CCAMLR: krill and some fish exploited, fisheries closed if over-exploited; no commercial exploitation of mammals",
                 "Tourism control: no accommodation on land (wastes stay on ships), one ship per site with maximum 100 ashore, trained guides, keep 5 m from wildlife, no litter, cleaned protective clothing to prevent introductions",
                 "Waste management: all wastes removed (fuel containers, batteries, plastics, oil); sewage only discharged where sea currents disperse it; old waste removed unless removal causes more damage",

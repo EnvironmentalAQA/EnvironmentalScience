@@ -49,7 +49,7 @@ QUESTIONS = [
           P("Explain why heavy metal wastes are stored under alkaline conditions.", 2,
             ms=["Most heavy metals are more soluble at low pH / less soluble at high pH", "So at high pH they remain insoluble / immobile and cannot be leached into water or absorbed by organisms"]),
           P("State what is meant by synergism and give an example involving a heavy metal.", 2,
-            ms=["The effects of two pollutants interact to produce a different (greater) effect than either alone", "Cadmium and zinc; ozone and sulfur dioxide"]),
+            ms=["The effects of two pollutants interact to produce a different (greater) effect than either alone", "Cadmium and zinc (more toxic together than separately)"]),
       ]),
 
     Q("HM-04", T, "3.4.3.2.11", "275-279",
@@ -61,7 +61,7 @@ QUESTIONS = [
           P("Explain why cadmium and zinc pollution often occur together.", 1, ms=["Cadmium and zinc occur together in the same ores so mine drainage / smelting releases both"]),
           P("Use Table 1 and your knowledge of the properties of cadmium to explain the high rate of bone disease in village A.", 4,
             ms=["Mine drainage water contaminated irrigation water / paddy soil so rice absorbed cadmium (1.2 vs 0.05 mg kg^-1)",
-                "Cadmium is liposoluble / not excreted so it bioaccumulates in the body (kidneys) with chronic exposure to small doses over years",
+                "Cadmium is excreted extremely slowly so it bioaccumulates in the body (kidneys) with chronic exposure to small doses over years",
                 "Cadmium causes kidney failure and bone decalcification / skeletal collapse (itai-itai disease)",
                 "Rice is the staple food so residents receive a large dose; village B has no exposure and no disease (correlation supports causation)"]),
           P("Suggest <b>two</b> ways cadmium pollution from the mine could be controlled.", 2, items=2,

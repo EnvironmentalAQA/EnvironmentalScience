@@ -53,7 +53,7 @@ QUESTIONS = [
     Q("RM-04", "methodology", "3.7.1", "391-393",
       parts=[
           P("Which of the following best describes a <b>representative</b> sample? Tick one box.", 1,
-            mcq=["A sample taken from the most convenient location", "A sub-sample that accurately reflects the complete data set", "The largest sample that can be collected", "A sample that supports the hypothesis"], ms=["B"]),
+            mcq=["A sample taken from the most convenient location", "A sub-sample that accurately reflects the complete data set", "The largest sample that can be collected", "A sample that supports the hypothesis"], ms=["A sub-sample that accurately reflects the complete data set"]),
           P("Describe how random sampling sites would be selected in an irregularly shaped meadow.", 2,
             ms=["Number all possible sampling sites (eg on a grid map)", "Select the sites using a random number generator / table; (regular shape: grid coordinates from random numbers)"]),
           P("Explain why deliberately choosing sampling sites introduces bias.", 2,
@@ -134,7 +134,7 @@ QUESTIONS = [
       parts=[
           P("Describe how soil texture is determined using a stack of sieves.", 3,
             ms=["Sieves assembled with the coarsest mesh on top; a dried, crushed soil sample is placed in the top sieve", "Stack shaken (about 2 minutes) until no more particles pass; each fraction weighed",
-                "Percentages of sand (0.02-2 mm), silt (0.002-0.02 mm) and clay (base pan, below 0.002 mm) calculated; material over 2 mm (stones, twigs) is not soil; plotted on a soil triangle"]),
+                "Percentages of sand (0.06-2 mm), silt (0.002-0.06 mm) and clay (base pan, below 0.002 mm) calculated; material over 2 mm (stones, twigs) is not soil; plotted on a soil triangle"]),
           P("Explain why a soil auger gives a more representative sample than a trowel.", 2,
             ms=["Auger collects a core of known cross-sectional area and depth", "So samples from different sites are directly comparable (also needed for bulk density = dry mass / volume)"]),
           P("Explain why the organic matter content will be overestimated if a soil sample is heated above 550 &deg;C.", 2,

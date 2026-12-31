@@ -8,7 +8,7 @@ QUESTIONS = [
       intro="Table 1 shows some radioactive isotopes, their half-lives and the type of radiation they emit.",
       figures=[Table(["Isotope", "Half-life", "Main radiation", "Source"],
                      [["Iodine-131", "8 days", "Beta / gamma", "Fission in reactors"], ["Strontium-90", "29 years", "Beta", "Fission in reactors"],
-                      ["Caesium-137", "30 years", "Beta / gamma", "Fission in reactors"], ["Plutonium-239", "24 400 years", "Alpha", "Neutron bombardment of U-238"], ["Uranium-238", "4.5 x 10^9 years", "Alpha", "Occurs naturally in rocks"]])],
+                      ["Caesium-137", "30 years", "Beta / gamma", "Fission in reactors"], ["Plutonium-239", "24 100 years", "Alpha", "Neutron bombardment of U-238"], ["Uranium-238", "4.5 x 10^9 years", "Alpha", "Occurs naturally in rocks"]])],
       parts=[
           P("Define the term <b>half-life</b>.", 1, ms=["The time taken for half of the atoms of a radioactive isotope to decay (activity halves)"]),
           P("A sample of iodine-131 has an activity of 6400 Bq. Calculate its activity after 32 days.", 2, calc=True, unit="Bq",
@@ -84,7 +84,7 @@ QUESTIONS = [
                 "Intermediate: fuel cladding / metal tubes around fuel rods, filters from reprocessing; mixed with cement (encapsulated) in stainless steel drums, stored in concrete vaults",
                 "Low-level solid: contaminated clothing, equipment; sealed in plastic bags inside steel drums / containers in a concrete-lined, monitored landfill (Drigg)"]),
           P("Explain why high-level waste must be cooled and why its storage must be monitored for very long periods.", 2,
-            ms=["Radioactive decay of the concentrated fission products generates heat which could damage containers", "Isotopes with long half-lives (plutonium 24 400 years) remain hazardous for thousands of years"]),
+            ms=["Radioactive decay of the concentrated fission products generates heat which could damage containers", "Isotopes with long half-lives (plutonium 24 100 years) remain hazardous for thousands of years"]),
           P("Describe how low-level liquid and gaseous wastes are treated before discharge.", 2,
             ms=["Liquids: filtered and passed through ion-exchange (sands / resins) to remove radionuclides, then discharged (monitored by CPA / CGM)", "Gases: filtered (HEPA / charcoal filters) to remove particles and iodine before release"]),
       ]),

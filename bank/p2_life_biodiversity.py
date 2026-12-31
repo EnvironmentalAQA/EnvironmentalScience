@@ -28,7 +28,7 @@ QUESTIONS = [
             ms=["General physiological solvent: most biological reactions take place between substances dissolved in water", "Transport medium in blood / sap carrying gases, sugars, amino acids, nutrients, wastes",
                 "High specific heat capacity moderates temperature changes; evaporation absorbs heat (cooling)", "Anomalous expansion: ice floats so water bodies do not freeze solid; absorbs UV protecting early marine life; provides aquatic habitats"]),
           P("Describe how photosynthetic organisms changed the atmosphere and explain how this allowed life to colonise the land.", 4,
-            ms=["From about 2.7 billion years ago photosynthetic archaea / bacteria (then algae and plants) released oxygen; at first it reacted with dissolved iron (forming iron ore deposits) then built up in the oceans and atmosphere (from about 2.45 billion years ago)",
+            ms=["From about 2.7 billion years ago photosynthetic bacteria (then algae and plants) released oxygen; at first it reacted with dissolved iron (forming iron ore deposits) then built up in the oceans and atmosphere (from about 2.45 billion years ago)",
                 "Oxygen in the stratosphere absorbed UV, forming ozone (O3) in a dynamic equilibrium of O, O2 and O3", "The ozone layer reduced UV reaching the surface so organisms could survive out of the water",
                 "Oxygen allowed aerobic respiration releasing more energy so complex multicellular organisms evolved; many anaerobic archaea died out"]),
           P("Explain how carbon sequestration by early photoautotrophs helped maintain a suitable temperature on Earth.", 2,

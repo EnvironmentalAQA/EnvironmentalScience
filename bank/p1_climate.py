@@ -6,15 +6,15 @@ T = "climate-change"
 QUESTIONS = [
     Q("CC-01", T, "3.2.1.2", "89-90",
       intro="Table 1 shows information about some greenhouse gases.",
-      figures=[Table(["Gas", "Main anthropogenic sources", "Approximate residence time", "Global warming potential (per molecule, relative to CO_2 over 100 years)"],
+      figures=[Table(["Gas", "Main anthropogenic sources", "Approximate residence time", "Global warming potential (relative to the same mass of CO_2 over 100 years)"],
                      [["Carbon dioxide", "Fossil fuel combustion, deforestation, cement", "100+ years (variable)", "1"], ["Methane", "Rice paddies, cattle, landfill, gas leaks, coal mines", "About 12 years", "28"],
-                      ["Nitrous oxide (NOx)", "Fertilisers, combustion", "About 120 years", "265"], ["CFCs", "Refrigerants, aerosols (now banned)", "50-100+ years", "5 000-10 000"], ["Tropospheric ozone", "Secondary pollutant from NOx and hydrocarbons", "Days-weeks", "-"]])],
+                      ["Nitrous oxide (N_2O)", "Fertilisers, combustion", "About 120 years", "265"], ["CFCs", "Refrigerants, aerosols (now banned)", "50-100+ years", "5 000-10 000"], ["Tropospheric ozone", "Secondary pollutant from NOx and hydrocarbons", "Days-weeks", "-"]])],
       parts=[
           P("Explain the natural greenhouse effect.", 3,
             ms=["Visible light passes through the atmosphere easily and is absorbed by the Earth's surface, which warms and emits infrared",
                 "Greenhouse gases (naturally water vapour and CO2) absorb infrared better than the average for the atmosphere, converting it to heat and re-emitting some back to the surface",
                 "This keeps the surface about 33 &deg;C warmer than it would otherwise be"]),
-          P("Use Table 1 to explain why carbon dioxide is considered the most important anthropogenic greenhouse gas even though methane and CFCs absorb far more infrared per molecule.", 3,
+          P("Use Table 1 to explain why carbon dioxide is considered the most important anthropogenic greenhouse gas even though methane and CFCs have much higher global warming potentials.", 3,
             ms=["CO2 is emitted in far larger quantities (every combustion process, deforestation) so its total effect is greatest",
                 "CO2 has a long residence time so it accumulates; methane has a short residence time (12 years) so it is removed faster",
                 "CFC emissions are now very small following the Montreal Protocol"]),
@@ -43,7 +43,7 @@ QUESTIONS = [
       ]),
 
     Q("CC-03", T, "3.2.1.2, 3.2.2.3", "96-99",
-      intro="Figure 1 shows the sea surface temperature anomaly in the eastern Pacific off Peru and the annual Peruvian anchovy catch for a series of years including a strong El Ni&ntilde;o event in 1997-98.",
+      intro="Figure 1 shows the annual Peruvian anchovy catch for a series of years including a strong El Ni&ntilde;o event in 1997-98.",
       figures=[Chart("line", "Year", "Anchovy catch / million tonnes", {"Catch": [(1994, 11.9), (1995, 8.6), (1996, 8.9), (1997, 7.7), (1998, 1.7), (1999, 8.7), (2000, 11.3), (2001, 7.2)]}, y_min=0)],
       parts=[
           P("Describe the normal (non-El Ni&ntilde;o) pattern of winds and ocean currents in the tropical Pacific and explain why the Peruvian coast supports a rich fishery.", 4,

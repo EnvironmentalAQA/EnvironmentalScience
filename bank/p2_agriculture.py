@@ -179,7 +179,7 @@ QUESTIONS = [
     Q("AGI-04", "agri-impacts", "3.5.1.5", "335-337",
       parts=[
           P("Discuss the strategies that can be used to increase the sustainability of agriculture.", 9, level=True,
-            ms=["Why needed: growing population (to 12 billion), land degradation since the fertile crescent, reliance on artificial fertilisers, pesticides and unsustainable irrigation; limits to new land and imports",
+            ms=["Why needed: growing population (to about 10 billion), land degradation since the fertile crescent, reliance on artificial fertilisers, pesticides and unsustainable irrigation; limits to new land and imports",
                 "Pest control: cultural methods (weeding, mulching, rotation, barrier / companion crops, predator habitats, biological control, sterile males, pheromones), resistant varieties, integrated control, reduced antibiotics",
                 "Nutrients: natural processes - nitrogen-fixing legumes, decomposition, recycling organic matter (manure, compost), crop rotation, permaculture, conservation of soil biota and mycorrhizae, reduced artificial fertiliser; phosphate recycling",
                 "Energy: natural processes instead of Haber-process fertiliser, low tillage, less machinery, renewable energy, low food miles, reduced methane (cattle diets, rice varieties)",

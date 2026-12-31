@@ -57,7 +57,7 @@ QUESTIONS = [
                 "No births, deaths, immigration or emigration between samples - the field is open so beetles move in / out", "Marked beetles are as likely to be recaptured as unmarked ones - trapped beetles may avoid / be attracted to traps"]),
           P("Use Table 1 to calculate Simpson's Index of Biodiversity, D, using the formula D = 1 - (&Sigma;n(n - 1) / N(N - 1)).", 3, calc=True,
             ms=["&Sigma;n(n - 1) = 90 + 30 + 6 + 0 = 126", "N(N - 1) = 20 x 19 = 380", "D = 1 - 126 / 380 = 0.67"]),
-          P("Explain why the soil sample should be dried at about 105 &deg;C, rather than heated more strongly, when measuring soil water content.", 1,
+          P("The student also measured the water content of the soil. Explain why a soil sample should be dried at about 105 &deg;C rather than heated more strongly.", 1,
             ms=["Higher temperatures would burn off organic matter, so the mass loss would overestimate the water content"]),
       ]),
 

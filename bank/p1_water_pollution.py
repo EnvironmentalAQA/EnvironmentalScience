@@ -13,7 +13,7 @@ QUESTIONS = [
           P("Use Figure 1 to determine the highest water temperature at which trout could survive if the water were fully saturated with oxygen.", 1, calc=True, unit="&deg;C",
             ms=["About 39 &deg;C (accept 38-40)"]),
           P("In summer the river upstream of the power station is at 20 &deg;C and the effluent raises the temperature by 7 &deg;C. Use Figure 1 to calculate the reduction in maximum dissolved oxygen concentration caused by the effluent.", 2, calc=True, unit="mg dm^-3",
-            ms=["9.1 - 7.9 (value at 27 &deg;C, accept 7.8-8.0)", "= 1.2 mg dm^-3 (accept 1.1-1.3)"]),
+            ms=["9.1 - 8.0 (value at 27 &deg;C, accept 7.9-8.1)", "= 1.1 mg dm^-3 (accept 1.0-1.2)"]),
           P("Explain why the actual dissolved oxygen concentration downstream may be much lower than the values in Figure 1.", 2,
             ms=["Figure 1 shows the maximum / saturation values; processes that remove oxygen (aerobic decomposition of organic matter / respiration) can give values below the line",
                 "Higher temperature increases the metabolic rate of organisms and the rate of bacterial decomposition so oxygen is used faster; values above the line are impossible"]),
