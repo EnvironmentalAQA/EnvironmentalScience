@@ -279,6 +279,8 @@ def dotted_blanks(page, y0, y1):
                 if re.fullmatch(r"[\s.…_·]{4,}", t) or re.fullmatch(r"\d\s*[.…_]{6,}", t) or re.fullmatch(r"\[?Extra space\]?", t, re.I) \
                         or re.fullmatch(r"(Answer|answer)\s*[=:]?\s*[.…_]{6,}", t):
                     out.append((r.x0 - 1, r.y0 - 1, r.x1 + 1, r.y1 + 1))
+    if rot is not None:          # sideways pages are mark-scheme tables: no answer lines to paint out, and their rules must stay
+        return out
     W, H = page.rect.width, page.rect.height
     for d in page.get_drawings():
         r = d["rect"]
