@@ -89,7 +89,7 @@ DEEP = [
              ("anim", "Where the energy goes", GH, GH_CAPS),
              ("table", ["Gas", "Main human sources", "Relative effect"], [
                  ["CO₂", "Fossil fuels, deforestation, cement", "Largest total contribution"],
-                 ["CH₄", "Livestock, rice paddies, landfill, gas leaks", "About 28× CO₂ per molecule over 100 years"],
+                 ["CH₄", "Livestock, rice paddies, landfill, gas leaks", "About 28× the same mass of CO₂ over 100 years"],
                  ["N₂O", "Fertilisers, denitrification", "About 265× CO₂ over 100 years"],
                  ["CFCs / HFCs", "Refrigerants, aerosols (historic)", "Thousands of times CO₂; also ozone depletion (CFCs)"],
              ]),

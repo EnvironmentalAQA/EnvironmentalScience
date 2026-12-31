@@ -9,7 +9,7 @@ NOTES = {
          "<table class=\"nt\"><tr><th>Property</th><th>Why it matters / examples</th></tr>"
          "<tr><td>State of matter</td><td>Solids deposit near the source (unless very fine); liquids flow and spread; gases disperse widely</td></tr>"
          "<tr><td>Energy form</td><td>Noise, heat and ionising radiation are pollutants that are energy not matter</td></tr>"
-         "<tr><td>Density</td><td>Dense gases hug the ground (hydrogen cyanide at Bhopal); dense particles settle quickly; oil floats</td></tr>"
+         "<tr><td>Density</td><td>Dense gases hug the ground (methyl isocyanate at Bhopal); dense particles settle quickly; oil floats</td></tr>"
          "<tr><td>Persistence</td><td>Time before breakdown - non-persistent (sewage, pyrethroids) vs persistent (organochlorines, CFCs, heavy metals, radioisotopes with long half-lives); persistent pollutants travel far and accumulate</td></tr>"
          "<tr><td>Toxicity</td><td>Mode of action - enzyme inhibition (heavy metals, cyanide), neurotoxins (organophosphates block acetylcholinesterase), protein denaturation (acids); measured by LD50 / MDAF; some organisms are more sensitive</td></tr>"
          "<tr><td>Specificity</td><td>Range of organisms affected - Bt toxin only certain insects; organochlorines harm most animals</td></tr>"
@@ -32,7 +32,7 @@ NOTES = {
         {"type": "layers", "title": "A temperature inversion traps pollutants", "side": "Height", "layers": [("Cool surface air", "Pollutants trapped below the warm layer"), ("Warm inversion layer", "Acts as a lid: rising air is no longer warmer than its surroundings"), ("Normal cooling with height", "Above the inversion air disperses as usual")],
          "caption": "Genn pp. 241-242. Forms on clear, still nights, in valleys and under high pressure - the conditions of the 1952 London smog."},
     ],
-    "numbers": ["LD50 = dose killing 50% of a test population", "Bhopal 1984: dense hydrogen cyanide / methyl isocyanate cloud stayed at ground level"],
+    "numbers": ["LD50 = dose killing 50% of a test population", "Bhopal 1984: dense methyl isocyanate cloud stayed at ground level"],
     "exam": ["Define properties and give an example pollutant for each; explain bioaccumulation vs biomagnification.", "Explain how temperature inversions form and why they matter (Nov 2021 Q5 atmosphere structure).",
              "Compare toxicity from LD50 or half-life data; explain synergism.", "9-mark and essays: how knowledge of properties reduces impacts (June 2023 essay; June 2024 essay on factors affecting dispersal and severity)."],
 },

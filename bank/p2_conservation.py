@@ -8,7 +8,7 @@ QUESTIONS = [
     Q("PRI-01", "conservation-priorities", "3.1.2.3.1", "26-27",
       intro="Table 1 shows some of the IUCN criteria used to place species in Red List categories.",
       figures=[Table(["Category", "Population decline over 10 years or 3 generations", "Area of habitat", "Number of mature adults", "Probability of extinction in the wild"],
-                     [["Vulnerable", "over 40%", "under 2000 km^2", "under 10 000", "over 10% in 100 years"], ["Endangered", "over 60%", "under 500 km^2", "under 2500", "over 20% in 20 years or 5 generations"], ["Critically endangered", "over 80%", "under 10 km^2", "under 250", "over 50% in 10 years or 3 generations"]])],
+                     [["Vulnerable", "over 30%", "under 2000 km^2", "under 10 000", "over 10% in 100 years"], ["Endangered", "over 50%", "under 500 km^2", "under 2500", "over 20% in 20 years or 5 generations"], ["Critically endangered", "over 80%", "under 10 km^2", "under 250", "over 50% in 10 years or 3 generations"]])],
       parts=[
           P("State <b>three</b> roles of the IUCN.", 3, items=3,
             ms=["Coordinating global data on biodiversity conservation (Red List)", "Increasing understanding of the importance of biodiversity", "Deploying nature-based solutions to global challenges in climate, food and sustainable development"]),

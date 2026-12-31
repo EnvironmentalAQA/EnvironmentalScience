@@ -59,7 +59,7 @@ NOTES = {
          "<tr><td>Nitrous oxide (N<sub>2</sub>O)</td><td>Fertilised soils, livestock waste, combustion</td><td>Very high GWP, long-lived</td></tr>"
          "<tr><td>CFCs / HFCs</td><td>Refrigerants, aerosols, foams (ODS replacements)</td><td>Entirely synthetic; thousands of times CO<sub>2</sub>'s GWP</td></tr>"
          "<tr><td>Tropospheric ozone</td><td>Photochemical reactions of vehicle emissions</td><td>Secondary pollutant</td></tr></table>"
-         "<p>Know the difference between <b>global warming potential</b> (warming per molecule relative to CO<sub>2</sub>) and <b>residence time</b> (how long it stays in the atmosphere): a gas with a high GWP but short residence time may matter less over a century.</p>"),
+         "<p>Know the difference between <b>global warming potential</b> (warming over a set period relative to the same mass of CO<sub>2</sub>) and <b>residence time</b> (how long it stays in the atmosphere): a gas with a high GWP but short residence time may matter less over a century.</p>"),
         ("Evidence: ice cores and other proxies", "90, 101-102",
          "<p>Direct temperature records only cover about 150 years, so <b>proxy data</b> reconstruct the past: air bubbles in <b>ice cores</b> give past CO<sub>2</sub> and methane, oxygen-18 : oxygen-16 ratios give temperature, tree rings, pollen, coral growth and magnesium : calcium in calcite add detail. Ice cores show CO<sub>2</sub> and temperature moving together over hundreds of thousands of years, with CO<sub>2</sub> now far above any pre-industrial level (about 280 ppm before industrialisation, over 410 ppm now).</p>"),
         ("Consequences: ecological changes", "90-92",

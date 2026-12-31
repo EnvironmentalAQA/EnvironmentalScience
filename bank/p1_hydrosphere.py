@@ -23,7 +23,7 @@ QUESTIONS = [
       parts=[
           P("Explain how each of the following human activities alters processes in the hydrological cycle.", 6,
             labels=["Deforestation", "Urban development", "Agriculture"],
-            ms=["Deforestation: less interception so less evaporation from leaves; less transpiration so less water returned to the atmosphere and less precipitation downwind; more infiltration and surface runoff, higher river flows / flooding",
+            ms=["Deforestation: less interception so less evaporation from leaves; less transpiration so less water returned to the atmosphere and less precipitation downwind; more rain reaches the ground and runs off the surface faster (less infiltration once the soil is compacted or eroded), higher river flows / flooding",
                 "Urban development: impermeable concrete / tarmac reduce infiltration and aquifer recharge; runoff is faster and greater, increasing river flooding downstream; drains carry water quickly to rivers",
                 "Agriculture: soil compaction by machinery / trampling reduces infiltration and soil moisture, increases runoff; irrigation increases evaporation; loss of soil biota (worms) reduces infiltration and water retention; drainage lowers water tables"]),
           P("Describe <b>two</b> ways in which global climate change alters the hydrological cycle.", 2, items=2,

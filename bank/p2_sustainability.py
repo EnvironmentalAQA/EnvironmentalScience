@@ -113,7 +113,7 @@ QUESTIONS = [
             ms=["All greenhouse gases expressed as CO2 equivalent (allowing for different warming strengths)", "Direct emissions from fuel combustion plus indirect: manufacture of components, maintenance items, final disposal (life-cycle analysis)",
                 "A fair share of the infrastructure: roads, car parks, signals, street lighting"]),
           P("Describe what the WWF Living Planet Index measures and how it is used.", 2,
-            ms=["Compares the populations of over 18 000 populations of 3700 vertebrate species (terrestrial, freshwater, marine) with 1970 levels", "Published in the Living Planet Report as a measure of the state of the planet's ecosystems / biodiversity loss over time"]),
+            ms=["Compares the sizes of over 18 000 populations of 3700 vertebrate species (terrestrial, freshwater, marine) with 1970 levels", "Published in the Living Planet Report as a measure of the state of the planet's ecosystems / biodiversity loss over time"]),
           P("Describe how the Ol Pejeta reserve in Kenya combines commercial cattle ranching with wildlife conservation.", 5,
             ms=["Hardy, disease-resistant Boran cattle; regular tick dipping reduces ticks for wild herbivores too", "Mobile bomas (night enclosures) protect cattle from lions and leave dung that enriches soil and plant growth",
                 "Electric fences keep game in and poachers out; biological corridors let animals (except rhinos) move to other reserves; problem elephants relocated", "Monitoring: radio-collared lions, drones, camera traps, track surveys; endangered species (Grevy's zebra, northern white rhino) protected",

@@ -9,7 +9,7 @@ QUESTIONS = [
       figures=[Table(["Pollutant", "State at 20 &deg;C", "Solubility in water", "Solubility in lipids", "Environmental half-life"],
                      [["DDT (insecticide)", "Solid", "Very low", "High", "About 15 years in soil"],
                       ["Nitrate ions", "Dissolved ion", "Very high", "Very low", "Not applicable (not degraded)"],
-                      ["Hydrogen cyanide", "Gas (denser than air)", "High", "Low", "Hours"]])],
+                      ["Methyl isocyanate", "Volatile liquid (vapour denser than air)", "High (reacts with the water)", "High", "Short (breaks down on contact with water)"]])],
       parts=[
           P("Define the term <b>environmental half-life</b>.", 1,
             ms=["The time taken for half of a pollutant (released into the environment) to break down / degrade"]),
@@ -17,7 +17,7 @@ QUESTIONS = [
             ms=["DDT is liposoluble so it is stored in fat / can pass through phospholipid cell membranes and is not excreted (nitrates are water soluble and excreted easily)",
                 "DDT is persistent (long half-life) so it is not broken down before it is passed to the next trophic level",
                 "So DDT bioaccumulates in each organism and becomes more concentrated at each successive trophic level"]),
-          P("Suggest why the release of hydrogen cyanide at Bhopal, India, in 1984 caused deaths very close to the source rather than over a wide area.", 2,
+          P("Suggest why the release of methyl isocyanate gas at Bhopal, India, in 1984 caused deaths very close to the source rather than over a wide area.", 2,
             ms=["The gas is denser than air so it settled close to the ground / did not rise and disperse",
                 "Low wind velocity (at night) meant it was not dispersed / diluted", "Short half-life so it broke down before travelling far"]),
           P("Explain how the high water solubility of nitrate ions affects the area over which they cause pollution and the concentration of the pollution.", 2,
@@ -116,7 +116,7 @@ QUESTIONS = [
     Q("PPRO-07", T, "3.4.1", "236-240",
       parts=[
           P("Discuss how an understanding of the properties of pollutants can be used to predict their behaviour in the environment and to plan strategies to control them.", 9, level=True,
-            ms=["State of matter: solids deposit near the source, gases disperse widely in the atmosphere; density (lead dust, hydrogen cyanide at Bhopal) controls how far particles/gases travel",
+            ms=["State of matter: solids deposit near the source, gases disperse widely in the atmosphere; density (lead dust, methyl isocyanate at Bhopal) controls how far particles/gases travel",
                 "Persistence / half-life: persistent pollutants (organochlorines, CFCs, heavy metals, radioactive wastes with long half-lives) travel further, accumulate and need containment rather than dilution; non-persistent pollutants (sewage, organophosphates) can be allowed to degrade",
                 "Toxicity, specificity, mode of action (enzyme inhibition, neurotoxins) determine acceptable concentrations and which species are at risk; LD50 / MDAF / MDNF used to set doses",
                 "Solubility in water (nitrates disperse and leach - control by nitrate vulnerable zones) vs liposolubility (DDT, mercury bioaccumulate and biomagnify - control by bans / restrictions)",

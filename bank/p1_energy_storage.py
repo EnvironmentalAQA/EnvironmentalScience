@@ -39,7 +39,7 @@ QUESTIONS = [
             ms=["Surplus electricity (eg windy nights) electrolyses water to produce hydrogen which is stored", "Hydrogen has a high energy density so it can be transported / stored for long periods",
                 "Released by combustion for heat, industrial processes or steam turbines; or by fuel cells combining hydrogen and oxygen electrochemically to produce electricity and water", "Can also be used as a vehicle fuel or converted to methane / ammonia"]),
           P("Compare <b>three</b> methods of storing hydrogen, giving a disadvantage of each.", 3,
-            ms=["Compressed gas (up to 700 times normal volume) - energy to run the compressor, strong tanks", "Liquefied at very low temperature - energy for refrigeration and compression",
+            ms=["Compressed gas (at up to 700 times atmospheric pressure) - energy to run the compressor, strong tanks", "Liquefied at very low temperature - energy for refrigeration and compression",
                 "Adsorbed on a metal matrix (metal hydride) at low pressure - tanks larger and heavier than a petrol tank storing the same energy", "Conversion to ammonia - some energy needed but less than the alternatives"]),
           P("Explain how a fuel cell differs from a rechargeable battery.", 2,
             ms=["Both convert chemical energy to electricity electrochemically, but a battery stores a fixed amount of chemicals which are reformed by recharging",

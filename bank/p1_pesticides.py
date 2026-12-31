@@ -80,7 +80,7 @@ QUESTIONS = [
     Q("PEST-04", T, "3.4.3.2.8", "265-266",
       parts=[
           P("Neonicotinoids are the most widely used group of insecticides. Explain how the properties of neonicotinoids affect their impact on bee populations and describe the methods used to reduce this impact.", 9, level=True,
-            ms=["Neonicotinoids are neurotoxins similar to nicotine; they inhibit the neurotransmitter acetylcholine",
+            ms=["Neonicotinoids are neurotoxins similar to nicotine; they bind to and block the receptors for the neurotransmitter acetylcholine",
                 "High toxicity to insects but low toxicity to vertebrates because they cannot cross the vertebrate blood-brain barrier",
                 "Very toxic to bees: sub-lethal doses reduce navigation ability, foraging and immunity to disease; linked to colony decline",
                 "Water soluble and moderately persistent: remain in soil, absorbed by roots and translocated (systemic), so present in pollen and nectar",

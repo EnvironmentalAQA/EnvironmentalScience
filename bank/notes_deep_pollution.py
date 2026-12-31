@@ -82,7 +82,7 @@ DEEPER = {
      "accumulate hour after hour.</p>"
      "<p class=\"step\">This is the mechanism behind both great smog disasters, which is why they look so different in "
      "chemistry but identical in meteorology. London 1952: coal smoke and sulfur dioxide trapped in cold damp air, "
-     "about 4&nbsp;000 extra deaths in days. Los Angeles and Mexico City: traffic emissions trapped in a sunlit basin, "
+     "about 4&nbsp;000 extra deaths in days and about 12&nbsp;000 in all. Los Angeles and Mexico City: traffic emissions trapped in a sunlit basin, "
      "producing photochemical smog instead. In both, the weather supplied the trap and the emissions supplied the "
      "load.</p>"),
     ("Why photochemical smog is a secondary pollutant problem",
